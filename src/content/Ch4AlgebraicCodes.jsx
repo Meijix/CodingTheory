@@ -399,14 +399,14 @@ export default function Ch4AlgebraicCodes() {
         <h3 className="text-xl font-bold text-indigo-700 mb-3">4.8 Perspectiva: El Arco Narrativo</h3>
         <div className="space-y-3">
           {[
-            { ch: '1', color: 'indigo', text: 'Formuló la pregunta fundamental y demostró la primera cota (Hamming). Definió todos los objetos: códigos, distancia, tasa.' },
-            { ch: '2', color: 'indigo', text: 'Introdujo estructura algebraica (linealidad) que permite codificación O(nk) y decodificación O(n log n). Demostró que distancia = peso mínimo.' },
-            { ch: '3', color: 'indigo', text: 'Desarrolló las herramientas probabilísticas (union bound, Chernoff, entropía q-aria) necesarias para las pruebas de existencia.' },
-            { ch: '4', color: 'emerald', text: 'Estableció los límites fundamentales (Hamming, Plotkin, Singleton superiores; GV inferior). Construyó Reed-Solomon: un código MDS con decodificación eficiente.' },
-          ].map(({ ch, color, text }) => (
+            { ch: '1', badge: 'bg-indigo-600', text: 'Formuló la pregunta fundamental y demostró la primera cota (Hamming). Definió todos los objetos: códigos, distancia, tasa.' },
+            { ch: '2', badge: 'bg-indigo-600', text: 'Introdujo estructura algebraica (linealidad) que permite codificación O(nk) y decodificación O(n log n). Demostró que distancia = peso mínimo.' },
+            { ch: '3', badge: 'bg-indigo-600', text: 'Desarrolló las herramientas probabilísticas (union bound, Chernoff, entropía q-aria) necesarias para las pruebas de existencia.' },
+            { ch: '4', badge: 'bg-emerald-600', text: 'Estableció los límites fundamentales (Hamming, Plotkin, Singleton superiores; GV inferior). Construyó Reed-Solomon: un código MDS con decodificación eficiente.' },
+          ].map(({ ch, badge, text }) => (
             <div key={ch} className="flex gap-3 items-start">
-              <span className={`bg-${color}-600 text-white w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold shrink-0`}>{ch}</span>
-              <p className="text-sm text-slate-700"><strong>Cap. {ch}:</strong> {text}</p>
+              <span className={`${badge} text-white w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold shrink-0`}>{ch}</span>
+              <p className="text-sm text-slate-700 dark:text-slate-300"><strong>Cap. {ch}:</strong> {text}</p>
             </div>
           ))}
         </div>

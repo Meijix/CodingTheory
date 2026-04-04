@@ -1,77 +1,134 @@
-import { NavLink } from 'react-router-dom'
-import { ClipboardCheck } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { NavLink, useLocation } from 'react-router-dom'
+import { ClipboardCheck, Menu, X, Sun, Moon } from 'lucide-react'
 
 export default function Layout({ chapters, children }) {
-  return (
-    <div className="flex h-screen overflow-hidden bg-slate-50 text-slate-800">
-      <aside className="w-72 bg-white border-r border-slate-200 flex flex-col shadow-sm z-10">
-        <NavLink to="/" className="block p-6 border-b border-slate-200 hover:bg-slate-50 transition-colors">
-          <h1 className="text-xl font-extrabold text-slate-800 tracking-tight">Teoría de Códigos</h1>
-          <p className="text-xs text-slate-400 mt-1 font-medium tracking-wide">NIVEL MAESTRÍA</p>
-        </NavLink>
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [dark, setDark] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('theme') === 'dark' ||
+        (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)
+    }
+    return false
+  })
+  const location = useLocation()
 
-        <nav className="flex-1 overflow-y-auto py-2">
-          {chapters.map((ch) => (
-            <div key={ch.path}>
-              {/* Chapter link */}
+  // Close sidebar on navigation (mobile)
+  useEffect(() => { setSidebarOpen(false) }, [location.pathname])
+
+  // Apply dark class to <html>
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark)
+    localStorage.setItem('theme', dark ? 'dark' : 'light')
+  }, [dark])
+
+  const sidebar = (
+    <>
+      <NavLink to="/" className="block p-6 border-b border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+        <h1 className="text-xl font-extrabold text-slate-800 dark:text-white tracking-tight">Teoría de Códigos</h1>
+        <p className="text-xs text-slate-400 mt-1 font-medium tracking-wide">NIVEL MAESTRÍA</p>
+      </NavLink>
+
+      <nav className="flex-1 overflow-y-auto py-2">
+        {chapters.map((ch) => (
+          <div key={ch.path}>
+            <NavLink
+              to={`/${ch.path}`}
+              className={({ isActive }) =>
+                `flex items-start gap-3 px-4 py-3 mx-2 rounded-lg text-sm transition-colors ${
+                  isActive
+                    ? 'bg-slate-800 text-white dark:bg-indigo-600'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <div className={`shrink-0 w-9 h-9 rounded-full flex items-center justify-center mt-0.5 ${
+                    isActive ? 'bg-slate-700 dark:bg-indigo-500' : 'bg-slate-100 dark:bg-slate-700'
+                  }`}>
+                    {ch.icon && <ch.icon size={16} className={isActive ? 'text-white' : 'text-slate-500 dark:text-slate-400'} />}
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
+                      {ch.tag}
+                    </span>
+                    <span className={`block font-semibold leading-snug ${
+                      isActive ? 'text-white' : 'text-slate-700 dark:text-slate-200'
+                    }`}>
+                      {ch.label}
+                    </span>
+                  </div>
+                </>
+              )}
+            </NavLink>
+
+            {ch.quiz && (
               <NavLink
-                to={`/${ch.path}`}
+                to={`/${ch.quiz}`}
                 className={({ isActive }) =>
-                  `flex items-start gap-3 px-4 py-3 mx-2 rounded-lg text-sm transition-colors ${
+                  `flex items-center gap-2 ml-16 mr-4 mb-1 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
                     isActive
-                      ? 'bg-slate-800 text-white'
-                      : 'text-slate-600 hover:bg-slate-100'
+                      ? 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
+                      : 'text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-amber-600'
                   }`
                 }
               >
-                {({ isActive }) => (
-                  <>
-                    <div className={`shrink-0 w-9 h-9 rounded-full flex items-center justify-center mt-0.5 ${
-                      isActive ? 'bg-slate-700' : 'bg-slate-100'
-                    }`}>
-                      {ch.icon && <ch.icon size={16} className={isActive ? 'text-white' : 'text-slate-500'} />}
-                    </div>
-                    <div className="min-w-0">
-                      <span className="block text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
-                        {ch.tag}
-                      </span>
-                      <span className={`block font-semibold leading-snug ${
-                        isActive ? 'text-white' : 'text-slate-700'
-                      }`}>
-                        {ch.label}
-                      </span>
-                    </div>
-                  </>
-                )}
+                <ClipboardCheck size={13} />
+                Evaluación
               </NavLink>
+            )}
+          </div>
+        ))}
+      </nav>
 
-              {/* Quiz link right after the chapter */}
-              {ch.quiz && (
-                <NavLink
-                  to={`/${ch.quiz}`}
-                  className={({ isActive }) =>
-                    `flex items-center gap-2 ml-16 mr-4 mb-1 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
-                      isActive
-                        ? 'bg-amber-50 text-amber-700'
-                        : 'text-slate-400 hover:bg-slate-50 hover:text-amber-600'
-                    }`
-                  }
-                >
-                  <ClipboardCheck size={13} />
-                  Evaluación
-                </NavLink>
-              )}
-            </div>
-          ))}
-        </nav>
+      <div className="p-3 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between">
+        <span className="text-[10px] text-slate-400 font-medium tracking-wide">LABORATORIO INTERACTIVO</span>
+        <button
+          type="button"
+          onClick={() => setDark(!dark)}
+          className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 transition-colors"
+          aria-label={dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+        >
+          {dark ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
+      </div>
+    </>
+  )
 
-        <div className="p-4 border-t border-slate-200 text-[10px] text-slate-400 text-center font-medium tracking-wide">
-          LABORATORIO INTERACTIVO INTEGRAL
-        </div>
+  return (
+    <div className="flex h-screen overflow-hidden bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200">
+      {/* Desktop sidebar */}
+      <aside className="hidden lg:flex w-72 bg-white dark:bg-slate-850 border-r border-slate-200 dark:border-slate-700 flex-col shadow-sm z-20 dark:bg-slate-800/50">
+        {sidebar}
       </aside>
 
-      <main className="flex-1 overflow-y-auto bg-slate-50 p-8 relative">
-        <div className="max-w-4xl mx-auto">
+      {/* Mobile overlay */}
+      {sidebarOpen && (
+        <div className="fixed inset-0 z-30 lg:hidden">
+          <div className="absolute inset-0 bg-black/50" onClick={() => setSidebarOpen(false)} />
+          <aside className="absolute left-0 top-0 bottom-0 w-72 bg-white dark:bg-slate-800 flex flex-col shadow-xl">
+            <div className="absolute right-2 top-2">
+              <button type="button" onClick={() => setSidebarOpen(false)} className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700" aria-label="Cerrar menú">
+                <X size={20} className="text-slate-500" />
+              </button>
+            </div>
+            {sidebar}
+          </aside>
+        </div>
+      )}
+
+      {/* Main content */}
+      <main id="main-content" className="flex-1 overflow-y-auto bg-slate-50 dark:bg-slate-900 relative">
+        {/* Mobile header */}
+        <div className="sticky top-0 z-10 lg:hidden bg-white/90 dark:bg-slate-800/90 backdrop-blur border-b border-slate-200 dark:border-slate-700 px-4 py-3 flex items-center gap-3">
+          <button type="button" onClick={() => setSidebarOpen(true)} className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700" aria-label="Abrir menú">
+            <Menu size={22} className="text-slate-700 dark:text-slate-300" />
+          </button>
+          <span className="font-bold text-slate-800 dark:text-white text-sm">Teoría de Códigos</span>
+        </div>
+
+        <div className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8">
           {children}
         </div>
       </main>

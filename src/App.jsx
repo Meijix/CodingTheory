@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
+import SearchDialog from './components/SearchDialog'
 import {
   BookOpen, Grid3X3, TrendingUp, Gem,
   Ruler, BookText, Binary, Search, Repeat, Cpu,
@@ -43,18 +44,21 @@ function LoadingSpinner() {
 
 export default function App() {
   return (
-    <Layout chapters={chapters}>
-      <Suspense fallback={<LoadingSpinner />}>
-        <Routes>
-          <Route path="/" element={<IndexPage />} />
-          {chapters.map((ch) => (
-            <Route key={ch.path} path={`/${ch.path}`} element={<ch.component />} />
-          ))}
-          {chapters.map((ch) => (
-            <Route key={ch.quiz} path={`/${ch.quiz}`} element={<QuizPage quizId={ch.quiz} />} />
-          ))}
-        </Routes>
-      </Suspense>
-    </Layout>
+    <>
+      <Layout chapters={chapters}>
+        <Suspense fallback={<LoadingSpinner />}>
+          <Routes>
+            <Route path="/" element={<IndexPage />} />
+            {chapters.map((ch) => (
+              <Route key={ch.path} path={`/${ch.path}`} element={<ch.component />} />
+            ))}
+            {chapters.map((ch) => (
+              <Route key={ch.quiz} path={`/${ch.quiz}`} element={<QuizPage quizId={ch.quiz} />} />
+            ))}
+          </Routes>
+        </Suspense>
+      </Layout>
+      <SearchDialog />
+    </>
   )
 }

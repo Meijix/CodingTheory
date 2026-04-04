@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { ClipboardCheck, Menu, X, Sun, Moon } from 'lucide-react'
+import ProgressBar from './ProgressBar'
+import PageNavigation from './PageNavigation'
+import useProgress from '../lib/useProgress'
 
 export default function Layout({ chapters, children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -12,11 +15,10 @@ export default function Layout({ chapters, children }) {
     return false
   })
   const location = useLocation()
+  const { totalProgress, chapterProgress } = useProgress(chapters)
 
-  // Close sidebar on navigation (mobile)
   useEffect(() => { setSidebarOpen(false) }, [location.pathname])
 
-  // Apply dark class to <html>
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
     localStorage.setItem('theme', dark ? 'dark' : 'light')
@@ -27,59 +29,70 @@ export default function Layout({ chapters, children }) {
       <NavLink to="/" className="block p-6 border-b border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
         <h1 className="text-xl font-extrabold text-slate-800 dark:text-white tracking-tight">Teoría de Códigos</h1>
         <p className="text-xs text-slate-400 mt-1 font-medium tracking-wide">NIVEL MAESTRÍA</p>
+        <ProgressBar value={totalProgress} label="Progreso general" className="mt-3" />
       </NavLink>
 
       <nav className="flex-1 overflow-y-auto py-2">
-        {chapters.map((ch) => (
-          <div key={ch.path}>
-            <NavLink
-              to={`/${ch.path}`}
-              className={({ isActive }) =>
-                `flex items-start gap-3 px-4 py-3 mx-2 rounded-lg text-sm transition-colors ${
-                  isActive
-                    ? 'bg-slate-800 text-white dark:bg-indigo-600'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  <div className={`shrink-0 w-9 h-9 rounded-full flex items-center justify-center mt-0.5 ${
-                    isActive ? 'bg-slate-700 dark:bg-indigo-500' : 'bg-slate-100 dark:bg-slate-700'
-                  }`}>
-                    {ch.icon && <ch.icon size={16} className={isActive ? 'text-white' : 'text-slate-500 dark:text-slate-400'} />}
-                  </div>
-                  <div className="min-w-0">
-                    <span className="block text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
-                      {ch.tag}
-                    </span>
-                    <span className={`block font-semibold leading-snug ${
-                      isActive ? 'text-white' : 'text-slate-700 dark:text-slate-200'
-                    }`}>
-                      {ch.label}
-                    </span>
-                  </div>
-                </>
-              )}
-            </NavLink>
-
-            {ch.quiz && (
+        {chapters.map((ch) => {
+          const cp = chapterProgress(ch)
+          return (
+            <div key={ch.path}>
               <NavLink
-                to={`/${ch.quiz}`}
+                to={`/${ch.path}`}
                 className={({ isActive }) =>
-                  `flex items-center gap-2 ml-16 mr-4 mb-1 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                  `flex items-start gap-3 px-4 py-3 mx-2 rounded-lg text-sm transition-colors ${
                     isActive
-                      ? 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
-                      : 'text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-amber-600'
+                      ? 'bg-slate-800 text-white dark:bg-indigo-600'
+                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                   }`
                 }
               >
-                <ClipboardCheck size={13} />
-                Evaluación
+                {({ isActive }) => (
+                  <>
+                    <div className={`shrink-0 w-9 h-9 rounded-full flex items-center justify-center mt-0.5 relative ${
+                      isActive ? 'bg-slate-700 dark:bg-indigo-500' : 'bg-slate-100 dark:bg-slate-700'
+                    }`}>
+                      {ch.icon && <ch.icon size={16} className={isActive ? 'text-white' : 'text-slate-500 dark:text-slate-400'} />}
+                      {/* Progress dot */}
+                      {cp.visited && !isActive && (
+                        <span className={`absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-white dark:border-slate-800 ${
+                          cp.quizDone ? 'bg-emerald-500' : 'bg-indigo-400'
+                        }`} />
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <span className="block text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
+                        {ch.tag}
+                      </span>
+                      <span className={`block font-semibold leading-snug ${
+                        isActive ? 'text-white' : 'text-slate-700 dark:text-slate-200'
+                      }`}>
+                        {ch.label}
+                      </span>
+                    </div>
+                  </>
+                )}
               </NavLink>
-            )}
-          </div>
-        ))}
+
+              {ch.quiz && (
+                <NavLink
+                  to={`/${ch.quiz}`}
+                  className={({ isActive }) =>
+                    `flex items-center gap-2 ml-16 mr-4 mb-1 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                      isActive
+                        ? 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
+                        : 'text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-amber-600'
+                    }`
+                  }
+                >
+                  <ClipboardCheck size={13} />
+                  Evaluación
+                  {cp.quizDone && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-emerald-500" />}
+                </NavLink>
+              )}
+            </div>
+          )
+        })}
       </nav>
 
       <div className="p-3 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between">
@@ -99,7 +112,7 @@ export default function Layout({ chapters, children }) {
   return (
     <div className="flex h-screen overflow-hidden bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200">
       {/* Desktop sidebar */}
-      <aside className="hidden lg:flex w-72 bg-white dark:bg-slate-850 border-r border-slate-200 dark:border-slate-700 flex-col shadow-sm z-20 dark:bg-slate-800/50">
+      <aside className="hidden lg:flex w-72 bg-white dark:bg-slate-800/50 border-r border-slate-200 dark:border-slate-700 flex-col shadow-sm z-20">
         {sidebar}
       </aside>
 
@@ -108,7 +121,7 @@ export default function Layout({ chapters, children }) {
         <div className="fixed inset-0 z-30 lg:hidden">
           <div className="absolute inset-0 bg-black/50" onClick={() => setSidebarOpen(false)} />
           <aside className="absolute left-0 top-0 bottom-0 w-72 bg-white dark:bg-slate-800 flex flex-col shadow-xl">
-            <div className="absolute right-2 top-2">
+            <div className="absolute right-2 top-2 z-10">
               <button type="button" onClick={() => setSidebarOpen(false)} className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700" aria-label="Cerrar menú">
                 <X size={20} className="text-slate-500" />
               </button>
@@ -125,11 +138,16 @@ export default function Layout({ chapters, children }) {
           <button type="button" onClick={() => setSidebarOpen(true)} className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700" aria-label="Abrir menú">
             <Menu size={22} className="text-slate-700 dark:text-slate-300" />
           </button>
-          <span className="font-bold text-slate-800 dark:text-white text-sm">Teoría de Códigos</span>
+          <span className="font-bold text-slate-800 dark:text-white text-sm flex-1">Teoría de Códigos</span>
+          {/* Mobile progress pill */}
+          <span className="text-[10px] font-mono font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 px-2 py-1 rounded-full">
+            {totalProgress}%
+          </span>
         </div>
 
         <div className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8">
           {children}
+          <PageNavigation chapters={chapters} />
         </div>
       </main>
     </div>

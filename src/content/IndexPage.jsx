@@ -2,9 +2,24 @@ import { Link } from 'react-router-dom'
 import {
   BookOpen, Grid3X3, TrendingUp, Gem,
   Ruler, BookText, Binary, Search, Repeat, Cpu,
-  GraduationCap, Target, Route, ClipboardCheck,
+  GraduationCap, Target, Route, ClipboardCheck, CheckCircle,
 } from 'lucide-react'
 import TeX from '../components/TeX'
+import ProgressBar from '../components/ProgressBar'
+import useProgress from '../lib/useProgress'
+
+const allChapters = [
+  { path: 'introduccion', quiz: 'quiz-introduccion' },
+  { path: 'lineales', quiz: 'quiz-lineales' },
+  { path: 'limites', quiz: 'quiz-limites' },
+  { path: 'algebraicos', quiz: 'quiz-algebraicos' },
+  { path: 'distancias', quiz: 'quiz-distancias' },
+  { path: 'fundamentos', quiz: 'quiz-fundamentos' },
+  { path: 'hadamard', quiz: 'quiz-hadamard' },
+  { path: 'decodificacion', quiz: 'quiz-decodificacion' },
+  { path: 'repeat-accumulate', quiz: 'quiz-repeat-accumulate' },
+  { path: 'complejidad', quiz: 'quiz-complejidad' },
+]
 
 const modules = [
   {
@@ -120,18 +135,20 @@ const colorMap = {
 }
 
 export default function IndexPage() {
+  const { totalProgress, visitedCount, quizCount, chapterProgress } = useProgress(allChapters)
+
   return (
-    <div className="space-y-10 animate-fade-in">
+    <div className="space-y-10">
       {/* Hero */}
       <div className="text-center py-8">
-        <h1 className="text-4xl font-extrabold text-slate-800 tracking-tight">
+        <h1 className="text-4xl font-extrabold text-slate-800 dark:text-white tracking-tight">
           Teoría de Códigos
         </h1>
-        <p className="text-lg text-slate-500 mt-3 max-w-2xl mx-auto">
+        <p className="text-lg text-slate-500 dark:text-slate-400 mt-3 max-w-2xl mx-auto">
           Curso interactivo de nivel maestría sobre codificación para corrección de errores.
           Desde los fundamentos de Shannon y Hamming hasta la frontera computacional moderna.
         </p>
-        <div className="flex items-center justify-center gap-6 mt-6 text-sm text-slate-500">
+        <div className="flex items-center justify-center gap-6 mt-6 text-sm text-slate-500 dark:text-slate-400">
           <span className="flex items-center gap-1.5">
             <BookOpen size={15} /> 10 lecciones
           </span>
@@ -143,6 +160,18 @@ export default function IndexPage() {
           </span>
         </div>
       </div>
+
+      {/* Progress overview */}
+      {totalProgress > 0 && (
+        <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm p-6">
+          <h2 className="text-sm font-bold text-slate-800 dark:text-white mb-3">Tu progreso</h2>
+          <ProgressBar value={totalProgress} className="mb-4" />
+          <div className="flex gap-6 text-xs text-slate-500 dark:text-slate-400">
+            <span>{visitedCount}/10 lecciones leídas</span>
+            <span>{quizCount}/10 evaluaciones completadas</span>
+          </div>
+        </div>
+      )}
 
       {/* Learning Outcomes */}
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
@@ -205,28 +234,40 @@ export default function IndexPage() {
                 </span>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {mod.items.map((item) => (
-                    <Link
-                      key={item.path}
-                      to={item.path}
-                      className={`group block p-5 rounded-xl border ${c.border} ${c.hover} bg-white shadow-sm transition-all hover:shadow-md`}
-                    >
-                      <div className="flex items-start gap-3">
-                        <div className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${c.icon}`}>
-                          <item.icon size={18} />
+                  {mod.items.map((item) => {
+                    const chRef = allChapters.find((ch) => `/${ch.path}` === item.path || ch.path === item.path.replace('/', ''))
+                    const cp = chRef ? chapterProgress(chRef) : null
+                    return (
+                      <Link
+                        key={item.path}
+                        to={item.path}
+                        className={`group block p-5 rounded-xl border ${c.border} ${c.hover} bg-white dark:bg-slate-800 dark:border-slate-700 shadow-sm transition-all hover:shadow-md`}
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center relative ${c.icon}`}>
+                            <item.icon size={18} />
+                            {cp && cp.visited && (
+                              <CheckCircle size={14} className={`absolute -top-1 -right-1 ${cp.quizDone ? 'text-emerald-500' : 'text-indigo-400'}`} />
+                            )}
+                          </div>
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2">
+                              <span className="block text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest">
+                                Lección {item.num}
+                              </span>
+                              {cp && cp.quizDone && (
+                                <span className="text-[9px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/30 px-1.5 py-0.5 rounded-full">Completado</span>
+                              )}
+                            </div>
+                            <span className="block font-bold text-slate-800 dark:text-slate-100 group-hover:text-slate-900 dark:group-hover:text-white leading-snug">
+                              {item.title}
+                            </span>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">{item.desc}</p>
+                          </div>
                         </div>
-                        <div>
-                          <span className="block text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest">
-                            Lección {item.num}
-                          </span>
-                          <span className="block font-bold text-slate-800 group-hover:text-slate-900 leading-snug">
-                            {item.title}
-                          </span>
-                          <p className="text-xs text-slate-500 mt-1 leading-relaxed">{item.desc}</p>
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
+                      </Link>
+                    )
+                  })}
                 </div>
               </div>
             )

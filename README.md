@@ -1,28 +1,44 @@
 # Coding Theory — Interactive Educational App
 
-Aplicación web educativa e interactiva para un curso de posgrado en **Teoría de Códigos**. Cubre desde los fundamentos de códigos lineales hasta temas avanzados como códigos Reed-Solomon, Hadamard, decodificación local y códigos expansores, todo acompañado de simuladores interactivos.
+[![Deploy to GitHub Pages](https://github.com/Meijix/CodingTheory/actions/workflows/deploy.yml/badge.svg)](https://github.com/Meijix/CodingTheory/actions/workflows/deploy.yml)
+
+**[Ver la aplicación en vivo](https://meijix.github.io/CodingTheory/)**
+
+Aplicación web educativa e interactiva para un curso de posgrado en **Teoría de Códigos**. Cubre desde los fundamentos de códigos lineales hasta temas avanzados como códigos Reed-Solomon, Hadamard, decodificación local y códigos expansores, todo acompañado de simuladores interactivos y evaluaciones por módulo.
 
 ## Contenido
 
-### Capítulos principales
+El curso se organiza en 4 módulos progresivos con 10 lecciones, cada una con su evaluación integrada.
 
-| # | Tema | Ruta | Descripción |
-|---|------|------|-------------|
-| 1 | Introducción y Modelos de Error | `/introduccion` | Problema de comunicación, parámetros (n, k, d), tasa R = k/n, distancia mínima, paradigmas de Shannon y Hamming |
-| 2 | Códigos Lineales y Matrices | `/lineales` | Subespacios vectoriales sobre F_q, matriz generadora G, codificación c = m·G |
-| 3 | Límites de Códigos | `/limites` | Cotas de Singleton, Gilbert-Varshamov y empaquetamiento de esferas |
-| 4 | Códigos Algebraicos (MDS) | `/algebraicos` | Códigos Reed-Solomon, rigidez polinomial sobre F_q, evaluación en puntos distintos |
+### Módulo I — Fundamentos
 
-### Apéndices
+| # | Tema | Descripción |
+|---|------|-------------|
+| 1 | Introducción y Modelos de Error | Parámetros (n, k, d), tasa R = k/n, distancia mínima, paradigmas de Shannon y Hamming |
+| 2 | Códigos Lineales y Matrices | Subespacios vectoriales sobre F_q, matrices G y H, decodificación por síndrome |
 
-| # | Tema | Ruta | Descripción |
-|---|------|------|-------------|
-| A | Distancias y Códigos Básicos | `/distancias` | Código de paridad, código de repetición, esferas de Hamming |
-| B | Fundamentos Formales | `/fundamentos` | Definición rigurosa de códigos lineales y distancia relativa |
-| C | Análisis de Hadamard | `/hadamard` | Transformada de Hadamard, productos internos sobre F_2^k |
-| D | Decodificación Local O(1) | `/decodificacion` | Recuperación de bits con 2 lecturas tolerando ruido δ |
-| E | Repeat-Accumulate | `/repeat-accumulate` | Enfoque pragmático lineal: repetición, permutación y acumulación |
-| F | Frontera de Complejidad | `/complejidad` | Códigos expansores (Sipser-Spielman), codificación y decodificación O(n) |
+### Módulo II — Límites y Optimalidad
+
+| # | Tema | Descripción |
+|---|------|-------------|
+| 3 | Límites de Códigos | Cotas de Singleton, Hamming, Plotkin, Elias-Bassalygo y Gilbert-Varshamov |
+| 4 | Códigos Algebraicos (MDS) | Reed-Solomon, evaluación polinomial, optimalidad MDS y Berlekamp-Welch |
+
+### Módulo III — Técnicas Avanzadas
+
+| # | Tema | Descripción |
+|---|------|-------------|
+| 5 | Distancias y Códigos Básicos | Código de paridad, código de repetición, esferas de Hamming |
+| 6 | Fundamentos Formales | Definición rigurosa de códigos lineales y distancia relativa |
+| 7 | Análisis de Hadamard | Transformada de Hadamard, productos internos sobre F_2^k |
+| 8 | Decodificación Local O(1) | Recuperación de bits con 2 lecturas tolerando ruido δ |
+
+### Módulo IV — Frontera Computacional
+
+| # | Tema | Descripción |
+|---|------|-------------|
+| 9 | Repeat-Accumulate | Enfoque pragmático lineal: repetición, permutación y acumulación |
+| 10 | Frontera de Complejidad | Códigos expansores (Sipser-Spielman), codificación y decodificación O(n) |
 
 ## Simuladores interactivos
 
@@ -38,14 +54,19 @@ Aplicación web educativa e interactiva para un curso de posgrado en **Teoría d
 | **Cota de Singleton** | Sliders interactivos para visualizar k = n − d + 1 |
 | **Esfera de Hamming** | Visualiza la cota de empaquetamiento de esferas: 2^k · Σ C(n,i) ≤ 2^n |
 
+## Evaluaciones
+
+Cada lección incluye un quiz interactivo con preguntas de opción múltiple que cubren los conceptos clave, fórmulas y teoremas del módulo. Las respuestas persisten en localStorage.
+
 ## Tech Stack
 
 - **React 19** + **Vite** — Dev server con hot reload y lazy loading por capítulo
-- **Tailwind CSS v4** — Estilos utilitarios
+- **Tailwind CSS v4** — Estilos utilitarios con soporte dark mode (class-based)
 - **KaTeX** — Renderizado de fórmulas matemáticas
-- **React Router** — Navegación con rutas en español
+- **React Router** — Navegación SPA con rutas en español
 - **Vitest** + **Testing Library** — Tests unitarios y de componentes
 - **lucide-react** — Iconografía
+- **GitHub Pages** — Deploy automático via GitHub Actions
 
 ## Requisitos previos
 
@@ -56,7 +77,7 @@ Aplicación web educativa e interactiva para un curso de posgrado en **Teoría d
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/tu-usuario/CodingTheory.git
+git clone https://github.com/Meijix/CodingTheory.git
 cd CodingTheory
 
 # 2. Instalar dependencias
@@ -68,7 +89,7 @@ npm run dev
 
 La aplicación estará disponible en `http://localhost:5173`. Los cambios en el código se reflejan automáticamente gracias al hot reload de Vite.
 
-### Otros comandos
+### Comandos disponibles
 
 | Comando | Descripción |
 |---------|-------------|
@@ -83,15 +104,16 @@ La aplicación estará disponible en `http://localhost:5173`. Los cambios en el 
 
 ```
 src/
-├── main.jsx              # Entry point
-├── App.jsx               # Routing con lazy loading
+├── main.jsx              # Entry point (BrowserRouter con basename)
+├── App.jsx               # Routing con lazy loading y quizzes
 ├── components/           # Componentes UI reutilizables
-│   ├── Layout.jsx        #   Sidebar + área principal
+│   ├── Layout.jsx        #   Sidebar responsivo + dark mode toggle
+│   ├── Quiz.jsx          #   Motor de evaluaciones interactivas
 │   ├── TeX.jsx           #   Renderizador KaTeX
 │   ├── Chapter.jsx       #   Wrapper de página con título
 │   ├── Section.jsx       #   Contenedor tipo tarjeta
-│   ├── Proof.jsx         #   Bloque de teorema/lema
-│   ├── Definition.jsx    #   Callout de definición
+│   ├── Proof.jsx         #   Bloque de teorema/lema/proposición
+│   ├── Definition.jsx    #   Callout de definición (4 variantes)
 │   ├── SimulatorCard.jsx #   Tarjeta para simuladores
 │   ├── FormulaBox.jsx    #   Display centrado de fórmulas
 │   ├── BitGrid.jsx       #   Array de bits clicable
@@ -101,10 +123,17 @@ src/
 ├── lib/                  # Funciones puras (sin React)
 │   ├── gf2.js            #   Operaciones GF(2), Hamming [7,4]
 │   ├── combinatorics.js  #   nCr, volumen de esfera, cotas
-│   └── galoisField.js    #   Aritmética F_q, Reed-Solomon
-├── content/              # Páginas de capítulos y apéndices
-└── styles/               # CSS global con Tailwind
+│   ├── galoisField.js    #   Aritmética F_q, Reed-Solomon
+│   └── quizData.js       #   Banco de preguntas por módulo
+├── content/              # Páginas de capítulos, apéndices y quizzes
+├── styles/               # CSS global, Tailwind y dark mode
+└── public/
+    └── 404.html          # SPA redirect para GitHub Pages
 ```
+
+## Deploy
+
+El deploy a GitHub Pages es automático via CI/CD en cada push a `main`. El workflow (`.github/workflows/deploy.yml`) ejecuta tests, build y deploy.
 
 ## Licencia
 

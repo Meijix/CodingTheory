@@ -28,3 +28,16 @@ export function hammingBoundMaxWords(n, t) {
 export function singletonBoundK(n, d) {
   return Math.max(0, n - d + 1)
 }
+
+export function plotkinBoundMaxWords(n, d) {
+  if (2 * d > n) return 2 * d / (2 * d - n)
+  return Infinity
+}
+
+export function gilbertVarshamovMinSize(n, d, q = 2) {
+  let vol = 0
+  for (let i = 0; i <= d - 2; i++) {
+    vol += nCr(n - 1, i) * Math.pow(q - 1, i)
+  }
+  return Math.ceil(Math.pow(q, n) / vol)
+}

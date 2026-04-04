@@ -577,3 +577,94 @@ export const quizAppF = [
     explanation: 'Reed-Solomon tiene $O(n^3)$ con Berlekamp-Welch; Hadamard tiene buena distancia pero tasa exponencialmente baja. Los expansores resolvieron ambos problemas.',
   },
 ]
+
+export const quizTarea3 = [
+  {
+    question: 'En la demostración de la desigualdad triangular coordenada a coordenada, si $x_i \\neq y_i$, ¿por qué $\\delta(x_i,z_i) + \\delta(z_i,y_i) \\geq 1$?',
+    options: [
+      'Porque $z_i$ es siempre diferente de ambos',
+      'Porque $z_i$ no puede ser igual a $x_i$ y a $y_i$ simultáneamente cuando $x_i \\neq y_i$',
+      'Porque $\\delta$ siempre devuelve 1',
+      'Porque la distancia es simétrica',
+    ],
+    answer: 1,
+    explanation: 'Si $x_i \\neq y_i$, entonces $z_i$ no puede ser igual a ambos. Al menos uno de $\\delta(x_i,z_i)$ o $\\delta(z_i,y_i)$ vale 1.',
+  },
+  {
+    question: 'Al perforar un código $(n, k, d)_q$ en una posición, ¿por qué la dimensión se mantiene en $k$?',
+    options: [
+      'Porque se agregan palabras nuevas',
+      'Porque con $d \\geq 2$, ningún par de palabras distintas colapsa al eliminar una coordenada',
+      'Porque la perforación no modifica las palabras',
+      'Porque $k$ no depende de $n$',
+    ],
+    answer: 1,
+    explanation: 'Para que dos palabras colapsen, deberían diferir únicamente en la coordenada eliminada (distancia 1). Como $d \\geq 2$, esto no ocurre.',
+  },
+  {
+    question: 'En la extensión de un código binario, ¿por qué la distancia sube de $d-1$ (impar) a $d$ (par)?',
+    options: [
+      'Porque se duplican los bits',
+      'Porque el bit de paridad fuerza peso par en todas las palabras, y la distancia (también peso de $x \\oplus y$) debe ser par',
+      'Porque se agregan más palabras código',
+      'Porque la cota de Singleton lo requiere',
+    ],
+    answer: 1,
+    explanation: 'El bit de paridad hace que $\\text{wt}(c)$ sea par para toda $c \\in C$. Como $\\Delta(x,y) = \\text{wt}(x \\oplus y)$, la distancia también es par. Siendo al menos $d-1$ (impar), sube a al menos $d$.',
+  },
+  {
+    question: 'Para construir un código MDS $(4, 2, 3)$ sobre $\\mathbb{F}_3$, ¿qué condición deben cumplir las columnas de la submatriz P?',
+    options: [
+      'Deben ser iguales',
+      'Deben ser el vector cero',
+      'Deben ser linealmente independientes sobre $\\mathbb{F}_3$',
+      'Deben tener entradas solo de 0 y 1',
+    ],
+    answer: 2,
+    explanation: 'Si las columnas de P fueran linealmente dependientes, existiría una combinación lineal que produce ceros en las posiciones de redundancia, generando una palabra de peso < 3.',
+  },
+  {
+    question: 'Dada $G = [I_k \\mid P]$, ¿cuál es la fórmula para la matriz de comprobación $H$?',
+    options: [
+      '$H = [P \\mid I_k]$',
+      '$H = [-P^T \\mid I_{n-k}]$',
+      '$H = [I_{n-k} \\mid P^T]$',
+      '$H = [G^T \\mid I_n]$',
+    ],
+    answer: 1,
+    explanation: 'De la condición $G \\cdot H^T = 0$ con $G = [I_k \\mid P]$, se deduce que $H = [-P^T \\mid I_{n-k}]$.',
+  },
+  {
+    question: 'La distancia mínima de un código se puede leer de $H$ como:',
+    options: [
+      'El rango de $H$',
+      'El número de filas de $H$',
+      'El mínimo número de columnas de $H$ que son linealmente dependientes',
+      'El determinante de $H$',
+    ],
+    answer: 2,
+    explanation: 'La distancia mínima $d$ es exactamente el menor número de columnas de $H$ cuya suma (en el campo) da el vector cero.',
+  },
+  {
+    question: 'En la cota de Griesmer, ¿qué propiedad tiene el código residual $C\'$?',
+    options: [
+      'Tiene dimensión $k$ y distancia $d$',
+      'Tiene dimensión $k-1$ y distancia $\\geq \\lceil d/2 \\rceil$',
+      'Tiene la misma longitud que $C$',
+      'Es siempre un código de repetición',
+    ],
+    answer: 1,
+    explanation: 'Al particionar G con la primera fila de peso $d$, el código residual tiene parámetros $(n-d, k-1, d\' \\geq \\lceil d/2 \\rceil)$.',
+  },
+  {
+    question: '¿Cuál es la cota de Griesmer para un código binario $(n, 4, 5)$?',
+    options: [
+      '$n \\geq 5 + 3 + 2 + 1 = 11$',
+      '$n \\geq 5 + 3 + 2 + 2 = 12$',
+      '$n \\geq 5 + 4 + 3 + 2 = 14$',
+      '$n \\geq 5 + 5 + 5 + 5 = 20$',
+    ],
+    answer: 0,
+    explanation: '$\\lceil 5/1 \\rceil + \\lceil 5/2 \\rceil + \\lceil 5/4 \\rceil + \\lceil 5/8 \\rceil = 5 + 3 + 2 + 1 = 11$.',
+  },
+]

@@ -4,6 +4,7 @@ import Quiz from '../components/Quiz'
 import {
   quizCh1, quizCh2, quizCh3, quizCh4,
   quizAppA, quizAppB, quizAppC, quizAppD, quizAppE, quizAppF,
+  quizTarea3,
 } from '../lib/quizData'
 
 const quizzes = {
@@ -17,6 +18,7 @@ const quizzes = {
   'quiz-decodificacion': { title: 'Quiz — Apéndice D: Decodificación Local', data: quizAppD },
   'quiz-repeat-accumulate': { title: 'Quiz — Apéndice E: Repeat-Accumulate', data: quizAppE },
   'quiz-complejidad': { title: 'Quiz — Apéndice F: Frontera de Complejidad', data: quizAppF },
+  'quiz-tarea3': { title: 'Quiz — Tarea 3: Ejercicios de Teoría de Códigos', data: quizTarea3 },
 }
 
 export default function QuizPage({ quizId }) {

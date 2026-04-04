@@ -5,7 +5,7 @@ import SearchDialog from './components/SearchDialog'
 import {
   BookOpen, Grid3X3, TrendingUp, Gem,
   Ruler, BookText, Binary, Search, Repeat, Cpu,
-  ClipboardCheck,
+  ClipboardCheck, FlaskConical,
 } from 'lucide-react'
 
 const IndexPage = lazy(() => import('./content/IndexPage'))
@@ -20,6 +20,7 @@ const AppendixD_Decoding = lazy(() => import('./content/AppendixD_Decoding'))
 const AppendixE_RA = lazy(() => import('./content/AppendixE_RA'))
 const AppendixF_Complexity = lazy(() => import('./content/AppendixF_Complexity'))
 const QuizPage = lazy(() => import('./content/QuizPage'))
+const Tarea3Exercises = lazy(() => import('./content/Tarea3Exercises'))
 
 const chapters = [
   { path: 'introduccion', tag: 'Capítulo 01', label: 'Introducción y Modelos de Error', icon: BookOpen, component: Ch1Introduction, quiz: 'quiz-introduccion' },
@@ -32,6 +33,7 @@ const chapters = [
   { path: 'decodificacion', tag: 'Apéndice D', label: 'Decodificación Local', icon: Search, component: AppendixD_Decoding, quiz: 'quiz-decodificacion' },
   { path: 'repeat-accumulate', tag: 'Apéndice E', label: 'Repeat-Accumulate', icon: Repeat, component: AppendixE_RA, quiz: 'quiz-repeat-accumulate' },
   { path: 'complejidad', tag: 'Apéndice F', label: 'Frontera de Complejidad', icon: Cpu, component: AppendixF_Complexity, quiz: 'quiz-complejidad' },
+  { path: 'tarea3', tag: 'Ejercicios', label: 'Tarea 3: Ejercicios a Profundidad', icon: FlaskConical, component: Tarea3Exercises, quiz: 'quiz-tarea3' },
 ]
 
 function LoadingSpinner() {

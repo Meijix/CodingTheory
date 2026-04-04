@@ -31,7 +31,7 @@ function SVGChart({ p }) {
   const ent = binaryEntropy(p)
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-md mx-auto">
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-md mx-auto" role="img" aria-label="Gráfico de capacidad del canal BSC y entropía binaria en función de la probabilidad de error p">
       {/* Ejes */}
       <line x1={pad.left} y1={toY(0)} x2={pad.left + w} y2={toY(0)} stroke="#94a3b8" strokeWidth="1" />
       <line x1={pad.left} y1={toY(0)} x2={pad.left} y2={toY(1)} stroke="#94a3b8" strokeWidth="1" />

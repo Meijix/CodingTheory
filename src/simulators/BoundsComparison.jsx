@@ -42,6 +42,8 @@ function BoundsChart({ curves, hover, onHover }) {
     <svg
       viewBox={`0 0 ${W} ${H}`}
       className="w-full"
+      role="img"
+      aria-label="Gráfico de cotas asintóticas: Singleton, Plotkin, Hamming, Elias-Bassalygo y Gilbert-Varshamov en el plano R vs delta"
       onMouseMove={(e) => {
         const rect = e.currentTarget.getBoundingClientRect()
         const x = (e.clientX - rect.left) / rect.width * W

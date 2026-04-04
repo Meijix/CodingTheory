@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { ClipboardCheck, Menu, X, Sun, Moon } from 'lucide-react'
+import { ClipboardCheck, Menu, X, Sun, Moon, Home } from 'lucide-react'
 import ProgressBar from './ProgressBar'
 import PageNavigation from './PageNavigation'
 import useProgress from '../lib/useProgress'
@@ -33,6 +33,38 @@ export default function Layout({ chapters, children }) {
       </NavLink>
 
       <nav className="flex-1 overflow-y-auto py-2">
+        <NavLink
+          to="/"
+          end
+          className={({ isActive }) =>
+            `flex items-start gap-3 px-4 py-3 mx-2 rounded-lg text-sm transition-colors ${
+              isActive
+                ? 'bg-slate-800 text-white dark:bg-indigo-600'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+            }`
+          }
+        >
+          {({ isActive }) => (
+            <>
+              <div className={`shrink-0 w-9 h-9 rounded-full flex items-center justify-center mt-0.5 ${
+                isActive ? 'bg-slate-700 dark:bg-indigo-500' : 'bg-slate-100 dark:bg-slate-700'
+              }`}>
+                <Home size={16} className={isActive ? 'text-white' : 'text-slate-500 dark:text-slate-400'} />
+              </div>
+              <div className="min-w-0">
+                <span className="block text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
+                  Índice
+                </span>
+                <span className={`block font-semibold leading-snug ${
+                  isActive ? 'text-white' : 'text-slate-700 dark:text-slate-200'
+                }`}>
+                  Índice General
+                </span>
+              </div>
+            </>
+          )}
+        </NavLink>
+
         {chapters.map((ch) => {
           const cp = chapterProgress(ch)
           return (

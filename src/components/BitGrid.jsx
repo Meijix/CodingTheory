@@ -6,10 +6,10 @@ export default function BitGrid({ bits, onClick, highlight = new Set(), colorSpl
         const isData = colorSplit > 0 && i < colorSplit
         const isParity = colorSplit > 0 && i >= colorSplit
 
-        let colorClass = 'bg-white text-slate-400 border-slate-200'
-        if (isHighlighted) colorClass = 'bg-red-200 border-red-300 text-red-900'
-        else if (isData) colorClass = 'bg-indigo-100 text-indigo-800 border-indigo-200'
-        else if (isParity) colorClass = 'bg-amber-100 text-amber-800 border-amber-200'
+        let colorClass = 'bg-white dark:bg-slate-700 text-slate-400 dark:text-slate-300 border-slate-200 dark:border-slate-600'
+        if (isHighlighted) colorClass = 'bg-red-200 dark:bg-red-900/50 border-red-300 dark:border-red-700 text-red-900 dark:text-red-300'
+        else if (isData) colorClass = 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-300 border-indigo-200 dark:border-indigo-700'
+        else if (isParity) colorClass = 'bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-700'
 
         return (
           <button

@@ -7,6 +7,7 @@ import Remark from '../components/Remark'
 import FormulaBox from '../components/FormulaBox'
 import TeX from '../components/TeX'
 import StudyQuestions from '../components/StudyQuestions'
+import Example from '../components/Example'
 import GaloisFieldCalc from '../simulators/GaloisFieldCalc'
 import WeightEnumerator from '../simulators/WeightEnumerator'
 
@@ -52,6 +53,32 @@ export default function AppendixB_Fundamentals() {
             Los elementos se representan como polinomios de grado <TeX>{'< s'}</TeX> con aritmética módulo <TeX>f</TeX>.
           </p>
         </Definition>
+
+        <Example title="Construccion de F_4 = F_2[x]/(x^2+x+1)" steps={[
+          <div key="s1">
+            <p><strong>Paso 1:</strong> Elegimos el polinomio irreducible <TeX>{'f(x) = x^2 + x + 1'}</TeX> sobre <TeX>{'\\mathbb{F}_2'}</TeX>.</p>
+            <p className="mt-2">Verificamos que es irreducible: <TeX>{'f(0) = 0 + 0 + 1 = 1 \\neq 0'}</TeX> y <TeX>{'f(1) = 1 + 1 + 1 = 1 \\neq 0'}</TeX>. No tiene raices en <TeX>{'\\mathbb{F}_2'}</TeX>, asi que es irreducible.</p>
+          </div>,
+          <div key="s2">
+            <p><strong>Paso 2:</strong> Los elementos de <TeX>{'\\mathbb{F}_4 = \\mathbb{F}_2[x]/(x^2+x+1)'}</TeX> son polinomios de grado <TeX>{'< 2'}</TeX>:</p>
+            <ul className="list-disc pl-5 mt-2 space-y-1">
+              <li><TeX>{'0'}</TeX></li>
+              <li><TeX>{'1'}</TeX></li>
+              <li><TeX>{'\\alpha'}</TeX> (la clase de <TeX>x</TeX>)</li>
+              <li><TeX>{'\\alpha + 1'}</TeX> (la clase de <TeX>{'x + 1'}</TeX>)</li>
+            </ul>
+            <p className="mt-2">Son exactamente <TeX>{'2^2 = 4'}</TeX> elementos.</p>
+          </div>,
+          <div key="s3">
+            <p><strong>Paso 3:</strong> Aritmetica. Como <TeX>{'\\alpha^2 + \\alpha + 1 = 0'}</TeX>, tenemos <TeX>{'\\alpha^2 = \\alpha + 1'}</TeX>.</p>
+            <ul className="list-disc pl-5 mt-2 space-y-1">
+              <li><TeX>{'\\alpha \\cdot \\alpha = \\alpha^2 = \\alpha + 1'}</TeX></li>
+              <li><TeX>{'\\alpha \\cdot (\\alpha + 1) = \\alpha^2 + \\alpha = (\\alpha + 1) + \\alpha = 1'}</TeX></li>
+              <li>Asi <TeX>{'\\alpha^{-1} = \\alpha + 1'}</TeX> y <TeX>{'(\\alpha+1)^{-1} = \\alpha'}</TeX></li>
+            </ul>
+            <p className="mt-2">El grupo multiplicativo <TeX>{'\\mathbb{F}_4^* = \\{1, \\alpha, \\alpha+1\\}'}</TeX> es ciclico de orden 3, generado por <TeX>{'\\alpha'}</TeX>.</p>
+          </div>
+        ]} />
       </Section>
 
       <GaloisFieldCalc />
@@ -86,6 +113,20 @@ export default function AppendixB_Fundamentals() {
             <TeX>{'\\dim(C) = n - (n-k) = k'}</TeX>.
           </p>
         </Proof>
+
+        <Example title="Rank-Nullity en Hamming [7,4]">
+          <p>
+            El codigo de Hamming <TeX>{'[7, 4, 3]_2'}</TeX> tiene:
+          </p>
+          <ul className="list-disc pl-5 mt-2 space-y-1">
+            <li><TeX>{'n = 7'}</TeX> (longitud de bloque)</li>
+            <li><TeX>{'\\dim(C) = k = 4'}</TeX> (dimension del codigo, 4 bits de informacion)</li>
+            <li><TeX>{'\\dim(C^\\perp) = n - k = 7 - 4 = 3'}</TeX> (dimension del dual, 3 bits de paridad)</li>
+          </ul>
+          <p className="mt-2">
+            Verificacion: <TeX>{'\\dim(C) + \\dim(C^\\perp) = 4 + 3 = 7 = n'}</TeX>. La matriz generatriz <TeX>G</TeX> es <TeX>{'4 \\times 7'}</TeX> (4 filas generan <TeX>C</TeX>) y la matriz de paridad <TeX>H</TeX> es <TeX>{'3 \\times 7'}</TeX> (3 filas generan <TeX>{'C^\\perp'}</TeX>).
+          </p>
+        </Example>
 
         <Theorem id="6.2.3" title="Dual del dual" variant="proposition">
           <p><TeX>{'(C^\\perp)^\\perp = C'}</TeX>. El dual del dual recupera el código original.</p>
@@ -123,6 +164,35 @@ export default function AppendixB_Fundamentals() {
             Conocer los pesos de <TeX>C</TeX> determina completamente los pesos de <TeX>{'C^\\perp'}</TeX>.
           </p>
         </Theorem>
+
+        <Example title="MacWilliams para Hamming [7,4]" steps={[
+          <div key="s1">
+            <p><strong>Paso 1:</strong> Los pesos del codigo de Hamming <TeX>{'[7,4,3]_2'}</TeX> son:</p>
+            <ul className="list-disc pl-5 mt-2 space-y-1">
+              <li><TeX>{'A_0 = 1'}</TeX> (la palabra cero)</li>
+              <li><TeX>{'A_3 = 7'}</TeX> (7 codewords de peso 3)</li>
+              <li><TeX>{'A_4 = 7'}</TeX> (7 codewords de peso 4)</li>
+              <li><TeX>{'A_7 = 1'}</TeX> (la palabra todo-unos)</li>
+            </ul>
+            <p className="mt-2">Total: <TeX>{'|C| = 1 + 7 + 7 + 1 = 16 = 2^4'}</TeX>. El enumerador es <TeX>{'W_C(z) = 1 + 7z^3 + 7z^4 + z^7'}</TeX>.</p>
+          </div>,
+          <div key="s2">
+            <p><strong>Paso 2:</strong> Aplicamos MacWilliams con <TeX>{'q = 2'}</TeX>, <TeX>{'n = 7'}</TeX>, <TeX>{'|C| = 16'}</TeX>:</p>
+            <FormulaBox className="mt-2">
+              <TeX block>{'W_{C^\\perp}(z) = \\frac{1}{16}(1+z)^7 \\cdot W_C\\!\\left(\\frac{1-z}{1+z}\\right)'}</TeX>
+            </FormulaBox>
+            <p className="mt-2">Sustituimos <TeX>{'u = \\frac{1-z}{1+z}'}</TeX> en <TeX>{'W_C(u) = 1 + 7u^3 + 7u^4 + u^7'}</TeX>.</p>
+          </div>,
+          <div key="s3">
+            <p><strong>Paso 3:</strong> El dual <TeX>{'C^\\perp'}</TeX> del Hamming <TeX>{'[7,4]'}</TeX> es el codigo simplex <TeX>{'[7,3]'}</TeX>.</p>
+            <p className="mt-2">Resultado: <TeX>{'W_{C^\\perp}(z) = 1 + 7z^4'}</TeX>.</p>
+            <ul className="list-disc pl-5 mt-2 space-y-1">
+              <li><TeX>{'A_0^\\perp = 1'}</TeX> (la palabra cero)</li>
+              <li><TeX>{'A_4^\\perp = 7'}</TeX> (todas las codewords no nulas tienen peso 4)</li>
+            </ul>
+            <p className="mt-2">Total: <TeX>{'|C^\\perp| = 1 + 7 = 8 = 2^3'}</TeX>. El codigo simplex es equidistante con <TeX>{'d^\\perp = 4'}</TeX>.</p>
+          </div>
+        ]} />
 
         <Remark title="Importancia práctica">
           <p>La distribución de pesos determina la probabilidad de error no detectado cuando se usa

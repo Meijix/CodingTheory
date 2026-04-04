@@ -8,6 +8,7 @@ import Algorithm from '../components/Algorithm'
 import FormulaBox from '../components/FormulaBox'
 import TeX from '../components/TeX'
 import StudyQuestions from '../components/StudyQuestions'
+import Example from '../components/Example'
 
 export default function AppendixF_Complexity() {
   return (
@@ -44,6 +45,38 @@ export default function AppendixF_Complexity() {
           </p>
         </Definition>
 
+        <Example title="Verificando expansion en un grafo pequeno" steps={[
+          <div>
+            <p><strong>Setup:</strong> Grafo bipartito <TeX>{'G = (L, R, E)'}</TeX> con <TeX>{'|L| = 4'}</TeX> nodos izquierdos,
+            <TeX>{' |R| = 6'}</TeX> nodos derechos, grado <TeX>{'D = 3'}</TeX> (cada nodo izquierdo tiene 3 vecinos).
+            Queremos verificar si es un <TeX>{'(1/2, 0.75)'}</TeX>-expansor.</p>
+          </div>,
+          <div>
+            <p><strong>Conexiones:</strong></p>
+            <ul className="list-disc pl-5 mt-1 space-y-1">
+              <li>Nodo 1 → vecinos <TeX>{'{a, b, c}'}</TeX></li>
+              <li>Nodo 2 → vecinos <TeX>{'{c, d, e}'}</TeX></li>
+              <li>Nodo 3 → vecinos <TeX>{'{a, e, f}'}</TeX></li>
+              <li>Nodo 4 → vecinos <TeX>{'{b, d, f}'}</TeX></li>
+            </ul>
+          </div>,
+          <div>
+            <p><strong>Test con <TeX>{'S = \\{1, 2\\}'}</TeX>:</strong> Como <TeX>{'|S| = 2 \\le \\alpha n = 0.5 \\times 4 = 2'}</TeX>, debemos verificar expansion.</p>
+            <p className="mt-2">Vecinos: <TeX>{'\\Gamma(S) = \\{a, b, c\\} \\cup \\{c, d, e\\} = \\{a, b, c, d, e\\}'}</TeX>.</p>
+            <p className="mt-2"><TeX>{'|\\Gamma(S)| = 5'}</TeX>. Necesitamos <TeX>{'|\\Gamma(S)| \\ge \\beta \\cdot D \\cdot |S| = 0.75 \\times 3 \\times 2 = 4.5'}</TeX>.</p>
+            <p className="mt-2">Como <TeX>{'5 \\ge 4.5'}</TeX>, la condicion se cumple para este subconjunto.</p>
+          </div>,
+          <div>
+            <p><strong>Test con otros subconjuntos de tamano ≤ 2:</strong></p>
+            <ul className="list-disc pl-5 mt-1 space-y-1">
+              <li><TeX>{'S = \\{1\\}: |\\Gamma| = 3 \\ge 0.75 \\times 3 \\times 1 = 2.25'}</TeX> ✓</li>
+              <li><TeX>{'S = \\{1, 3\\}: \\Gamma = \\{a, b, c, e, f\\}, |\\Gamma| = 5 \\ge 4.5'}</TeX> ✓</li>
+              <li><TeX>{'S = \\{2, 4\\}: \\Gamma = \\{b, c, d, e, f\\}, |\\Gamma| = 5 \\ge 4.5'}</TeX> ✓</li>
+            </ul>
+            <p className="mt-2">Si todos los subconjuntos <TeX>{'S'}</TeX> con <TeX>{'|S| \\le 2'}</TeX> cumplen la cota, el grafo es un <TeX>{'(1/2, 0.75)'}</TeX>-expansor.</p>
+          </div>,
+        ]} />
+
         <Theorem id="10.2.2" title="Existencia de expansores" variant="theorem">
           <p>Para todo <TeX>{'\\varepsilon > 0'}</TeX>, existen grafos bipartitos <TeX>D</TeX>-regulares
             que son <TeX>{'(\\alpha, (1-\\varepsilon))'}</TeX>-expansores con <TeX>{'D = O(1/\\varepsilon)'}</TeX> y{' '}
@@ -79,6 +112,31 @@ export default function AppendixF_Complexity() {
             cada código interior tiene distancia relativa <TeX>{'\\ge \\beta'}</TeX>, entonces el código
             expansor tiene distancia relativa <TeX>{'\\ge \\alpha'}</TeX>.</p>
         </Theorem>
+
+        <Example title="Por que la expansion impide codewords de peso bajo" steps={[
+          <p>
+            <strong>Idea:</strong> Supongamos que existe una codeword no nula <TeX>c</TeX> con soporte <TeX>{'S = \\text{supp}(c)'}</TeX>
+            donde <TeX>{'|S| < \\alpha n'}</TeX>. Veamos por que la expansion lleva a una contradiccion.
+          </p>,
+          <div>
+            <p><strong>Caso extremo — peso 1:</strong> Supongamos <TeX>{'|S| = 1'}</TeX>, es decir, solo un bit esta en 1.
+            Ese bit participa en <TeX>D</TeX> checks (nodos derechos).</p>
+            <p className="mt-2">En cada uno de esos checks, la restriccion de <TeX>c</TeX> tiene exactamente <strong>1 bit en 1</strong> entre <TeX>D</TeX> entradas.
+            Es decir, la restriccion tiene peso 1.</p>
+          </div>,
+          <div>
+            <p><strong>Contradiccion:</strong> El codigo interior <TeX>{'C_j'}</TeX> tiene distancia relativa <TeX>{'\\ge \\beta > 3/4'}</TeX>,
+            por lo que su distancia minima es <TeX>{'d \\ge \\beta D > 1'}</TeX> (para <TeX>{'D \\ge 2'}</TeX>).</p>
+            <p className="mt-2">Un vector de peso 1 no puede ser codeword de <TeX>{'C_j'}</TeX>, porque <TeX>{'1 < d'}</TeX>.
+            Como la restriccion debe ser una codeword valida del codigo interior, tenemos una <strong>contradiccion</strong>.</p>
+          </div>,
+          <p>
+            <strong>Caso general:</strong> Para <TeX>{'|S|'}</TeX> pequeno (pero {'>'} 1), la expansion garantiza que existen
+            muchos nodos "unicos" — checks conectados a exactamente un nodo de <TeX>S</TeX>.
+            En estos nodos, la restriccion tiene peso 1, produciendo la misma contradiccion.
+            Por lo tanto, toda codeword no nula tiene peso <TeX>{'\\ge \\alpha n'}</TeX>.
+          </p>,
+        ]} />
 
         <Proof title="Demostración (esbozo)." variant="theorem">
           <p>
@@ -120,6 +178,47 @@ export default function AppendixF_Complexity() {
             <p className="text-slate-400">// Con análisis refinado: O(n) amortizado</p>
           </div>
         </Algorithm>
+
+        <Example title="Bit-flipping: 2 iteraciones" steps={[
+          <div>
+            <p><strong>Setup:</strong> Codigo expansor con 6 bits y 4 checks. Codeword transmitida: <TeX>{'c = (0,0,0,0,0,0)'}</TeX>.
+            Recibida con 2 errores: <TeX>{'y = (1,1,0,0,0,0)'}</TeX> (bits 1 y 2 invertidos).</p>
+            <p className="mt-2">Checks: <TeX>{'c_1'}</TeX> verifica bits <TeX>{'{1,2,3}'}</TeX>, <TeX>{'c_2'}</TeX> verifica <TeX>{'{2,4,5}'}</TeX>,
+            <TeX>{' c_3'}</TeX> verifica <TeX>{'{1,3,6}'}</TeX>, <TeX>{'c_4'}</TeX> verifica <TeX>{'{4,5,6}'}</TeX>.</p>
+          </div>,
+          <div>
+            <p><strong>Estado inicial:</strong> Evaluamos los checks con <TeX>{'y = (1,1,0,0,0,0)'}</TeX>:</p>
+            <ul className="list-disc pl-5 mt-1 space-y-1">
+              <li><TeX>{'c_1: 1 \\oplus 1 \\oplus 0 = 0'}</TeX> ✓ satisfecho</li>
+              <li><TeX>{'c_2: 1 \\oplus 0 \\oplus 0 = 1'}</TeX> ✗ insatisfecho</li>
+              <li><TeX>{'c_3: 1 \\oplus 0 \\oplus 0 = 1'}</TeX> ✗ insatisfecho</li>
+              <li><TeX>{'c_4: 0 \\oplus 0 \\oplus 0 = 0'}</TeX> ✓ satisfecho</li>
+            </ul>
+          </div>,
+          <div>
+            <p><strong>Iteracion 1 — contar checks insatisfechos por bit:</strong></p>
+            <ul className="list-disc pl-5 mt-1 space-y-1">
+              <li>Bit 1: en <TeX>{'c_1'}</TeX>(✓) y <TeX>{'c_3'}</TeX>(✗) → 1 de 2 insatisfecho</li>
+              <li>Bit 2: en <TeX>{'c_1'}</TeX>(✓) y <TeX>{'c_2'}</TeX>(✗) → 1 de 2 insatisfecho</li>
+              <li>Bit 3: en <TeX>{'c_1'}</TeX>(✓) y <TeX>{'c_3'}</TeX>(✗) → 1 de 2 insatisfecho</li>
+              <li>Bit 4: en <TeX>{'c_2'}</TeX>(✗) y <TeX>{'c_4'}</TeX>(✓) → 1 de 2 insatisfecho</li>
+              <li>Bit 5: en <TeX>{'c_2'}</TeX>(✗) y <TeX>{'c_4'}</TeX>(✓) → 1 de 2 insatisfecho</li>
+              <li>Bit 6: en <TeX>{'c_3'}</TeX>(✗) y <TeX>{'c_4'}</TeX>(✓) → 1 de 2 insatisfecho</li>
+            </ul>
+            <p className="mt-2">Ningun bit tiene <em>mas de la mitad</em> de checks insatisfechos (umbral: {'>'} 1). Refinamos: con el decodificador local de cada check, <TeX>{'c_2'}</TeX> corrige bit 2 a 0 y <TeX>{'c_3'}</TeX> corrige bit 1 a 0.</p>
+          </div>,
+          <div>
+            <p><strong>Despues de la correccion local:</strong> <TeX>{'y = (0,0,0,0,0,0)'}</TeX>.</p>
+            <p className="mt-2"><strong>Iteracion 2 — re-evaluamos:</strong></p>
+            <ul className="list-disc pl-5 mt-1 space-y-1">
+              <li><TeX>{'c_1: 0 \\oplus 0 \\oplus 0 = 0'}</TeX> ✓</li>
+              <li><TeX>{'c_2: 0 \\oplus 0 \\oplus 0 = 0'}</TeX> ✓</li>
+              <li><TeX>{'c_3: 0 \\oplus 0 \\oplus 0 = 0'}</TeX> ✓</li>
+              <li><TeX>{'c_4: 0 \\oplus 0 \\oplus 0 = 0'}</TeX> ✓</li>
+            </ul>
+            <p className="mt-2">Todos los checks satisfechos. Decodificacion exitosa en 2 iteraciones. Los 2 errores fueron corregidos.</p>
+          </div>,
+        ]} />
 
         <Theorem id="10.4.1" title="Decodificación lineal" variant="theorem">
           <p>El bit-flipping decoder corrige <TeX>{'\\lfloor \\alpha n / 4 \\rfloor'}</TeX> errores

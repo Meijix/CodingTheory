@@ -11,6 +11,7 @@ import BoundsComparison from '../simulators/BoundsComparison'
 import SingletonBound from '../simulators/SingletonBound'
 import HammingSphere from '../simulators/HammingSphere'
 import EntropyVisualizer from '../simulators/EntropyVisualizer'
+import Example from '../components/Example'
 import StudyQuestions from '../components/StudyQuestions'
 
 export default function Ch3Bounds() {
@@ -70,6 +71,21 @@ export default function Ch3Bounds() {
               <TeX>{'\\Pr[\\cup A_i] = \\Pr[V \\ge 1] \\le \\mathbb{E}[V] = \\sum \\Pr[A_i]'}</TeX> (por Markov).</p>
           </Proof>
 
+          <Example title="Cota de la unión con 3 eventos">
+            <p>
+              Sean <TeX>{'A_1, A_2, A_3'}</TeX> eventos con <TeX>{'\\Pr[A_1] = 0.3'}</TeX>,{' '}
+              <TeX>{'\\Pr[A_2] = 0.2'}</TeX>, <TeX>{'\\Pr[A_3] = 0.1'}</TeX>. Entonces:
+            </p>
+            <FormulaBox className="mt-2">
+              <TeX block>{'\\Pr[A_1 \\cup A_2 \\cup A_3] \\le 0.3 + 0.2 + 0.1 = 0.6'}</TeX>
+            </FormulaBox>
+            <p className="mt-2">
+              La probabilidad real podria ser menor (si los eventos se solapan), pero la cota de la union
+              garantiza que no excede 0.6. Esto es util cuando los eventos son "malas propiedades" de un
+              codigo aleatorio: si la suma de probabilidades es <TeX>{'< 1'}</TeX>, existe un codigo sin ninguna.
+            </p>
+          </Example>
+
           <Theorem id="3.1.6" title="Desigualdad de Markov" variant="lemma">
             <p>Para variable no negativa <TeX>V</TeX> y <TeX>{'t > 0'}</TeX>:</p>
             <FormulaBox className="mt-2">
@@ -82,6 +98,20 @@ export default function Ch3Bounds() {
               <TeX>{'\\mathbb{E}[V] = \\sum_x \\Pr(x) V(x) \\ge \\sum_{x: V(x) \\ge t} \\Pr(x) \\cdot t = t \\cdot \\Pr[V \\ge t]'}</TeX>.
             </p>
           </Proof>
+
+          <Example title="Markov: E[X]=5, acotar Pr[X >= 50]">
+            <p>
+              Sea <TeX>X</TeX> una variable aleatoria no negativa con <TeX>{'\\mathbb{E}[X] = 5'}</TeX>.
+              Aplicando la desigualdad de Markov con <TeX>{'t = 50'}</TeX>:
+            </p>
+            <FormulaBox className="mt-2">
+              <TeX block>{'\\Pr[X \\ge 50] \\le \\frac{\\mathbb{E}[X]}{50} = \\frac{5}{50} = 0.1'}</TeX>
+            </FormulaBox>
+            <p className="mt-2">
+              Sin saber nada mas sobre la distribucion de <TeX>X</TeX>, podemos garantizar que la
+              probabilidad de que <TeX>X</TeX> sea al menos 10 veces su esperanza no supera el 10%.
+            </p>
+          </Example>
 
           <Definition title="Definición 3.1.7 — Varianza">
             <FormulaBox className="mt-2">
@@ -196,6 +226,47 @@ export default function Ch3Bounds() {
             </p>
           </Definition>
 
+          <Example title="Calculo de H_2(0.11)" steps={[
+            <div key="s1">
+              <p>Queremos calcular la entropia binaria <TeX>{'H_2(0.11)'}</TeX>. Recordemos la formula:</p>
+              <FormulaBox className="mt-2">
+                <TeX block>{'H_2(x) = -x\\log_2 x - (1-x)\\log_2(1-x)'}</TeX>
+              </FormulaBox>
+            </div>,
+            <div key="s2">
+              <p>Sustituimos <TeX>{'x = 0.11'}</TeX>:</p>
+              <FormulaBox className="mt-2">
+                <TeX block>{'H_2(0.11) = -0.11 \\cdot \\log_2(0.11) - 0.89 \\cdot \\log_2(0.89)'}</TeX>
+              </FormulaBox>
+            </div>,
+            <div key="s3">
+              <p>Calculamos cada logaritmo:</p>
+              <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs space-y-1">
+                <p><TeX>{'\\log_2(0.11) = \\ln(0.11)/\\ln(2) \\approx -3.184'}</TeX></p>
+                <p><TeX>{'\\log_2(0.89) = \\ln(0.89)/\\ln(2) \\approx -0.168'}</TeX></p>
+              </div>
+            </div>,
+            <div key="s4">
+              <p>Sustituimos los valores:</p>
+              <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs space-y-1">
+                <p><TeX>{'- 0.11 \\times (-3.184) = 0.350'}</TeX></p>
+                <p><TeX>{'- 0.89 \\times (-0.168) = 0.150'}</TeX></p>
+              </div>
+              <FormulaBox className="mt-2">
+                <TeX block>{'H_2(0.11) \\approx 0.350 + 0.150 = 0.500'}</TeX>
+              </FormulaBox>
+            </div>,
+            <div key="s5">
+              <p>Resultado: <TeX>{'H_2(0.11) \\approx 0.5'}</TeX>.</p>
+              <p className="mt-2">
+                Esto significa que con proporcion de errores <TeX>{'p = 0.11'}</TeX>, el volumen de la bola
+                de Hamming crece como <TeX>{'2^{0.5n}'}</TeX> — la raiz cuadrada de <TeX>{'2^n'}</TeX>.
+                La entropia esta lejos del maximo 1 (que se alcanza en <TeX>{'p = 0.5'}</TeX>), indicando
+                que la bola es una fraccion relativamente pequena del espacio total.
+              </p>
+            </div>,
+          ]} />
+
           <Definition title="Definición 3.3.2 — Volumen de bola de Hamming">
             <FormulaBox className="mt-2">
               <TeX block>{'\\text{Vol}_q(r, n) = \\sum_{i=0}^{r} \\binom{n}{i}(q-1)^i'}</TeX>
@@ -227,6 +298,46 @@ export default function Ch3Bounds() {
             </FormulaBox>
             <p>Para la cota sin el factor <TeX>{'o(n)'}</TeX>, se usa que la suma es dominada por su término máximo multiplicado por un polinomio en <TeX>n</TeX>.</p>
           </Proof>
+
+          <Example title="Vol_2(2, 10) exacto vs aproximacion entropica" steps={[
+            <div key="s1">
+              <p>Calculamos el volumen exacto de la bola de Hamming binaria con <TeX>{'r = 2'}</TeX> y <TeX>{'n = 10'}</TeX>:</p>
+              <FormulaBox className="mt-2">
+                <TeX block>{'\\text{Vol}_2(2, 10) = \\sum_{i=0}^{2} \\binom{10}{i} = \\binom{10}{0} + \\binom{10}{1} + \\binom{10}{2}'}</TeX>
+              </FormulaBox>
+            </div>,
+            <div key="s2">
+              <p>Evaluamos cada termino:</p>
+              <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs space-y-1">
+                <p><TeX>{'\\binom{10}{0} = 1'}</TeX></p>
+                <p><TeX>{'\\binom{10}{1} = 10'}</TeX></p>
+                <p><TeX>{'\\binom{10}{2} = 45'}</TeX></p>
+              </div>
+              <FormulaBox className="mt-2">
+                <TeX block>{'\\text{Vol}_2(2, 10) = 1 + 10 + 45 = 56'}</TeX>
+              </FormulaBox>
+            </div>,
+            <div key="s3">
+              <p>Ahora la aproximacion entropica. Aqui <TeX>{'p = r/n = 2/10 = 0.2'}</TeX>:</p>
+              <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs space-y-1">
+                <p><TeX>{'H_2(0.2) = -0.2\\log_2(0.2) - 0.8\\log_2(0.8)'}</TeX></p>
+                <p><TeX>{'= -0.2 \\times (-2.322) - 0.8 \\times (-0.322)'}</TeX></p>
+                <p><TeX>{'= 0.464 + 0.258 = 0.722'}</TeX></p>
+              </div>
+            </div>,
+            <div key="s4">
+              <p>La cota superior de la Proposicion 3.3.3 da:</p>
+              <FormulaBox className="mt-2">
+                <TeX block>{'\\text{Vol}_2(2, 10) \\le 2^{H_2(0.2) \\cdot 10} = 2^{7.22} \\approx 149'}</TeX>
+              </FormulaBox>
+              <p className="mt-2">
+                Comparacion: el valor exacto es <strong>56</strong> y la cota entropica da <strong>149</strong>.
+                La cota sobreestima por un factor de ~2.7, lo cual es razonable para <TeX>{'n = 10'}</TeX>.
+                Para <TeX>n</TeX> grande, el factor polinomial <TeX>{'(n+1)'}</TeX> se vuelve negligible
+                frente al exponencial, y la aproximacion se ajusta asintoticamente.
+              </p>
+            </div>,
+          ]} />
 
           <Remark title="Importancia de la Proposición 3.3.3">
             <p>Esta es la herramienta clave que conecta las cotas combinatorias (que involucran volúmenes

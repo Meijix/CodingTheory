@@ -7,6 +7,7 @@ import Remark from '../components/Remark'
 import FormulaBox from '../components/FormulaBox'
 import TeX from '../components/TeX'
 import StudyQuestions from '../components/StudyQuestions'
+import Example from '../components/Example'
 import HadamardVisualizer from '../simulators/HadamardVisualizer'
 
 export default function AppendixC_Hadamard() {
@@ -34,6 +35,50 @@ export default function AppendixC_Hadamard() {
             <TeX>{'f_x(r) = \\langle x, r \\rangle'}</TeX> sobre <TeX>{'\\mathbb{F}_2^k'}</TeX>.
             El código de Hadamard es el conjunto de todas las <TeX>{'2^k'}</TeX> funciones lineales.</p>
         </Remark>
+        <Example title="Codificacion Hadamard de x = 101 (k = 3)" steps={[
+          <div key="s1">
+            <p><strong>Paso 1:</strong> Para <TeX>{'k = 3'}</TeX>, la codeword de <TeX>{'x = 101'}</TeX> se forma evaluando <TeX>{'\\langle x, r \\rangle \\mod 2'}</TeX> para los <TeX>{'2^3 = 8'}</TeX> vectores <TeX>{'r \\in \\mathbb{F}_2^3'}</TeX>.</p>
+            <p className="mt-2">El mensaje <TeX>{'x = (1, 0, 1)'}</TeX> define la funcion lineal <TeX>{'f_x(r) = r_1 \\oplus r_3'}</TeX>.</p>
+          </div>,
+          <div key="s2">
+            <p><strong>Paso 2:</strong> Calculamos <TeX>{'\\langle 101, r \\rangle'}</TeX> para cada <TeX>r</TeX>:</p>
+            <div className="overflow-x-auto mt-2">
+              <table className="w-full text-xs text-center border-collapse font-mono">
+                <thead><tr className="bg-indigo-100 dark:bg-indigo-900/40">
+                  <th className="border dark:border-indigo-700 p-1"><TeX>r</TeX></th>
+                  <th className="border dark:border-indigo-700 p-1">000</th>
+                  <th className="border dark:border-indigo-700 p-1">001</th>
+                  <th className="border dark:border-indigo-700 p-1">010</th>
+                  <th className="border dark:border-indigo-700 p-1">011</th>
+                  <th className="border dark:border-indigo-700 p-1">100</th>
+                  <th className="border dark:border-indigo-700 p-1">101</th>
+                  <th className="border dark:border-indigo-700 p-1">110</th>
+                  <th className="border dark:border-indigo-700 p-1">111</th>
+                </tr></thead>
+                <tbody><tr>
+                  <td className="border dark:border-indigo-700 p-1 font-bold"><TeX>{'\\langle 101, r \\rangle'}</TeX></td>
+                  <td className="border dark:border-indigo-700 p-1">0</td>
+                  <td className="border dark:border-indigo-700 p-1">1</td>
+                  <td className="border dark:border-indigo-700 p-1">0</td>
+                  <td className="border dark:border-indigo-700 p-1">1</td>
+                  <td className="border dark:border-indigo-700 p-1">1</td>
+                  <td className="border dark:border-indigo-700 p-1">0</td>
+                  <td className="border dark:border-indigo-700 p-1">1</td>
+                  <td className="border dark:border-indigo-700 p-1">0</td>
+                </tr></tbody>
+              </table>
+            </div>
+            <p className="mt-2">Por ejemplo: <TeX>{'\\langle 101, 011 \\rangle = 1{\\cdot}0 + 0{\\cdot}1 + 1{\\cdot}1 = 1'}</TeX>.</p>
+          </div>,
+          <div key="s3">
+            <p><strong>Paso 3:</strong> La codeword es <TeX>{'C(101) = 01011010'}</TeX>.</p>
+            <ul className="list-disc pl-5 mt-2 space-y-1">
+              <li>Peso: <TeX>{'\\text{wt}(C(101)) = 4 = 2^{3-1} = n/2'}</TeX>, como predice el Teorema 7.2.1.</li>
+              <li>Longitud: <TeX>{'n = 2^3 = 8'}</TeX> bits para codificar <TeX>{'k = 3'}</TeX> bits de mensaje.</li>
+              <li>Tasa: <TeX>{'R = 3/8 = 0.375'}</TeX>.</li>
+            </ul>
+          </div>
+        ]} />
       </Section>
 
       <HadamardVisualizer />
@@ -102,6 +147,37 @@ export default function AppendixC_Hadamard() {
           </FormulaBox>
           <p className="text-xs text-slate-600 mt-1">La "energía" se conserva entre el dominio original y el de Fourier.</p>
         </Theorem>
+
+        <Example title="WHT de f(x) = (-1)^{x_1} para k = 2" steps={[
+          <div key="s1">
+            <p><strong>Paso 1:</strong> Definimos <TeX>{'f: \\mathbb{F}_2^2 \\to \\mathbb{R}'}</TeX> como <TeX>{'f(x) = (-1)^{x_1}'}</TeX>.</p>
+            <p className="mt-2">Evaluamos sobre todos los vectores:</p>
+            <ul className="list-disc pl-5 mt-1 space-y-1">
+              <li><TeX>{'f(00) = (-1)^0 = +1'}</TeX></li>
+              <li><TeX>{'f(01) = (-1)^0 = +1'}</TeX></li>
+              <li><TeX>{'f(10) = (-1)^1 = -1'}</TeX></li>
+              <li><TeX>{'f(11) = (-1)^1 = -1'}</TeX></li>
+            </ul>
+          </div>,
+          <div key="s2">
+            <p><strong>Paso 2:</strong> Calculamos <TeX>{'\\hat{f}(s) = \\frac{1}{4}\\sum_{x} f(x)(-1)^{\\langle s, x \\rangle}'}</TeX> para cada <TeX>{'s \\in \\mathbb{F}_2^2'}</TeX>:</p>
+            <ul className="list-disc pl-5 mt-2 space-y-1">
+              <li><TeX>{'\\hat{f}(00) = \\tfrac{1}{4}[(+1)(+1) + (+1)(+1) + (-1)(+1) + (-1)(+1)] = \\tfrac{1}{4}(0) = 0'}</TeX></li>
+              <li><TeX>{'\\hat{f}(01) = \\tfrac{1}{4}[(+1)(+1) + (+1)(-1) + (-1)(+1) + (-1)(-1)] = \\tfrac{1}{4}(0) = 0'}</TeX></li>
+              <li><TeX>{'\\hat{f}(10) = \\tfrac{1}{4}[(+1)(+1) + (+1)(+1) + (-1)(-1) + (-1)(-1)] = \\tfrac{1}{4}(4) = 1'}</TeX></li>
+              <li><TeX>{'\\hat{f}(11) = \\tfrac{1}{4}[(+1)(+1) + (+1)(-1) + (-1)(-1) + (-1)(+1)] = \\tfrac{1}{4}(0) = 0'}</TeX></li>
+            </ul>
+            <p className="mt-2">Solo <TeX>{'\\hat{f}(10) = 1'}</TeX> es no nulo. Esto tiene sentido: <TeX>{'f(x) = (-1)^{\\langle 10, x \\rangle}'}</TeX> es exactamente el caracter <TeX>{'\\chi_{10}'}</TeX>.</p>
+          </div>,
+          <div key="s3">
+            <p><strong>Paso 3:</strong> Verificamos Parseval:</p>
+            <ul className="list-disc pl-5 mt-2 space-y-1">
+              <li>Lado izquierdo: <TeX>{'\\sum_s \\hat{f}(s)^2 = 0^2 + 0^2 + 1^2 + 0^2 = 1'}</TeX></li>
+              <li>Lado derecho: <TeX>{'\\frac{1}{2^2}\\sum_x f(x)^2 = \\frac{1}{4}(1 + 1 + 1 + 1) = 1'}</TeX></li>
+            </ul>
+            <p className="mt-2">Ambos lados son iguales a 1. La energia se conserva entre el dominio original y el de Fourier.</p>
+          </div>
+        ]} />
 
         <Remark title="Conexión con Hadamard">
           <p>Las codewords de Hadamard son precisamente las <em>funciones de caracteres</em> evaluadas en{' '}

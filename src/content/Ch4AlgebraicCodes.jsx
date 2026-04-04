@@ -13,6 +13,7 @@ import BoundsComparison from '../simulators/BoundsComparison'
 import ReedSolomonEval from '../simulators/ReedSolomonEval'
 import RSDecoder from '../simulators/RSDecoder'
 import GVGreedyDemo from '../simulators/GVGreedyDemo'
+import Example from '../components/Example'
 import StudyQuestions from '../components/StudyQuestions'
 
 export default function Ch4AlgebraicCodes() {
@@ -170,6 +171,40 @@ export default function Ch4AlgebraicCodes() {
           </ul>
         </Remark>
 
+        <Example title="Verificando Singleton y Plotkin para [7,4,3] y [10,4,6]" steps={[
+          <div key="s1">
+            <p><strong>Codigo [7,4,3]:</strong> Verificamos la cota de Singleton <TeX>{'k \\le n - d + 1'}</TeX>:</p>
+            <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs">
+              <p><TeX>{'k = 4 \\le 7 - 3 + 1 = 5 \\quad \\checkmark'}</TeX></p>
+            </div>
+            <p className="mt-2">El codigo de Hamming [7,4,3] satisface Singleton holgadamente.</p>
+          </div>,
+          <div key="s2">
+            <p><strong>Codigo [10,4,6] binario:</strong> Verificamos Singleton:</p>
+            <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs">
+              <p><TeX>{'k = 4 \\le 10 - 6 + 1 = 5 \\quad \\checkmark'}</TeX></p>
+            </div>
+            <p className="mt-2">Singleton se satisface. Pero veamos que dice Plotkin...</p>
+          </div>,
+          <div key="s3">
+            <p><strong>[10,4,6] binario vs Plotkin:</strong> Como <TeX>{'d = 6 > n/2 = 5'}</TeX>, aplicamos caso (2):</p>
+            <FormulaBox className="mt-2">
+              <TeX block>{'|C| \\le \\frac{2d}{2d - n} = \\frac{2 \\times 6}{2 \\times 6 - 10} = \\frac{12}{2} = 6'}</TeX>
+            </FormulaBox>
+          </div>,
+          <div key="s4">
+            <p>Pero un codigo con <TeX>{'k = 4'}</TeX> tiene <TeX>{'|C| = 2^4 = 16'}</TeX> palabras codigo.</p>
+            <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs">
+              <p><TeX>{'16 > 6'}</TeX> — <strong>viola Plotkin</strong></p>
+            </div>
+            <p className="mt-2">
+              Conclusion: un codigo <TeX>{'(10, 4, 6)_2'}</TeX> <strong>no puede existir</strong>.
+              Singleton es necesaria pero no suficiente: Plotkin da restricciones mas fuertes cuando
+              la distancia relativa <TeX>{'\\delta > 1/2'}</TeX>.
+            </p>
+          </div>,
+        ]} />
+
         <SingletonBound />
       </Section>
 
@@ -184,6 +219,27 @@ export default function Ch4AlgebraicCodes() {
             <li>Si <TeX>{'d > (1 - 1/q)n'}</TeX>: <TeX>{'|C| \\le \\frac{qd}{qd - (q-1)n}'}</TeX></li>
           </ol>
         </Theorem>
+
+        <Example title="Plotkin: n=10, d=6, q=2" steps={[
+          <div key="s1">
+            <p>Dado un codigo binario con <TeX>{'n = 10'}</TeX> y <TeX>{'d = 6'}</TeX>. Primero verificamos que caso aplica:</p>
+            <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs">
+              <p><TeX>{'(1 - 1/q) \\cdot n = (1 - 1/2) \\cdot 10 = 5'}</TeX></p>
+              <p><TeX>{'d = 6 > 5'}</TeX> — aplica el caso (2)</p>
+            </div>
+          </div>,
+          <div key="s2">
+            <p>Aplicamos la formula del caso (2) con <TeX>{'q = 2'}</TeX>:</p>
+            <FormulaBox className="mt-2">
+              <TeX block>{'|C| \\le \\frac{qd}{qd - (q-1)n} = \\frac{2 \\cdot 6}{2 \\cdot 6 - 1 \\cdot 10} = \\frac{12}{12 - 10} = \\frac{12}{2} = 6'}</TeX>
+            </FormulaBox>
+          </div>,
+          <div key="s3">
+            <p>Interpretacion: cualquier codigo binario de longitud 10 con distancia minima 6 tiene <strong>a lo sumo 6 palabras codigo</strong>.</p>
+            <p className="mt-2">En terminos de tasa: <TeX>{'R = \\log_2(6)/10 \\approx 0.258'}</TeX>.</p>
+            <p className="mt-2">La cota asintótica de Plotkin para <TeX>{'\\delta = 0.6'}</TeX> da <TeX>{'R \\le 1 - 2(0.6) = -0.2'}</TeX>, es decir <TeX>{'R = 0'}</TeX>. Para <TeX>n</TeX> finito aun es posible tener un codigo pequeno, pero asintoticamente la tasa colapsa a cero.</p>
+          </div>,
+        ]} />
 
         <Theorem id="4.4.2" title="Plotkin asintótico" variant="corollary">
           <p>Para <TeX>{'0 \\le \\delta \\le 1 - 1/q'}</TeX>:</p>
@@ -347,6 +403,41 @@ export default function Ch4AlgebraicCodes() {
             Parámetros: <TeX>{'[n, k, n-k+1]_q'}</TeX>. Código <strong>MDS</strong>.
           </p>
         </Definition>
+
+        <Example title="Codificacion RS: P(x) = 3 + 2x sobre F_7" steps={[
+          <div key="s1">
+            <p>Usamos <TeX>{'\\text{RS}[6, 2]'}</TeX> sobre <TeX>{'\\mathbb{F}_7'}</TeX> con puntos de evaluacion <TeX>{'\\alpha_1 = 1, \\alpha_2 = 2, \\ldots, \\alpha_6 = 6'}</TeX>.</p>
+            <p className="mt-2">El mensaje determina el polinomio <TeX>{'P(x) = 3 + 2x'}</TeX> (grado <TeX>{'< k = 2'}</TeX>).</p>
+            <p className="mt-1 text-xs text-slate-500">Parametros: <TeX>{'[n, k, d] = [6, 2, 5]'}</TeX> — codigo MDS.</p>
+          </div>,
+          <div key="s2">
+            <p>Evaluamos <TeX>{'P(x) = 3 + 2x'}</TeX> en cada punto (aritmetica mod 7):</p>
+            <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs space-y-1">
+              <p><TeX>{'P(1) = 3 + 2(1) = 5 \\pmod{7}'}</TeX></p>
+              <p><TeX>{'P(2) = 3 + 2(2) = 7 \\equiv 0 \\pmod{7}'}</TeX></p>
+              <p><TeX>{'P(3) = 3 + 2(3) = 9 \\equiv 2 \\pmod{7}'}</TeX></p>
+            </div>
+          </div>,
+          <div key="s3">
+            <p>Continuamos las evaluaciones:</p>
+            <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs space-y-1">
+              <p><TeX>{'P(4) = 3 + 2(4) = 11 \\equiv 4 \\pmod{7}'}</TeX></p>
+              <p><TeX>{'P(5) = 3 + 2(5) = 13 \\equiv 6 \\pmod{7}'}</TeX></p>
+              <p><TeX>{'P(6) = 3 + 2(6) = 15 \\equiv 1 \\pmod{7}'}</TeX></p>
+            </div>
+          </div>,
+          <div key="s4">
+            <p>La palabra codigo resultante es:</p>
+            <FormulaBox className="mt-2">
+              <TeX block>{'c = (P(1), P(2), P(3), P(4), P(5), P(6)) = (5, 0, 2, 4, 6, 1)'}</TeX>
+            </FormulaBox>
+            <p className="mt-2">
+              Cualquier otro mensaje produce un polinomio diferente <TeX>{'Q(x)'}</TeX>. Como <TeX>{'P - Q'}</TeX> tiene
+              grado <TeX>{'\\le 1'}</TeX>, coinciden en a lo sumo 1 punto, asi que difieren en al menos{' '}
+              <TeX>{'n - (k-1) = 6 - 1 = 5 = d'}</TeX> posiciones. Esto confirma que RS es MDS.
+            </p>
+          </div>,
+        ]} />
 
         <Theorem id="" title="RS es MDS">
           <p>El código Reed-Solomon tiene distancia exactamente <TeX>{'d = n - k + 1'}</TeX>.</p>

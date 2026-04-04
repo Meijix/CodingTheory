@@ -8,6 +8,7 @@ import Algorithm from '../components/Algorithm'
 import FormulaBox from '../components/FormulaBox'
 import TeX from '../components/TeX'
 import StudyQuestions from '../components/StudyQuestions'
+import Example from '../components/Example'
 import LocalDecoder from '../simulators/LocalDecoder'
 
 export default function AppendixD_Decoding() {
@@ -46,6 +47,32 @@ export default function AppendixD_Decoding() {
             <p>3. <span className="text-yellow-300">Retornar</span> y[r] ⊕ y[r']</p>
           </div>
         </Algorithm>
+
+        <Example title="Decodificador local de Hadamard en accion" steps={[
+          <p>
+            <strong>Datos:</strong> Mensaje <TeX>{'x = 110'}</TeX> (en <TeX>{'\\mathbb{F}_2^3'}</TeX>).
+            La codeword de Hadamard es <TeX>{'y = (\\langle x, r \\rangle)_{r \\in \\mathbb{F}_2^3}'}</TeX>, indexada por los 8 vectores de 3 bits.
+            Queremos recuperar <TeX>{'x_0'}</TeX> (el primer bit, que vale <strong>1</strong>).
+          </p>,
+          <p>
+            <strong>Paso 1:</strong> Elegir <TeX>{'r'}</TeX> al azar. Supongamos <TeX>{'r = 011'}</TeX>.{' '}
+            Construimos <TeX>{"r' = r \\oplus e_0 = 011 \\oplus 100 = 111"}</TeX> (invertimos la coordenada 0).
+          </p>,
+          <p>
+            <strong>Paso 2:</strong> Consultamos <TeX>{'y[011]'}</TeX> y <TeX>{'y[111]'}</TeX>.{' '}
+            Calculamos: <TeX>{'y[011] = \\langle 110, 011 \\rangle = 1 \\cdot 0 + 1 \\cdot 1 + 0 \\cdot 1 = 1'}</TeX>.{' '}
+            Y <TeX>{'y[111] = \\langle 110, 111 \\rangle = 1 \\cdot 1 + 1 \\cdot 1 + 0 \\cdot 1 = 0'}</TeX>.
+          </p>,
+          <p>
+            <strong>Paso 3:</strong> Retornamos <TeX>{'y[011] \\oplus y[111] = 1 \\oplus 0 = 1'}</TeX>.{' '}
+            Esto coincide con <TeX>{'x_0 = 1'}</TeX>. El decodificador recupero correctamente el bit usando solo <strong>2 consultas</strong>.
+          </p>,
+          <p>
+            <strong>Por que funciona:</strong>{' '}
+            <TeX>{'y[r] \\oplus y[r\'] = \\langle x, r \\rangle \\oplus \\langle x, r \\oplus e_0 \\rangle = \\langle x, r \\rangle \\oplus \\langle x, r \\rangle \\oplus \\langle x, e_0 \\rangle = x_0'}</TeX>.{' '}
+            Los terminos <TeX>{'\\langle x, r \\rangle'}</TeX> se cancelan, dejando solo <TeX>{'x_0'}</TeX>.
+          </p>,
+        ]} />
 
         <Proof title="Demostración del Teorema 8.1.2." variant="theorem">
           <p>
@@ -86,6 +113,20 @@ export default function AppendixD_Decoding() {
           </FormulaBox>
         </Definition>
 
+        <Example title="Radio de Johnson para Hadamard">
+          <p>
+            Para el codigo de Hadamard con distancia relativa <TeX>{'\\delta = 1/2'}</TeX>, calculamos el radio de Johnson:
+          </p>
+          <p className="mt-2">
+            <TeX block>{'\\rho_J = \\frac{1}{2}\\left(1 - \\sqrt{1 - 2\\delta}\\right) = \\frac{1}{2}\\left(1 - \\sqrt{1 - 2 \\cdot \\frac{1}{2}}\\right) = \\frac{1}{2}(1 - \\sqrt{0}) = \\frac{1}{2}'}</TeX>
+          </p>
+          <p className="mt-2">
+            Comparando: el radio de decodificacion unica es <TeX>{'\\rho_u \\approx \\delta/2 = 1/4'}</TeX>, pero list decoding
+            permite decodificar hasta radio <TeX>{'\\rho_J = 1/2'}</TeX> — el doble de errores, a cambio de obtener
+            una lista (de tamano polinomial) de posibles mensajes en vez de uno solo.
+          </p>
+        </Example>
+
         <Theorem id="8.2.2" title="Radio de Johnson" variant="theorem">
           <p>Un código binario con distancia relativa <TeX>{'\\delta'}</TeX> es list-decodable hasta radio:</p>
           <FormulaBox className="mt-2">
@@ -123,6 +164,33 @@ export default function AppendixD_Decoding() {
           <p>El código de Hadamard es 3-LTC. El verificador elige <TeX>{'r, s'}</TeX> al azar y verifica{' '}
             <TeX>{'y[r] \\oplus y[s] = y[r \\oplus s]'}</TeX> (linealidad).</p>
         </Theorem>
+
+        <Example title="Test BLR de linealidad" steps={[
+          <p>
+            <strong>Setup:</strong> Sea <TeX>{'x = 11'}</TeX> (en <TeX>{'\\mathbb{F}_2^2'}</TeX>).
+            La codeword de Hadamard es <TeX>{'y = (y[00], y[01], y[10], y[11]) = (0, 1, 1, 0)'}</TeX>,
+            donde <TeX>{'y[r] = \\langle 11, r \\rangle'}</TeX>.
+            El test BLR verifica linealidad: elige <TeX>{'r, s'}</TeX> al azar y chequea <TeX>{'y[r] \\oplus y[s] = y[r \\oplus s]'}</TeX>.
+          </p>,
+          <p>
+            <strong>Paso 1:</strong> Elegimos <TeX>{'r = 01'}</TeX> y <TeX>{'s = 10'}</TeX>.{' '}
+            Calculamos <TeX>{'r \\oplus s = 01 \\oplus 10 = 11'}</TeX>.
+          </p>,
+          <p>
+            <strong>Paso 2:</strong> Consultamos 3 posiciones:{' '}
+            <TeX>{'y[01] = 1'}</TeX>, <TeX>{'y[10] = 1'}</TeX>, <TeX>{'y[11] = 0'}</TeX>.
+          </p>,
+          <p>
+            <strong>Paso 3:</strong> Verificamos: <TeX>{'y[01] \\oplus y[10] = 1 \\oplus 1 = 0 = y[11]'}</TeX>.{' '}
+            El test <strong>acepta</strong>, lo cual es correcto porque <TeX>y</TeX> es una codeword valida de Hadamard.
+            Para una codeword valida, el test siempre acepta (probabilidad 1).
+          </p>,
+          <p>
+            <strong>Caso con error:</strong> Supongamos que <TeX>{'y[11]'}</TeX> se corrompe a 1, quedando <TeX>{"y' = (0, 1, 1, 1)"}</TeX>.
+            Con <TeX>{'r = 01, s = 10'}</TeX>: <TeX>{"y'[01] \\oplus y'[10] = 1 \\oplus 1 = 0 \\ne 1 = y'[11]"}</TeX>.
+            El test <strong>rechaza</strong>, detectando que <TeX>{"y'"}</TeX> no es lineal.
+          </p>,
+        ]} />
 
         <Proof title="Demostración." variant="proposition">
           <p>

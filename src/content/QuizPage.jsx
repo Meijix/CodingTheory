@@ -26,7 +26,7 @@ export default function QuizPage({ quizId }) {
   return (
     <Chapter title={quiz.title}>
       <Section>
-        <p className="text-slate-600 mb-4">
+        <p className="text-slate-600 dark:text-slate-400 mb-4">
           Responde todas las preguntas y presiona <strong>Verificar respuestas</strong> para ver tu resultado.
         </p>
         <Quiz title="Evaluación" questions={quiz.data} />

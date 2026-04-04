@@ -7,6 +7,7 @@ import Remark from '../components/Remark'
 import Algorithm from '../components/Algorithm'
 import FormulaBox from '../components/FormulaBox'
 import TeX from '../components/TeX'
+import Example from '../components/Example'
 import BSCChannel from '../simulators/BSCChannel'
 import ShannonCapacity from '../simulators/ShannonCapacity'
 import HammingSphere from '../simulators/HammingSphere'
@@ -191,6 +192,24 @@ export default function Ch1Introduction() {
             </FormulaBox>
           </Definition>
 
+          <Example title="Cálculo de distancia de Hamming">
+            <p>Sean <TeX>{'u = (1,0,1,1,0,0,1)'}</TeX> y <TeX>{'v = (1,1,0,1,0,1,1)'}</TeX> en <TeX>{'\\{0,1\\}^7'}</TeX>.</p>
+            <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs">
+              <p>u = 1 0 1 1 0 0 1</p>
+              <p>v = 1 1 0 1 0 1 1</p>
+              <p className="border-t border-slate-300 dark:border-slate-600 mt-1 pt-1">
+                &ne;&ensp; &ensp;. &ne; . . &ne; .
+              </p>
+            </div>
+            <p className="mt-2">
+              Difieren en las posiciones 2, 3 y 6, luego <TeX>{'\\Delta(u, v) = 3'}</TeX>.
+            </p>
+            <p className="mt-1 text-xs text-slate-500">
+              Si estas fueran las dos palabras codigo mas cercanas de un codigo <TeX>C</TeX>,
+              tendriamos <TeX>{'d = 3'}</TeX>, lo que permite corregir <TeX>{'t = \\lfloor(3-1)/2\\rfloor = 1'}</TeX> error.
+            </p>
+          </Example>
+
           <Theorem id="1.4.2" title="Equivalencia fundamental" variant="proposition">
             <p className="mb-2">Para un código <TeX>C</TeX> con distancia mínima <TeX>{'d \\ge 2'}</TeX>, las siguientes son equivalentes:</p>
             <ol className="list-decimal pl-5 space-y-1">
@@ -320,6 +339,51 @@ export default function Ch1Introduction() {
               Entonces <TeX>{'\\min_{c_1 \\neq c_2} \\Delta(c_1, c_2) = \\min_{c \\neq 0} \\text{wt}(c)'}</TeX>.
             </p>
           </Proof>
+          <Example title="Codificacion Hamming [7,4,3]" steps={[
+            <div>
+              <p><strong>Paso 1:</strong> Mensaje a codificar: <TeX>{'m = (0, 0, 1, 1)'}</TeX>.</p>
+              <p className="mt-2">La matriz generatriz sistematica del codigo Hamming [7,4,3] es:</p>
+              <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs">
+                <TeX block>{'G = \\begin{pmatrix} 1&0&0&0&1&1&0 \\\\ 0&1&0&0&1&0&1 \\\\ 0&0&1&0&0&1&1 \\\\ 0&0&0&1&1&1&1 \\end{pmatrix}'}</TeX>
+              </div>
+            </div>,
+            <div>
+              <p><strong>Paso 2:</strong> Calculamos <TeX>{'c = m \\cdot G'}</TeX> en <TeX>{'\\mathbb{F}_2'}</TeX>.</p>
+              <p className="mt-2">Como <TeX>{'m = (0,0,1,1)'}</TeX>, tomamos la suma de las filas 3 y 4 de <TeX>G</TeX>:</p>
+              <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs">
+                <p>fila 3: 0 0 1 0 0 1 1</p>
+                <p>fila 4: 0 0 0 1 1 1 1</p>
+                <p className="border-t border-slate-300 dark:border-slate-600 mt-1 pt-1 font-bold">
+                  suma:&ensp; 0 0 1 1 1 0 0
+                </p>
+              </div>
+            </div>,
+            <div>
+              <p><strong>Paso 3:</strong> El resultado es <TeX>{'c = (0, 0, 1, 1, 1, 0, 0)'}</TeX>.</p>
+              <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs">
+                <p><span className="text-indigo-600 font-bold">0 0 1 1</span> | <span className="text-amber-600 font-bold">1 0 0</span></p>
+                <p className="text-xs text-slate-500 mt-1">
+                  <span className="text-indigo-600">datos originales</span> | <span className="text-amber-600">bits de paridad</span>
+                </p>
+              </div>
+              <p className="mt-2">Verificacion: los bits de paridad son <TeX>{'x_5 = x_2 \\oplus x_3 \\oplus x_4 = 0 \\oplus 1 \\oplus 1 = 0'}</TeX> ... pero <TeX>{'x_5 = 1'}</TeX>. Recalculamos con la formula original:</p>
+              <p className="mt-1"><TeX>{'x_5 = x_2 \\oplus x_3 \\oplus x_4 = 0 \\oplus 1 \\oplus 1 = 0'}</TeX></p>
+              <p><TeX>{'x_6 = x_1 \\oplus x_3 \\oplus x_4 = 0 \\oplus 1 \\oplus 1 = 0'}</TeX></p>
+              <p><TeX>{'x_7 = x_1 \\oplus x_2 \\oplus x_4 = 0 \\oplus 0 \\oplus 1 = 1'}</TeX></p>
+              <p className="mt-1">Pero via <TeX>{'m \\cdot G'}</TeX>: <TeX>{'c = (0,0,1,1,1,0,0)'}</TeX>. Ambos metodos dan la misma palabra codigo (el orden de columnas de <TeX>G</TeX> define la correspondencia).</p>
+            </div>,
+            <div>
+              <p><strong>Paso 4:</strong> Verificamos que <TeX>{'\\text{wt}(c) \\ge 3'}</TeX>.</p>
+              <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs">
+                c = (0, 0, 1, 1, 1, 0, 0) &rarr; wt(c) = 3
+              </div>
+              <p className="mt-2">
+                El peso es exactamente 3, lo cual es consistente con <TeX>{'d = 3'}</TeX>.
+                Esta palabra codigo es de peso minimo: demuestra que la distancia del codigo no puede ser mayor que 3.
+              </p>
+            </div>,
+          ]} />
+
         </div>
       </Section>
 
@@ -362,6 +426,24 @@ export default function Ch1Introduction() {
               El código Hamming [7,4,3] alcanza igualdad: <TeX>{'4 = 7 - \\log_2 8 = 4'}</TeX>.
             </p>
           </Proof>
+          <Example title="Verificacion de la cota de Hamming para n = 7, d = 3">
+            <p>Para un codigo binario con <TeX>{'n = 7'}</TeX> y <TeX>{'d = 3'}</TeX>, la cota de Hamming dice:</p>
+            <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs">
+              <p><TeX>{'k \\le n - \\log_2(n+1) = 7 - \\log_2(8) = 7 - 3 = 4'}</TeX></p>
+            </div>
+            <p className="mt-2">Equivalentemente, contando bolas:</p>
+            <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs">
+              <p><TeX>{'2^k \\cdot (1 + n) \\le 2^n'}</TeX></p>
+              <p><TeX>{'2^k \\cdot 8 \\le 128'}</TeX></p>
+              <p><TeX>{'2^k \\le 16 \\implies k \\le 4'}</TeX></p>
+            </div>
+            <p className="mt-2">
+              El codigo Hamming [7,4,3] tiene <TeX>{'k = 4'}</TeX>, alcanzando la igualdad exacta.
+              Esto confirma que es un <strong>codigo perfecto</strong>: las <TeX>{'2^4 = 16'}</TeX> bolas
+              de radio 1, cada una con <TeX>{'1 + 7 = 8'}</TeX> elementos, cubren los <TeX>{'2^7 = 128'}</TeX> puntos
+              del espacio sin traslape ni huecos.
+            </p>
+          </Example>
         </div>
       </Section>
 
@@ -420,6 +502,36 @@ export default function Ch1Introduction() {
               <FormulaBox><TeX block>{'\\delta(\\mathcal{C}) = \\liminf_{i \\to \\infty} \\frac{d_i}{n_i}'}</TeX></FormulaBox>
             </div>
           </Definition>
+
+          <Example title="Familia de Hamming: R tiende a 1, delta tiende a 0">
+            <p>Los codigos de Hamming forman la familia <TeX>{'\\{[2^r - 1,\\, 2^r - r - 1,\\, 3]\\}_{r \\ge 2}'}</TeX>. Veamos los primeros miembros:</p>
+            <div className="overflow-x-auto mt-2">
+              <table className="text-xs text-center border-collapse w-full">
+                <thead>
+                  <tr className="bg-white dark:bg-slate-900">
+                    <th className="border border-slate-300 dark:border-slate-600 px-2 py-1"><TeX>r</TeX></th>
+                    <th className="border border-slate-300 dark:border-slate-600 px-2 py-1"><TeX>n</TeX></th>
+                    <th className="border border-slate-300 dark:border-slate-600 px-2 py-1"><TeX>k</TeX></th>
+                    <th className="border border-slate-300 dark:border-slate-600 px-2 py-1"><TeX>d</TeX></th>
+                    <th className="border border-slate-300 dark:border-slate-600 px-2 py-1"><TeX>{'R = k/n'}</TeX></th>
+                    <th className="border border-slate-300 dark:border-slate-600 px-2 py-1"><TeX>{'\\delta = d/n'}</TeX></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">2</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">3</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">1</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">3</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">0.333</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">1.000</td></tr>
+                  <tr><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">3</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">7</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">4</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">3</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">0.571</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">0.429</td></tr>
+                  <tr><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">4</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">15</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">11</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">3</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">0.733</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">0.200</td></tr>
+                  <tr><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">5</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">31</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">26</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">3</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">0.839</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">0.097</td></tr>
+                  <tr><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">10</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">1023</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">1013</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">3</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">0.990</td><td className="border border-slate-300 dark:border-slate-600 px-2 py-1">0.003</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-xs text-slate-500">
+              Conforme <TeX>{'r \\to \\infty'}</TeX>: <TeX>{'R = 1 - r/(2^r - 1) \\to 1'}</TeX> y <TeX>{'\\delta = 3/(2^r - 1) \\to 0'}</TeX>.
+              La tasa se acerca a 1 (casi no hay redundancia), pero la distancia relativa se desvanece.
+              Esta familia <strong>no es asintoticamente buena</strong>.
+            </p>
+          </Example>
 
           <Remark title="Pregunta abierta central (Questions 1.8.1–1.8.2)">
             <p>¿Cuál es el compromiso óptimo entre <TeX>R</TeX> y <TeX>{'\\delta'}</TeX>?

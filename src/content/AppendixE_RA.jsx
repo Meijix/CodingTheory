@@ -8,6 +8,7 @@ import Algorithm from '../components/Algorithm'
 import FormulaBox from '../components/FormulaBox'
 import TeX from '../components/TeX'
 import StudyQuestions from '../components/StudyQuestions'
+import Example from '../components/Example'
 import RepeatAccumulate from '../simulators/RepeatAccumulate'
 
 export default function AppendixE_RA() {
@@ -44,6 +45,41 @@ export default function AppendixE_RA() {
             Tasa: <TeX>{'R = k/(qk) = 1/q'}</TeX>. Para <TeX>{'q = 3'}</TeX>: <TeX>{'R = 1/3'}</TeX>.
           </p>
         </Definition>
+
+        <Example title="Codificacion RA con q=3" steps={[
+          <p>
+            <strong>Datos:</strong> Mensaje <TeX>{'m = 101'}</TeX> (<TeX>{'k = 3'}</TeX> bits), factor de repeticion <TeX>{'q = 3'}</TeX>.
+            La codeword tendra <TeX>{'n = qk = 9'}</TeX> bits. Tasa: <TeX>{'R = 3/9 = 1/3'}</TeX>.
+          </p>,
+          <p>
+            <strong>Etapa 1 — Repeat:</strong> Cada bit se repite 3 veces.{' '}
+            <TeX>{'m = 1\\,0\\,1 \\longrightarrow 1\\,1\\,1\\;|\\;0\\,0\\,0\\;|\\;1\\,1\\,1'}</TeX>.{' '}
+            Resultado: <TeX>{'r = (1,1,1,0,0,0,1,1,1)'}</TeX>.
+          </p>,
+          <p>
+            <strong>Etapa 2 — Interleave:</strong> Aplicamos una permutacion <TeX>{'\\pi'}</TeX>.
+            Supongamos <TeX>{'\\pi = (0,3,6,1,4,7,2,5,8)'}</TeX> (rota las posiciones).{' '}
+            Resultado: <TeX>{'b = (r_{\\pi(0)}, \\ldots, r_{\\pi(8)}) = (1, 0, 1, 1, 0, 1, 1, 0, 1)'}</TeX>.
+          </p>,
+          <p>
+            <strong>Etapa 3 — Accumulate:</strong> Suma acumulativa mod 2: <TeX>{'c_i = b_0 \\oplus b_1 \\oplus \\cdots \\oplus b_i'}</TeX>.
+          </p>,
+          <div>
+            <p><strong>Calculo del acumulador:</strong></p>
+            <ul className="list-disc pl-5 mt-1 space-y-1">
+              <li><TeX>{'c_0 = 1'}</TeX></li>
+              <li><TeX>{'c_1 = 1 \\oplus 0 = 1'}</TeX></li>
+              <li><TeX>{'c_2 = 1 \\oplus 0 \\oplus 1 = 0'}</TeX></li>
+              <li><TeX>{'c_3 = 0 \\oplus 1 = 1'}</TeX></li>
+              <li><TeX>{'c_4 = 1 \\oplus 0 = 1'}</TeX></li>
+              <li><TeX>{'c_5 = 1 \\oplus 1 = 0'}</TeX></li>
+              <li><TeX>{'c_6 = 0 \\oplus 1 = 1'}</TeX></li>
+              <li><TeX>{'c_7 = 1 \\oplus 0 = 1'}</TeX></li>
+              <li><TeX>{'c_8 = 1 \\oplus 1 = 0'}</TeX></li>
+            </ul>
+            <p className="mt-2">Codeword final: <TeX>{'c = (1, 1, 0, 1, 1, 0, 1, 1, 0)'}</TeX>.</p>
+          </div>,
+        ]} />
 
         <Theorem id="9.2.2" variant="proposition">
           <p>RA es un código lineal. Su codificación toma tiempo <TeX>{'O(n)'}</TeX>.</p>
@@ -87,6 +123,40 @@ export default function AppendixE_RA() {
           </ul>
         </Definition>
 
+        <Example title="Grafo de Tanner para un codigo [6,3]" steps={[
+          <div>
+            <p><strong>Datos:</strong> Consideremos un codigo <TeX>{'[6,3]'}</TeX> con matriz de paridad:</p>
+            <p className="mt-2">
+              <TeX block>{'H = \\begin{pmatrix} 1 & 1 & 0 & 1 & 0 & 0 \\\\ 0 & 1 & 1 & 0 & 1 & 0 \\\\ 1 & 0 & 1 & 0 & 0 & 1 \\end{pmatrix}'}</TeX>
+            </p>
+            <p className="mt-2">Tiene 3 filas (3 checks) y 6 columnas (6 bits). Cada fila tiene peso 3, cada columna peso 1 o 2.</p>
+          </div>,
+          <div>
+            <p><strong>Nodos del grafo de Tanner:</strong></p>
+            <ul className="list-disc pl-5 mt-1 space-y-1">
+              <li><strong>Izquierda (variables):</strong> 6 nodos: <TeX>{'v_1, v_2, v_3, v_4, v_5, v_6'}</TeX> (uno por bit)</li>
+              <li><strong>Derecha (checks):</strong> 3 nodos: <TeX>{'c_1, c_2, c_3'}</TeX> (uno por fila de <TeX>H</TeX>)</li>
+            </ul>
+          </div>,
+          <div>
+            <p><strong>Aristas</strong> (conectamos <TeX>{'v_j'}</TeX> a <TeX>{'c_i'}</TeX> cuando <TeX>{'H_{ij} = 1'}</TeX>):</p>
+            <ul className="list-disc pl-5 mt-1 space-y-1">
+              <li><TeX>{'c_1'}</TeX> se conecta a <TeX>{'v_1, v_2, v_4'}</TeX> (fila 1: posiciones con 1)</li>
+              <li><TeX>{'c_2'}</TeX> se conecta a <TeX>{'v_2, v_3, v_5'}</TeX> (fila 2)</li>
+              <li><TeX>{'c_3'}</TeX> se conecta a <TeX>{'v_1, v_3, v_6'}</TeX> (fila 3)</li>
+            </ul>
+          </div>,
+          <div>
+            <p><strong>Verificacion:</strong> La codeword <TeX>{'c = (1,1,0,0,1,1)'}</TeX> es valida si satisface todos los checks:</p>
+            <ul className="list-disc pl-5 mt-1 space-y-1">
+              <li><TeX>{'c_1: c_1 \\oplus c_2 \\oplus c_4 = 1 \\oplus 1 \\oplus 0 = 0'}</TeX> ✓</li>
+              <li><TeX>{'c_2: c_2 \\oplus c_3 \\oplus c_5 = 1 \\oplus 0 \\oplus 1 = 0'}</TeX> ✓</li>
+              <li><TeX>{'c_3: c_1 \\oplus c_3 \\oplus c_6 = 1 \\oplus 0 \\oplus 1 = 0'}</TeX> ✓</li>
+            </ul>
+            <p className="mt-2">Todos los checks valen 0, confirmando que <TeX>{'Hc^T = 0'}</TeX>.</p>
+          </div>,
+        ]} />
+
         <Theorem id="9.3.3" title="LDPC aleatorios alcanzan capacidad" variant="theorem">
           <p>Para el BSC con parámetro <TeX>p</TeX>, existen familias de códigos LDPC que logran
             tasa arbitrariamente cercana a la capacidad <TeX>{'C = 1 - H_2(p)'}</TeX> con
@@ -114,6 +184,44 @@ export default function AppendixE_RA() {
             <p className="mt-2 text-slate-400">// Complejidad por iteración: O(n · w_r)</p>
           </div>
         </Algorithm>
+
+        <Example title="Una iteracion de Belief Propagation" steps={[
+          <div>
+            <p><strong>Setup:</strong> Codigo con <TeX>{'H = \\begin{pmatrix} 1 & 1 & 1 \\end{pmatrix}'}</TeX> (un solo check de paridad sobre 3 bits).
+            Canal BSC con <TeX>{'p = 0.1'}</TeX>. Recibimos <TeX>{'y = (1, 0, 0)'}</TeX>.</p>
+            <p className="mt-2">LLR del canal: <TeX>{'\\lambda = \\log\\frac{1-p}{p} = \\log(9) \\approx 2.20'}</TeX>.</p>
+          </div>,
+          <div>
+            <p><strong>Inicializacion (variable → check):</strong> Cada variable envia su LLR del canal al check.</p>
+            <ul className="list-disc pl-5 mt-1 space-y-1">
+              <li><TeX>{'L(v_1 \\to c_1) = +2.20'}</TeX> (recibimos 1, canal dice "probablemente 1")</li>
+              <li><TeX>{'L(v_2 \\to c_1) = -2.20'}</TeX> (recibimos 0, canal dice "probablemente 0")</li>
+              <li><TeX>{'L(v_3 \\to c_1) = -2.20'}</TeX> (recibimos 0, canal dice "probablemente 0")</li>
+            </ul>
+            <p className="mt-1 text-xs text-slate-500">Signo positivo = creencia de que el bit es 1, negativo = creencia de que es 0.</p>
+          </div>,
+          <div>
+            <p><strong>Check → variable (1 iteracion):</strong> El check calcula la restriccion de paridad.
+            Para cada variable <TeX>{'v_j'}</TeX>, el mensaje del check usa los <em>otros</em> LLRs:</p>
+            <ul className="list-disc pl-5 mt-1 space-y-1">
+              <li><TeX>{'R(c_1 \\to v_1) = 2\\,\\text{arctanh}(\\tanh(-1.10) \\cdot \\tanh(-1.10)) \\approx +0.49'}</TeX></li>
+              <li><TeX>{'R(c_1 \\to v_2) = 2\\,\\text{arctanh}(\\tanh(+1.10) \\cdot \\tanh(-1.10)) \\approx -0.49'}</TeX></li>
+              <li><TeX>{'R(c_1 \\to v_3) = 2\\,\\text{arctanh}(\\tanh(+1.10) \\cdot \\tanh(-1.10)) \\approx -0.49'}</TeX></li>
+            </ul>
+          </div>,
+          <div>
+            <p><strong>Decision:</strong> Sumamos canal + mensajes de checks:</p>
+            <ul className="list-disc pl-5 mt-1 space-y-1">
+              <li><TeX>{'v_1: 2.20 + 0.49 = 2.69 > 0'}</TeX> → decision: <strong>1</strong></li>
+              <li><TeX>{'v_2: -2.20 - 0.49 = -2.69 < 0'}</TeX> → decision: <strong>0</strong></li>
+              <li><TeX>{'v_3: -2.20 - 0.49 = -2.69 < 0'}</TeX> → decision: <strong>0</strong></li>
+            </ul>
+            <p className="mt-2">
+              Estimacion: <TeX>{'\\hat{c} = (1, 0, 0)'}</TeX>. Paridad: <TeX>{'1 \\oplus 0 \\oplus 0 = 1 \\ne 0'}</TeX>.
+              El check aun falla — mas iteraciones reduciran el error si la codeword transmitida fue <TeX>{'(0, 0, 0)'}</TeX>.
+            </p>
+          </div>,
+        ]} />
 
         <Remark title="Convergencia">
           <p>En grafos sin ciclos (árboles), BP converge al decodificador óptimo en <TeX>{'O(\\text{diámetro})'}</TeX> iteraciones.

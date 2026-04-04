@@ -128,10 +128,10 @@ const outcomes = [
 ]
 
 const colorMap = {
-  indigo: { bg: 'bg-indigo-50', border: 'border-indigo-200', tag: 'text-indigo-700 bg-indigo-100', icon: 'bg-indigo-100 text-indigo-600', hover: 'hover:border-indigo-300' },
-  emerald: { bg: 'bg-emerald-50', border: 'border-emerald-200', tag: 'text-emerald-700 bg-emerald-100', icon: 'bg-emerald-100 text-emerald-600', hover: 'hover:border-emerald-300' },
-  amber: { bg: 'bg-amber-50', border: 'border-amber-200', tag: 'text-amber-700 bg-amber-100', icon: 'bg-amber-100 text-amber-600', hover: 'hover:border-amber-300' },
-  rose: { bg: 'bg-rose-50', border: 'border-rose-200', tag: 'text-rose-700 bg-rose-100', icon: 'bg-rose-100 text-rose-600', hover: 'hover:border-rose-300' },
+  indigo: { border: 'border-indigo-200 dark:border-indigo-800', tag: 'text-indigo-700 dark:text-indigo-300 bg-indigo-100 dark:bg-indigo-900/40', icon: 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400', hover: 'hover:border-indigo-300 dark:hover:border-indigo-600' },
+  emerald: { border: 'border-emerald-200 dark:border-emerald-800', tag: 'text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/40', icon: 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400', hover: 'hover:border-emerald-300 dark:hover:border-emerald-600' },
+  amber: { border: 'border-amber-200 dark:border-amber-800', tag: 'text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-900/40', icon: 'bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400', hover: 'hover:border-amber-300 dark:hover:border-amber-600' },
+  rose: { border: 'border-rose-200 dark:border-rose-800', tag: 'text-rose-700 dark:text-rose-300 bg-rose-100 dark:bg-rose-900/40', icon: 'bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400', hover: 'hover:border-rose-300 dark:hover:border-rose-600' },
 }
 
 export default function IndexPage() {
@@ -174,18 +174,18 @@ export default function IndexPage() {
       )}
 
       {/* Learning Outcomes */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm p-6">
         <div className="flex items-center gap-2 mb-4">
-          <Target size={20} className="text-indigo-600" />
-          <h2 className="text-xl font-bold text-slate-800">Objetivos de aprendizaje</h2>
+          <Target size={20} className="text-indigo-600 dark:text-indigo-400" />
+          <h2 className="text-xl font-bold text-slate-800 dark:text-white">Objetivos de aprendizaje</h2>
         </div>
-        <p className="text-slate-600 text-sm mb-4">
+        <p className="text-slate-600 dark:text-slate-400 text-sm mb-4">
           Al completar este curso serás capaz de:
         </p>
         <ol className="space-y-2">
           {outcomes.map((o, i) => (
-            <li key={i} className="flex items-start gap-3 text-sm text-slate-700">
-              <span className="shrink-0 w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold mt-0.5">
+            <li key={i} className="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300">
+              <span className="shrink-0 w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 flex items-center justify-center text-xs font-bold mt-0.5">
                 {i + 1}
               </span>
               {o}
@@ -195,12 +195,12 @@ export default function IndexPage() {
       </div>
 
       {/* Prerequisites */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm p-6">
         <div className="flex items-center gap-2 mb-4">
-          <Route size={20} className="text-emerald-600" />
-          <h2 className="text-xl font-bold text-slate-800">Requisitos previos</h2>
+          <Route size={20} className="text-emerald-600 dark:text-emerald-400" />
+          <h2 className="text-xl font-bold text-slate-800 dark:text-white">Requisitos previos</h2>
         </div>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700 dark:text-slate-300">
           <li className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
             Álgebra lineal (espacios vectoriales, matrices)
@@ -222,7 +222,7 @@ export default function IndexPage() {
 
       {/* Modules */}
       <div>
-        <h2 className="text-2xl font-extrabold text-slate-800 mb-6">Estructura del curso</h2>
+        <h2 className="text-2xl font-extrabold text-slate-800 dark:text-white mb-6">Estructura del curso</h2>
 
         <div className="space-y-8">
           {modules.map((mod) => {
@@ -276,7 +276,7 @@ export default function IndexPage() {
       </div>
 
       {/* Expectations */}
-      <div className="bg-slate-800 text-white rounded-xl p-6 shadow-sm">
+      <div className="bg-slate-800 dark:bg-slate-800/80 dark:border dark:border-slate-700 text-white rounded-xl p-6 shadow-sm">
         <h2 className="text-xl font-bold mb-3">Expectativas y metodología</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
           <div>

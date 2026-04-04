@@ -7,6 +7,7 @@ import Remark from '../components/Remark'
 import FormulaBox from '../components/FormulaBox'
 import TeX from '../components/TeX'
 import StudyQuestions from '../components/StudyQuestions'
+import Example from '../components/Example'
 import ParityCode from '../simulators/ParityCode'
 import RepetitionCode from '../simulators/RepetitionCode'
 import HammingSphere from '../simulators/HammingSphere'
@@ -47,6 +48,21 @@ export default function AppendixA_Distances() {
             <TeX>{'\\Delta(y,z)'}</TeX>.</p>
         </Proof>
 
+        <Example title="Verificando la desigualdad triangular">
+          <p>
+            Sean <TeX>{'x = 101'}</TeX>, <TeX>{'y = 110'}</TeX>, <TeX>{'z = 010'}</TeX> en <TeX>{'\\mathbb{F}_2^3'}</TeX>.
+          </p>
+          <ul className="list-disc pl-5 mt-2 space-y-1">
+            <li><TeX>{'\\Delta(x, y) = \\Delta(101, 110) = 2'}</TeX> (difieren en posiciones 2 y 3)</li>
+            <li><TeX>{'\\Delta(y, z) = \\Delta(110, 010) = 1'}</TeX> (difieren en posicion 1)</li>
+            <li><TeX>{'\\Delta(x, z) = \\Delta(101, 010) = 2'}</TeX> (difieren en posiciones 1 y 3)</li>
+          </ul>
+          <p className="mt-2">
+            Desigualdad triangular: <TeX>{'\\Delta(x, z) \\le \\Delta(x, y) + \\Delta(y, z)'}</TeX>{' '}
+            <TeX>{'\\Rightarrow 2 \\le 2 + 1 = 3'}</TeX>. Se cumple.
+          </p>
+        </Example>
+
         <Remark title="Consecuencia geométrica">
           <p>La desigualdad triangular es la razón por la cual el argumento de esferas disjuntas
             funciona. Si <TeX>y</TeX> está a distancia <TeX>{'\\le t'}</TeX> de <TeX>{'c_1'}</TeX> y
@@ -76,6 +92,24 @@ export default function AppendixA_Distances() {
           <p>Para códigos binarios: <TeX>{'\\text{wt}(x + y) = \\text{wt}(x) + \\text{wt}(y) - 2 \\cdot |\\text{supp}(x) \\cap \\text{supp}(y)|'}</TeX></p>
           <p className="text-xs text-slate-600 mt-1">donde <TeX>{'\\text{supp}(x) = \\{i : x_i \\neq 0\\}'}</TeX>.</p>
         </Theorem>
+
+        <Example title="Peso de una suma en F_2^4">
+          <p>
+            Sean <TeX>{'x = 1011'}</TeX> y <TeX>{'y = 0110'}</TeX> en <TeX>{'\\mathbb{F}_2^4'}</TeX>.
+          </p>
+          <ul className="list-disc pl-5 mt-2 space-y-1">
+            <li><TeX>{'\\text{wt}(x) = 3'}</TeX> (posiciones 1, 3, 4)</li>
+            <li><TeX>{'\\text{wt}(y) = 2'}</TeX> (posiciones 2, 3)</li>
+            <li><TeX>{'\\text{supp}(x) \\cap \\text{supp}(y) = \\{3\\}'}</TeX>, asi <TeX>{'|\\text{supp}(x) \\cap \\text{supp}(y)| = 1'}</TeX></li>
+            <li><TeX>{'x + y = 1011 \\oplus 0110 = 1101'}</TeX></li>
+          </ul>
+          <p className="mt-2">
+            Verificamos: <TeX>{'\\text{wt}(x + y) = \\text{wt}(1101) = 3'}</TeX>.
+          </p>
+          <p className="mt-1">
+            Por la formula: <TeX>{'\\text{wt}(x) + \\text{wt}(y) - 2|\\text{supp}(x) \\cap \\text{supp}(y)| = 3 + 2 - 2(1) = 3'}</TeX>. Coincide.
+          </p>
+        </Example>
       </Section>
 
       <Section>

@@ -7,6 +7,7 @@ import Remark from '../components/Remark'
 import Algorithm from '../components/Algorithm'
 import FormulaBox from '../components/FormulaBox'
 import TeX from '../components/TeX'
+import Example from '../components/Example'
 import HammingEncoder from '../simulators/HammingEncoder'
 import SyndromeDecoder from '../simulators/SyndromeDecoder'
 import WeightEnumerator from '../simulators/WeightEnumerator'
@@ -51,6 +52,20 @@ export default function Ch2LinearCodes() {
             </ol>
           </Definition>
 
+          <Example title="Aritmetica en F_5">
+            <p>El campo <TeX>{'\\mathbb{F}_5 = \\{0, 1, 2, 3, 4\\}'}</TeX> usa aritmetica modulo 5.</p>
+            <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs space-y-1">
+              <p><strong>Suma:</strong> <TeX>{'3 + 4 = 7 \\equiv 2 \\pmod{5}'}</TeX></p>
+              <p><strong>Producto:</strong> <TeX>{'3 \\times 4 = 12 \\equiv 2 \\pmod{5}'}</TeX></p>
+              <p><strong>Inverso aditivo de 3:</strong> <TeX>{'5 - 3 = 2'}</TeX>, pues <TeX>{'3 + 2 = 5 \\equiv 0'}</TeX></p>
+              <p><strong>Inverso multiplicativo de 3:</strong> <TeX>{'3^{-1} = 2'}</TeX>, pues <TeX>{'3 \\times 2 = 6 \\equiv 1 \\pmod{5}'}</TeX></p>
+            </div>
+            <p className="mt-2 text-xs text-slate-500">
+              Todo elemento no nulo tiene inverso multiplicativo porque 5 es primo.
+              Por ejemplo, los inversos son: <TeX>{'1^{-1}=1,\\; 2^{-1}=3,\\; 3^{-1}=2,\\; 4^{-1}=4'}</TeX>.
+            </p>
+          </Example>
+
           <Theorem id="2.1.3" title="Tamaño de campos finitos">
             <p>Todo campo finito tiene tamaño <TeX>{'p^s'}</TeX> para algún primo <TeX>p</TeX> y entero{' '}
               <TeX>{'s \\ge 1'}</TeX>. Recíprocamente, para todo primo <TeX>p</TeX> y <TeX>{'s \\ge 1'}</TeX>,
@@ -94,6 +109,22 @@ export default function Ch2LinearCodes() {
               <li><TeX>{'\\forall \\alpha \\in \\mathbb{F}_q, v \\in S: \\alpha v \\in S'}</TeX> (cerrado bajo producto escalar)</li>
             </ol>
           </Definition>
+
+          <Example title="Subespacio de dimension 2 en F_2^4">
+            <p>Consideremos los vectores <TeX>{'v_1 = (1,0,1,0)'}</TeX> y <TeX>{'v_2 = (0,1,1,0)'}</TeX> en <TeX>{'\\mathbb{F}_2^4'}</TeX>.</p>
+            <p className="mt-2">El subespacio <TeX>{'S = \\text{span}(v_1, v_2)'}</TeX> contiene todas las combinaciones lineales <TeX>{'\\alpha_1 v_1 + \\alpha_2 v_2'}</TeX> con <TeX>{'\\alpha_i \\in \\{0,1\\}'}</TeX>:</p>
+            <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs space-y-1">
+              <p><TeX>{'0 \\cdot v_1 + 0 \\cdot v_2 = (0,0,0,0)'}</TeX></p>
+              <p><TeX>{'1 \\cdot v_1 + 0 \\cdot v_2 = (1,0,1,0)'}</TeX></p>
+              <p><TeX>{'0 \\cdot v_1 + 1 \\cdot v_2 = (0,1,1,0)'}</TeX></p>
+              <p><TeX>{'1 \\cdot v_1 + 1 \\cdot v_2 = (1,1,0,0)'}</TeX></p>
+            </div>
+            <p className="mt-2 text-xs text-slate-500">
+              <TeX>{'|S| = 2^2 = 4'}</TeX> elementos, como predice el Teorema 2.2.7.
+              Observa que <TeX>{'(0,0,0,0) \\in S'}</TeX> siempre, y que la suma de cualesquiera dos elementos de <TeX>S</TeX> permanece en <TeX>S</TeX>.
+              Si <TeX>S</TeX> fuera un codigo, seria un codigo <TeX>{'[4, 2]_2'}</TeX> lineal.
+            </p>
+          </Example>
 
           <Remark title="Observación 2.2.3">
             <p><TeX>{'\\mathbf{0} \\in S'}</TeX> siempre (pues <TeX>{'0 \\cdot v = \\mathbf{0}'}</TeX>).
@@ -317,6 +348,57 @@ export default function Ch2LinearCodes() {
               <TeX block>{'C^\\perp = \\{v \\in \\mathbb{F}_q^n : \\langle v, c \\rangle = 0 \\;\\; \\forall c \\in C\\}'}</TeX>
             </FormulaBox>
           </Definition>
+
+          <Example title="Dual del codigo de Hamming [7,4,3]" steps={[
+            <div>
+              <p><strong>Paso 1:</strong> Partimos de la matriz generatriz sistematica del Hamming [7,4,3]:</p>
+              <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs">
+                <TeX block>{'G = [I_4 \\mid P] = \\begin{pmatrix} 1&0&0&0&1&1&0 \\\\ 0&1&0&0&1&0&1 \\\\ 0&0&1&0&0&1&1 \\\\ 0&0&0&1&1&1&1 \\end{pmatrix}'}</TeX>
+              </div>
+              <p className="mt-2">La submatriz de paridad es:</p>
+              <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs">
+                <TeX block>{'P = \\begin{pmatrix} 1&1&0 \\\\ 1&0&1 \\\\ 0&1&1 \\\\ 1&1&1 \\end{pmatrix}'}</TeX>
+              </div>
+            </div>,
+            <div>
+              <p><strong>Paso 2:</strong> La matriz de paridad del Hamming se construye como <TeX>{'H = [-P^T \\mid I_3]'}</TeX>.</p>
+              <p className="mt-2">En <TeX>{'\\mathbb{F}_2'}</TeX>, <TeX>{'-P^T = P^T'}</TeX> (pues <TeX>{'-1 = 1'}</TeX>). Calculamos la transpuesta:</p>
+              <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs">
+                <TeX block>{'P^T = \\begin{pmatrix} 1&1&0&1 \\\\ 1&0&1&1 \\\\ 0&1&1&1 \\end{pmatrix}'}</TeX>
+              </div>
+              <p className="mt-2">Asi:</p>
+              <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs">
+                <TeX block>{'H = \\begin{pmatrix} 1&1&0&1&1&0&0 \\\\ 1&0&1&1&0&1&0 \\\\ 0&1&1&1&0&0&1 \\end{pmatrix}'}</TeX>
+              </div>
+            </div>,
+            <div>
+              <p><strong>Paso 3:</strong> El <strong>codigo dual</strong> <TeX>{'C^\\perp'}</TeX> es el codigo generado por <TeX>H</TeX>.</p>
+              <p className="mt-2">Como <TeX>H</TeX> tiene 3 filas y 7 columnas, el dual es un codigo <TeX>{'[7, 3]_2'}</TeX>. Este es el <strong>codigo Simplex</strong> <TeX>{'C_{Sim,3}'}</TeX>.</p>
+              <p className="mt-2">Las <TeX>{'2^3 = 8'}</TeX> palabras codigo del dual son todas las combinaciones lineales de las filas de <TeX>H</TeX>:</p>
+              <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs space-y-0.5">
+                <p>(0,0,0,0,0,0,0) &mdash; wt = 0</p>
+                <p>(1,1,0,1,1,0,0) &mdash; wt = 4</p>
+                <p>(1,0,1,1,0,1,0) &mdash; wt = 4</p>
+                <p>(0,1,1,1,0,0,1) &mdash; wt = 4</p>
+                <p>(0,1,1,0,1,1,0) &mdash; wt = 4</p>
+                <p>(1,0,1,0,1,0,1) &mdash; wt = 4</p>
+                <p>(1,1,0,0,0,1,1) &mdash; wt = 4</p>
+                <p>(0,0,0,1,1,1,1) &mdash; wt = 4</p>
+              </div>
+            </div>,
+            <div>
+              <p><strong>Paso 4:</strong> Observaciones sobre el dual.</p>
+              <p className="mt-2">Toda palabra codigo no nula tiene peso exactamente <TeX>{'2^{r-1} = 2^2 = 4'}</TeX>. Por lo tanto:</p>
+              <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs">
+                <p>Distancia del Simplex [7,3]: <strong>d = 4</strong></p>
+              </div>
+              <p className="mt-2">Verificacion de ortogonalidad: <TeX>{'G \\cdot H^T = 0'}</TeX>. Por ejemplo, la fila 1 de <TeX>G</TeX> por la fila 1 de <TeX>H</TeX>:</p>
+              <div className="font-mono bg-white dark:bg-slate-900 p-2 rounded mt-2 text-xs">
+                <p><TeX>{'(1,0,0,0,1,1,0) \\cdot (1,1,0,1,1,0,0) = 1+0+0+0+1+0+0 = 2 \\equiv 0 \\pmod{2}'}</TeX></p>
+              </div>
+              <p className="mt-1 text-xs text-slate-500">Cada palabra del Hamming es ortogonal a cada palabra del Simplex.</p>
+            </div>,
+          ]} />
 
           <Definition title="Definición 2.6.2 — Códigos Simplex y Hadamard">
             <p className="text-sm text-slate-700">

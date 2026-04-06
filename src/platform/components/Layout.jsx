@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
-import { ClipboardCheck, Menu, X, Sun, Moon, Home } from 'lucide-react'
+import { NavLink, Link, useLocation } from 'react-router-dom'
+import { ClipboardCheck, Menu, X, Sun, Moon, Home, ArrowLeft } from 'lucide-react'
 import ProgressBar from './ProgressBar'
 import PageNavigation from './PageNavigation'
 import useProgress from '@/platform/hooks/useProgress'
@@ -26,51 +26,29 @@ export default function Layout({ title = 'Laboratorio', subtitle = '', color = '
 
   const sidebar = (
     <>
-      <NavLink to="/" className="block p-6 border-b border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+      {/* Course header — links to course index (relative ".") */}
+      <NavLink to="." end className="block p-6 border-b border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
         <h1 className="text-xl font-extrabold text-slate-800 dark:text-white tracking-tight">{title}</h1>
         <p className="text-xs text-slate-400 mt-1 font-medium tracking-wide">{subtitle}</p>
         <ProgressBar value={totalProgress} label="Progreso general" className="mt-3" />
       </NavLink>
 
       <nav className="flex-1 overflow-y-auto py-2">
-        <NavLink
+        {/* Back to landing */}
+        <Link
           to="/"
-          end
-          className={({ isActive }) =>
-            `flex items-start gap-3 px-4 py-3 mx-2 rounded-lg text-sm transition-colors ${
-              isActive
-                ? 'bg-slate-800 text-white dark:bg-indigo-600'
-                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-            }`
-          }
+          className="flex items-center gap-2 px-4 py-2 mx-2 rounded-lg text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
         >
-          {({ isActive }) => (
-            <>
-              <div className={`shrink-0 w-9 h-9 rounded-full flex items-center justify-center mt-0.5 ${
-                isActive ? 'bg-slate-700 dark:bg-indigo-500' : 'bg-slate-100 dark:bg-slate-700'
-              }`}>
-                <Home size={16} className={isActive ? 'text-white' : 'text-slate-500 dark:text-slate-400'} />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
-                  Índice
-                </span>
-                <span className={`block font-semibold leading-snug ${
-                  isActive ? 'text-white' : 'text-slate-700 dark:text-slate-200'
-                }`}>
-                  Índice General
-                </span>
-              </div>
-            </>
-          )}
-        </NavLink>
+          <ArrowLeft size={14} />
+          Todos los cursos
+        </Link>
 
         {chapters.map((ch) => {
           const cp = chapterProgress(ch)
           return (
             <div key={ch.path}>
               <NavLink
-                to={`/${ch.path}`}
+                to={ch.path}
                 className={({ isActive }) =>
                   `flex items-start gap-3 px-4 py-3 mx-2 rounded-lg text-sm transition-colors ${
                     isActive
@@ -85,7 +63,6 @@ export default function Layout({ title = 'Laboratorio', subtitle = '', color = '
                       isActive ? 'bg-slate-700 dark:bg-indigo-500' : 'bg-slate-100 dark:bg-slate-700'
                     }`}>
                       {ch.icon && <ch.icon size={16} className={isActive ? 'text-white' : 'text-slate-500 dark:text-slate-400'} />}
-                      {/* Progress dot */}
                       {cp.visited && !isActive && (
                         <span className={`absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-white dark:border-slate-800 ${
                           cp.quizDone ? 'bg-emerald-500' : 'bg-indigo-400'
@@ -108,7 +85,7 @@ export default function Layout({ title = 'Laboratorio', subtitle = '', color = '
 
               {ch.quiz && (
                 <NavLink
-                  to={`/${ch.quiz}`}
+                  to={ch.quiz}
                   className={({ isActive }) =>
                     `flex items-center gap-2 ml-16 mr-4 mb-1 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
                       isActive
@@ -171,7 +148,6 @@ export default function Layout({ title = 'Laboratorio', subtitle = '', color = '
             <Menu size={22} className="text-slate-700 dark:text-slate-300" />
           </button>
           <span className="font-bold text-slate-800 dark:text-white text-sm flex-1">{title}</span>
-          {/* Mobile progress pill */}
           <span className="text-[10px] font-mono font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 px-2 py-1 rounded-full">
             {totalProgress}%
           </span>

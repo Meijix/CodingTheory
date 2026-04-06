@@ -4,20 +4,21 @@ import useLocalStorage from '@/platform/hooks/useLocalStorage'
 
 /**
  * Tracks which pages have been visited and which quizzes completed.
- * Returns { visited, quizScores, totalProgress, markVisited, chapterProgress }.
  */
 export default function useProgress(chapters) {
   const [visited, setVisited] = useLocalStorage('progress-visited', {})
   const [quizScores, setQuizScores] = useLocalStorage('progress-quizzes', {})
   const location = useLocation()
 
+  // Extract the last path segment to match chapter paths
+  const currentSegment = location.pathname.split('/').filter(Boolean).pop() || ''
+
   // Mark current page as visited
   useEffect(() => {
-    const path = location.pathname.replace(/^\//, '')
-    if (path && chapters.some((ch) => ch.path === path)) {
-      setVisited((prev) => ({ ...prev, [path]: true }))
+    if (currentSegment && chapters.some((ch) => ch.path === currentSegment)) {
+      setVisited((prev) => ({ ...prev, [currentSegment]: true }))
     }
-  }, [location.pathname, chapters, setVisited])
+  }, [currentSegment, chapters, setVisited])
 
   // Scan localStorage for completed quizzes
   useEffect(() => {
@@ -35,11 +36,11 @@ export default function useProgress(chapters) {
       } catch { /* ignore */ }
     })
     setQuizScores(scores)
-  }, [location.pathname, chapters, setQuizScores])
+  }, [currentSegment, chapters, setQuizScores])
 
   const visitedCount = chapters.filter((ch) => visited[ch.path]).length
   const quizCount = chapters.filter((ch) => ch.quiz && quizScores[ch.quiz]).length
-  const total = chapters.length * 2 // each chapter = visit + quiz
+  const total = chapters.length * 2
   const completed = visitedCount + quizCount
   const totalProgress = total > 0 ? Math.round((completed / total) * 100) : 0
 

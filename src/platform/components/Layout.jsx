@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react'
-import { NavLink, Link, useLocation, useResolvedPath } from 'react-router-dom'
+import { NavLink, Link, useLocation } from 'react-router-dom'
 import { ClipboardCheck, Menu, X, Sun, Moon, Home, ArrowLeft } from 'lucide-react'
 import ProgressBar from './ProgressBar'
 import PageNavigation from './PageNavigation'
 import useProgress from '@/platform/hooks/useProgress'
 
-export default function Layout({ title = 'Laboratorio', subtitle = '', color = 'indigo', chapters, children }) {
+export default function Layout({ title = 'Laboratorio', subtitle = '', color = 'indigo', chapters, basePath = '', children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [dark, setDark] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -16,8 +16,6 @@ export default function Layout({ title = 'Laboratorio', subtitle = '', color = '
   })
   const location = useLocation()
   const { totalProgress, chapterProgress } = useProgress(chapters)
-  // Resolve "." to get the course base path (e.g. "/CodingTheory/ct")
-  const basePath = useResolvedPath('.').pathname.replace(/\/$/, '')
 
   useEffect(() => { setSidebarOpen(false) }, [location.pathname])
 
@@ -178,7 +176,7 @@ export default function Layout({ title = 'Laboratorio', subtitle = '', color = '
 
         <div className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8">
           {children}
-          <PageNavigation chapters={chapters} />
+          <PageNavigation chapters={chapters} basePath={basePath} />
         </div>
       </main>
     </div>

@@ -1,10 +1,9 @@
 import { useMemo } from 'react'
-import { Link, useLocation, useResolvedPath } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Home } from 'lucide-react'
 
-export default function PageNavigation({ chapters }) {
+export default function PageNavigation({ chapters, basePath = '' }) {
   const location = useLocation()
-  const basePath = useResolvedPath('.').pathname.replace(/\/$/, '')
 
   const { prev, next, currentIndex } = useMemo(() => {
     const segments = location.pathname.split('/').filter(Boolean)

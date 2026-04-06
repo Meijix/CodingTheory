@@ -1,5 +1,5 @@
 import { lazy, Suspense, useRef, useMemo } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import Layout from './Layout'
 import SearchDialog from './SearchDialog'
 
@@ -13,8 +13,30 @@ function Spinner() {
   )
 }
 
+/**
+ * Derive the course base path from the current URL and the chapter paths.
+ * E.g. if location is /CodingTheory/ct/introduccion and "introduccion" is a chapter,
+ * basePath = /CodingTheory/ct
+ */
+function useBasePath(chapters) {
+  const { pathname } = useLocation()
+  return useMemo(() => {
+    const segments = pathname.split('/').filter(Boolean)
+    // Check if last segment matches a chapter or quiz path
+    const last = segments[segments.length - 1]
+    const isChapterOrQuiz = chapters.some((ch) => ch.path === last || ch.quiz === last)
+    if (isChapterOrQuiz) {
+      // Remove the last segment to get the base
+      return '/' + segments.slice(0, -1).join('/')
+    }
+    // We're at the course index already
+    return '/' + segments.join('/')
+  }, [pathname, chapters])
+}
+
 export default function CourseShell({ config }) {
   const { title, subtitle, color, chapters } = config
+  const basePath = useBasePath(chapters)
 
   const lazyRef = useRef(null)
   if (!lazyRef.current) {
@@ -50,7 +72,7 @@ export default function CourseShell({ config }) {
 
   return (
     <>
-      <Layout title={title} subtitle={subtitle} color={color} chapters={chapters}>
+      <Layout title={title} subtitle={subtitle} color={color} chapters={chapters} basePath={basePath}>
         <Routes>
           <Route index element={
             IndexComp
@@ -61,7 +83,7 @@ export default function CourseShell({ config }) {
           {quizRoutes}
         </Routes>
       </Layout>
-      <SearchDialog index={searchIndex} />
+      <SearchDialog index={searchIndex} basePath={basePath} />
     </>
   )
 }

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import HammingEncoder from '../../src/simulators/HammingEncoder'
+import HammingEncoder from '../../src/courses/coding-theory/simulators/HammingEncoder'
 
 describe('HammingEncoder', () => {
   it('renderiza el título del simulador', () => {

@@ -4,7 +4,7 @@ import {
   hammingSphereVolume,
   hammingBoundMaxWords,
   singletonBoundK,
-} from '../../src/lib/combinatorics'
+} from '../../src/courses/coding-theory/lib/combinatorics'
 
 describe('nCr', () => {
   it('calcula coeficientes binomiales básicos', () => {

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { encodeHamming74, computeSyndrome, syndromeDecode } from '../../src/lib/gf2'
+import { encodeHamming74, computeSyndrome, syndromeDecode } from '../../src/courses/coding-theory/lib/gf2'
 
 describe('computeSyndrome', () => {
   it('síndrome nulo para palabra código válida', () => {

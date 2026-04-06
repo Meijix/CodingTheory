@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { reedSolomonEncode, reedSolomonDecodeBruteForce, hammingDistance } from '../../src/lib/galoisField'
+import { reedSolomonEncode, reedSolomonDecodeBruteForce, hammingDistance } from '../../src/courses/coding-theory/lib/galoisField'
 
 describe('hammingDistance', () => {
   it('distancia entre vectores iguales es 0', () => {

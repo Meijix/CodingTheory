@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { evaluatePolynomialGF, reedSolomonEncode } from '../../src/lib/galoisField'
+import { evaluatePolynomialGF, reedSolomonEncode } from '../../src/courses/coding-theory/lib/galoisField'
 
 describe('evaluatePolynomialGF', () => {
   it('evalúa polinomio constante', () => {

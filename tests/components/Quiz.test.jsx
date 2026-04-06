@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
-import Quiz from '../../src/components/Quiz'
+import Quiz from '../../src/platform/components/Quiz'
 
 const mockQuestions = [
   {

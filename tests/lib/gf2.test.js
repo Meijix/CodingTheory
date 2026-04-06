@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { toBinString, dotProductMod2, encodeHamming74 } from '../../src/lib/gf2'
+import { toBinString, dotProductMod2, encodeHamming74 } from '../../src/courses/coding-theory/lib/gf2'
 
 describe('toBinString', () => {
   it('convierte número a binario con padding', () => {

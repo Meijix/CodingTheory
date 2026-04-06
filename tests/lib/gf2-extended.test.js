@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { allHamming74Codewords, weightDistribution74, computeSyndrome, standardArray74 } from '../../src/lib/gf2'
+import { allHamming74Codewords, weightDistribution74, computeSyndrome, standardArray74 } from '../../src/courses/coding-theory/lib/gf2'
 
 describe('allHamming74Codewords', () => {
   it('genera exactamente 16 codewords', () => {

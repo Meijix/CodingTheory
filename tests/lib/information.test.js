@@ -7,7 +7,7 @@ import {
   plotkinAsymptotic,
   gilbertVarshamovAsymptotic,
   eliasBassalygoAsymptotic,
-} from '../../src/lib/information'
+} from '../../src/courses/coding-theory/lib/information'
 
 describe('binaryEntropy', () => {
   it('H(0) = 0, H(1) = 0', () => {

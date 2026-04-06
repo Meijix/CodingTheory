@@ -3,6 +3,8 @@ import Section from '@/platform/components/Section'
 import Definition from '@/platform/components/Definition'
 import Theorem from '@/platform/components/Theorem'
 import Proof from '@/platform/components/Proof'
+import OmissionConsensus from '@/courses/distributed-computing/simulators/OmissionConsensus'
+import KApproxAgreement from '@/courses/distributed-computing/simulators/KApproxAgreement'
 import Remark from '@/platform/components/Remark'
 import Example from '@/platform/components/Example'
 import Algorithm from '@/platform/components/Algorithm'
@@ -73,6 +75,8 @@ export default function Tarea2() {
           </div>,
         ]} />
       </Section>
+
+      <OmissionConsensus />
 
       {/* === EJERCICIO 2 === */}
       <Section>
@@ -186,6 +190,8 @@ export default function Tarea2() {
             con nuevo diámetro <TeX>{'D/3'}</TeX>.</p>
         </Proof>
       </Section>
+
+      <KApproxAgreement />
 
       {/* === EJERCICIO 4 === */}
       <Section>

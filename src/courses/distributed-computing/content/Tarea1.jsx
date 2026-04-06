@@ -3,6 +3,10 @@ import Section from '@/platform/components/Section'
 import Definition from '@/platform/components/Definition'
 import Theorem from '@/platform/components/Theorem'
 import Proof from '@/platform/components/Proof'
+import LoveGraph from '@/courses/distributed-computing/simulators/LoveGraph'
+import ProtocolSubdivision from '@/courses/distributed-computing/simulators/ProtocolSubdivision'
+import FlowerAlgorithm from '@/courses/distributed-computing/simulators/FlowerAlgorithm'
+import BirthdayPuzzle from '@/courses/distributed-computing/simulators/BirthdayPuzzle'
 import Remark from '@/platform/components/Remark'
 import Example from '@/platform/components/Example'
 import Algorithm from '@/platform/components/Algorithm'
@@ -55,6 +59,8 @@ export default function Tarea1() {
         ]} />
       </Section>
 
+      <LoveGraph />
+
       {/* === EJERCICIO 2 === */}
       <Section>
         <h3 className="text-xl font-bold text-emerald-700 mb-3">Ejercicio 2: Grafo de Protocolo — Modelo WF con Pérdida de Mensajes</h3>
@@ -92,6 +98,8 @@ export default function Tarea1() {
           </div>,
         ]} />
       </Section>
+
+      <ProtocolSubdivision />
 
       {/* === EJERCICIO 3 === */}
       <Section>
@@ -181,6 +189,8 @@ export default function Tarea1() {
         </Proof>
       </Section>
 
+      <FlowerAlgorithm />
+
       {/* === EJERCICIO 5 === */}
       <Section>
         <h3 className="text-xl font-bold text-emerald-700 mb-3">Ejercicio 5: El Cumpleaños de Carla</h3>
@@ -230,6 +240,8 @@ export default function Tarea1() {
             </p>
           </div>,
         ]} />
+
+      <BirthdayPuzzle />
 
         <Remark title="Conexión con cómputo distribuido">
           <p>Este problema es un ejemplo clásico de <strong>conocimiento común</strong> (common knowledge).

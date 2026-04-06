@@ -292,7 +292,7 @@ export default function Ch2LinearCodes() {
               <p>3. <span className="text-yellow-300">para cada</span> patrón de error e con wt(e) ≤ t:</p>
               <p className="pl-6"><span className="text-yellow-300">si</span> H · eᵀ = s: retornar y - e</p>
               <p>4. retornar "fallo" (más de t errores)</p>
-              <p className="mt-2 text-slate-400">// Tiempo: O(n^{t+2} · qᵗ) — polinomial solo para t fijo</p>
+              <p className="mt-2 text-slate-400">{'// Tiempo: O(n^{t+2} · qᵗ) — polinomial solo para t fijo'}</p>
             </div>
           </Algorithm>
 

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useResolvedPath } from 'react-router-dom'
 import { Search, X } from 'lucide-react'
 
 export default function SearchDialog({ index = [] }) {
@@ -7,6 +7,7 @@ export default function SearchDialog({ index = [] }) {
   const [query, setQuery] = useState('')
   const inputRef = useRef(null)
   const navigate = useNavigate()
+  const basePath = useResolvedPath('.').pathname.replace(/\/$/, '')
 
   const results = query.trim().length > 1
     ? index.filter((item) => {
@@ -36,7 +37,7 @@ export default function SearchDialog({ index = [] }) {
   }, [open])
 
   const go = (path) => {
-    navigate(path)
+    navigate(`${basePath}/${path}`)
     setOpen(false)
   }
 

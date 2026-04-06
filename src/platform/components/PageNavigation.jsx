@@ -1,14 +1,13 @@
 import { useMemo } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useResolvedPath } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Home } from 'lucide-react'
 
 export default function PageNavigation({ chapters }) {
   const location = useLocation()
+  const basePath = useResolvedPath('.').pathname.replace(/\/$/, '')
 
   const { prev, next, currentIndex } = useMemo(() => {
-    // Extract the last segment(s) of the path to match against chapter paths
     const segments = location.pathname.split('/').filter(Boolean)
-    // The chapter path is the last segment (e.g., "introduccion" from "/CodingTheory/ct/introduccion")
     const currentSegment = segments[segments.length - 1] || ''
 
     const pages = []
@@ -34,8 +33,7 @@ export default function PageNavigation({ chapters }) {
       <div className="flex items-center gap-3">
         {prev ? (
           <Link
-            to={`../${prev.path}`}
-            relative="path"
+            to={`${basePath}/${prev.path}`}
             className="flex-1 group flex items-center gap-3 p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
           >
             <ChevronLeft size={18} className="text-slate-400 group-hover:text-indigo-500 shrink-0 transition-colors" />
@@ -51,7 +49,7 @@ export default function PageNavigation({ chapters }) {
         )}
 
         <Link
-          to="."
+          to={basePath}
           className="shrink-0 w-10 h-10 rounded-full border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600 transition-colors"
           aria-label="Ir al índice del curso"
           title="Índice del curso"
@@ -61,8 +59,7 @@ export default function PageNavigation({ chapters }) {
 
         {next ? (
           <Link
-            to={`../${next.path}`}
-            relative="path"
+            to={`${basePath}/${next.path}`}
             className="flex-1 group flex items-center justify-end gap-3 p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors text-right"
           >
             <div className="min-w-0">

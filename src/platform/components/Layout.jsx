@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { NavLink, Link, useLocation } from 'react-router-dom'
+import { NavLink, Link, useLocation, useResolvedPath } from 'react-router-dom'
 import { ClipboardCheck, Menu, X, Sun, Moon, Home, ArrowLeft } from 'lucide-react'
 import ProgressBar from './ProgressBar'
 import PageNavigation from './PageNavigation'
@@ -16,6 +16,8 @@ export default function Layout({ title = 'Laboratorio', subtitle = '', color = '
   })
   const location = useLocation()
   const { totalProgress, chapterProgress } = useProgress(chapters)
+  // Resolve "." to get the course base path (e.g. "/CodingTheory/ct")
+  const basePath = useResolvedPath('.').pathname.replace(/\/$/, '')
 
   useEffect(() => { setSidebarOpen(false) }, [location.pathname])
 
@@ -27,7 +29,7 @@ export default function Layout({ title = 'Laboratorio', subtitle = '', color = '
   const sidebar = (
     <>
       {/* Course header — links to course index (relative ".") */}
-      <NavLink to="." end className="block p-6 border-b border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+      <NavLink to={basePath} end className="block p-6 border-b border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
         <h1 className="text-xl font-extrabold text-slate-800 dark:text-white tracking-tight">{title}</h1>
         <p className="text-xs text-slate-400 mt-1 font-medium tracking-wide">{subtitle}</p>
         <ProgressBar value={totalProgress} label="Progreso general" className="mt-3" />
@@ -48,7 +50,7 @@ export default function Layout({ title = 'Laboratorio', subtitle = '', color = '
           return (
             <div key={ch.path}>
               <NavLink
-                to={ch.path}
+                to={`${basePath}/${ch.path}`}
                 className={({ isActive }) =>
                   `flex items-start gap-3 px-4 py-3 mx-2 rounded-lg text-sm transition-colors ${
                     isActive
@@ -85,7 +87,7 @@ export default function Layout({ title = 'Laboratorio', subtitle = '', color = '
 
               {ch.quiz && (
                 <NavLink
-                  to={ch.quiz}
+                  to={`${basePath}/${ch.quiz}`}
                   className={({ isActive }) =>
                     `flex items-center gap-2 ml-16 mr-4 mb-1 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
                       isActive

@@ -1,3 +1,5 @@
+import ConsensusImpossibility from '@/courses/distributed-computing/simulators/ConsensusImpossibility'
+import ImmediateSnapshot from '@/courses/distributed-computing/simulators/ImmediateSnapshot'
 import Chapter from '@/platform/components/Chapter'
 import Section from '@/platform/components/Section'
 import Definition from '@/platform/components/Definition'
@@ -348,6 +350,10 @@ export default function Ch04WaitFree() {
           </Remark>
         </div>
       </Section>
+
+      <ImmediateSnapshot />
+
+      <ConsensusImpossibility />
 
       <StudyQuestions title="Preguntas de Estudio — Capítulo 4" questions={[
         {

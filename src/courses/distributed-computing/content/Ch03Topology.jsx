@@ -1,3 +1,4 @@
+import SimplexBuilder from '@/courses/distributed-computing/simulators/SimplexBuilder'
 import Chapter from '@/platform/components/Chapter'
 import Section from '@/platform/components/Section'
 import Definition from '@/platform/components/Definition'
@@ -413,6 +414,8 @@ export default function Ch03Topology() {
           </Proof>
         </div>
       </Section>
+
+      <SimplexBuilder />
 
       <StudyQuestions title="Preguntas de Estudio — Capítulo 3" questions={[
         {

@@ -1,3 +1,4 @@
+import SetAgreement from '@/courses/distributed-computing/simulators/SetAgreement'
 import Chapter from '@/platform/components/Chapter'
 import Section from '@/platform/components/Section'
 import Definition from '@/platform/components/Definition'

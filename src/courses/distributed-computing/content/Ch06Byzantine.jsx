@@ -1,3 +1,4 @@
+import ByzantineGenerals from '@/courses/distributed-computing/simulators/ByzantineGenerals'
 import Chapter from '@/platform/components/Chapter'
 import Section from '@/platform/components/Section'
 import Definition from '@/platform/components/Definition'

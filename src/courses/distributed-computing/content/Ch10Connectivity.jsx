@@ -1,3 +1,4 @@
+import { useState, useMemo } from 'react'
 import Chapter from '@/platform/components/Chapter'
 import Section from '@/platform/components/Section'
 import Definition from '@/platform/components/Definition'
@@ -9,6 +10,229 @@ import Algorithm from '@/platform/components/Algorithm'
 import FormulaBox from '@/platform/components/FormulaBox'
 import TeX from '@/platform/components/TeX'
 import StudyQuestions from '@/platform/components/StudyQuestions'
+
+/*
+ * ConnectivitySim
+ * Shows a simple complex (6 nodes with edges). User can toggle edges to create "holes".
+ * Displays whether the complex is connected, and highlights the path between two
+ * selected nodes (or shows "disconnected").
+ */
+function ConnectivitySim() {
+  const nodeLabels = ['A', 'B', 'C', 'D', 'E', 'F']
+  const allEdges = [
+    [0, 1], [1, 2], [2, 3], [3, 4], [4, 5],
+    [0, 2], [1, 3], [2, 4], [3, 5], [0, 5],
+  ]
+
+  const edgeKey = (a, b) => `${Math.min(a, b)}-${Math.max(a, b)}`
+
+  const [activeEdges, setActiveEdges] = useState(() => {
+    const s = new Set()
+    allEdges.forEach(([a, b]) => s.add(edgeKey(a, b)))
+    return s
+  })
+  const [source, setSource] = useState(0)
+  const [target, setTarget] = useState(5)
+
+  const toggleEdge = (a, b) => {
+    const k = edgeKey(a, b)
+    setActiveEdges(prev => {
+      const next = new Set(prev)
+      if (next.has(k)) next.delete(k)
+      else next.add(k)
+      return next
+    })
+  }
+
+  // BFS to find path and connectivity
+  const { path, isConnected, components } = useMemo(() => {
+    // build adjacency list from active edges
+    const adj = {}
+    nodeLabels.forEach((_, i) => { adj[i] = [] })
+    activeEdges.forEach(k => {
+      const [a, b] = k.split('-').map(Number)
+      adj[a].push(b)
+      adj[b].push(a)
+    })
+
+    // BFS from source to target
+    const visited = new Set()
+    const parent = {}
+    const queue = [source]
+    visited.add(source)
+    parent[source] = null
+    let found = false
+    while (queue.length > 0) {
+      const cur = queue.shift()
+      if (cur === target) { found = true; break }
+      for (const nb of adj[cur]) {
+        if (!visited.has(nb)) {
+          visited.add(nb)
+          parent[nb] = cur
+          queue.push(nb)
+        }
+      }
+    }
+
+    let path = null
+    if (found) {
+      path = []
+      let c = target
+      while (c !== null) { path.unshift(c); c = parent[c] }
+    }
+
+    // Count connected components
+    const compVisited = new Set()
+    let compCount = 0
+    for (let i = 0; i < nodeLabels.length; i++) {
+      if (!compVisited.has(i)) {
+        compCount++
+        const q = [i]
+        compVisited.add(i)
+        while (q.length > 0) {
+          const c = q.shift()
+          for (const nb of adj[c]) {
+            if (!compVisited.has(nb)) {
+              compVisited.add(nb)
+              q.push(nb)
+            }
+          }
+        }
+      }
+    }
+
+    return { path, isConnected: compCount === 1, components: compCount }
+  }, [activeEdges, source, target])
+
+  const pathEdges = new Set()
+  if (path) {
+    for (let i = 0; i < path.length - 1; i++) {
+      pathEdges.add(edgeKey(path[i], path[i + 1]))
+    }
+  }
+  const pathNodes = path ? new Set(path) : new Set()
+
+  // Layout: circular positions for nodes
+  const cx = 140, cy = 120, radius = 90
+  const nodePos = nodeLabels.map((_, i) => {
+    const angle = (2 * Math.PI * i) / nodeLabels.length - Math.PI / 2
+    return { x: cx + radius * Math.cos(angle), y: cy + radius * Math.sin(angle) }
+  })
+
+  const resetAll = () => {
+    const s = new Set()
+    allEdges.forEach(([a, b]) => s.add(edgeKey(a, b)))
+    setActiveEdges(s)
+  }
+
+  return (
+    <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-4 my-6">
+      <h4 className="font-bold text-indigo-700 dark:text-indigo-300 mb-2 text-sm">
+        Simulador: Conectividad de un Complejo Simplicial
+      </h4>
+      <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">
+        Haz clic en las aristas de la tabla para activarlas/desactivarlas. Selecciona nodos fuente y destino
+        para ver si existe un camino. El sistema muestra si el complejo es conexo.
+      </p>
+
+      <div className="flex flex-wrap gap-6 items-start">
+        {/* Visual graph area using positioned divs */}
+        <div className="relative" style={{ width: 280, height: 240 }}>
+          {/* Edges as lines (using thin divs) */}
+          {allEdges.map(([a, b]) => {
+            const k = edgeKey(a, b)
+            const isActive = activeEdges.has(k)
+            const isOnPath = pathEdges.has(k)
+            const p1 = nodePos[a], p2 = nodePos[b]
+            const dx = p2.x - p1.x, dy = p2.y - p1.y
+            const length = Math.sqrt(dx * dx + dy * dy)
+            const angle = Math.atan2(dy, dx) * (180 / Math.PI)
+            return (
+              <div
+                key={k}
+                onClick={() => toggleEdge(a, b)}
+                className={`absolute cursor-pointer transition-all origin-left`}
+                style={{
+                  left: p1.x,
+                  top: p1.y,
+                  width: length,
+                  height: isOnPath && isActive ? 4 : 2,
+                  transform: `rotate(${angle}deg)`,
+                  backgroundColor: !isActive ? '#cbd5e1' : isOnPath ? '#22c55e' : '#6366f1',
+                  opacity: isActive ? 1 : 0.3,
+                  zIndex: 1,
+                }}
+                title={`Arista ${nodeLabels[a]}-${nodeLabels[b]} (clic para ${isActive ? 'remover' : 'agregar'})`}
+              />
+            )
+          })}
+          {/* Nodes */}
+          {nodePos.map((pos, i) => {
+            const isOnPathNode = pathNodes.has(i)
+            const isSrc = i === source
+            const isTgt = i === target
+            return (
+              <div
+                key={i}
+                className={`absolute w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border-2 transition-all
+                  ${isSrc ? 'bg-amber-400 border-amber-600 text-amber-900' :
+                    isTgt ? 'bg-purple-400 border-purple-600 text-purple-900' :
+                    isOnPathNode ? 'bg-emerald-400 border-emerald-600 text-emerald-900' :
+                    'bg-slate-200 dark:bg-slate-600 border-slate-400 dark:border-slate-500 text-slate-700 dark:text-slate-200'}
+                `}
+                style={{ left: pos.x - 16, top: pos.y - 16, zIndex: 2 }}
+              >
+                {nodeLabels[i]}
+              </div>
+            )
+          })}
+        </div>
+
+        {/* Controls panel */}
+        <div className="text-sm space-y-3 flex-1 min-w-[200px]">
+          <div className="flex gap-4">
+            <label className="text-slate-700 dark:text-slate-300 text-xs">
+              Fuente:
+              <select value={source} onChange={e => setSource(Number(e.target.value))}
+                className="ml-1 px-1 py-0.5 bg-amber-100 dark:bg-amber-900 rounded text-xs">
+                {nodeLabels.map((l, i) => <option key={i} value={i}>{l}</option>)}
+              </select>
+            </label>
+            <label className="text-slate-700 dark:text-slate-300 text-xs">
+              Destino:
+              <select value={target} onChange={e => setTarget(Number(e.target.value))}
+                className="ml-1 px-1 py-0.5 bg-purple-100 dark:bg-purple-900 rounded text-xs">
+                {nodeLabels.map((l, i) => <option key={i} value={i}>{l}</option>)}
+              </select>
+            </label>
+          </div>
+
+          <div className={`p-2 rounded text-xs font-semibold ${isConnected ? 'bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200' : 'bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200'}`}>
+            {isConnected ? 'Complejo CONEXO (1 componente)' : `DISCONEXO (${components} componentes)`}
+          </div>
+
+          <div className={`p-2 rounded text-xs ${path ? 'bg-emerald-50 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300' : 'bg-red-50 dark:bg-red-900/50 text-red-700 dark:text-red-300'}`}>
+            {path
+              ? <>Camino: <strong>{path.map(i => nodeLabels[i]).join(' -> ')}</strong> (longitud {path.length - 1})</>
+              : <>Sin camino entre {nodeLabels[source]} y {nodeLabels[target]}</>
+            }
+          </div>
+
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Aristas activas: {activeEdges.size} / {allEdges.length}
+          </p>
+
+          <button
+            onClick={resetAll}
+            className="px-3 py-1 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded text-xs hover:bg-slate-300 dark:hover:bg-slate-600 transition"
+          >
+            Restaurar todas las aristas
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default function Ch10Connectivity() {
   return (
@@ -254,6 +478,12 @@ export default function Ch10Connectivity() {
               distribuida, la intuicion es suficiente.</p>
           </Remark>
         </div>
+      </Section>
+
+      {/* ===== SIMULADOR INTERACTIVO ===== */}
+      <Section>
+        <h3 className="text-xl font-bold text-indigo-700 mb-3">Simulador Interactivo: Conectividad</h3>
+        <ConnectivitySim />
       </Section>
 
       {/* ===== PREGUNTAS DE ESTUDIO ===== */}

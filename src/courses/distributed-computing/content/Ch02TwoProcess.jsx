@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Chapter from '@/platform/components/Chapter'
 import Section from '@/platform/components/Section'
 import Definition from '@/platform/components/Definition'
@@ -9,6 +10,163 @@ import Algorithm from '@/platform/components/Algorithm'
 import FormulaBox from '@/platform/components/FormulaBox'
 import TeX from '@/platform/components/TeX'
 import StudyQuestions from '@/platform/components/StudyQuestions'
+
+function ConsensusGraphSim() {
+  const [task, setTask] = useState('consensus')
+
+  const nodeStyle = (color, label) => ({
+    color,
+    label,
+  })
+
+  const consensusInput = [
+    { id: 'p0_0', label: '(0,0)', color: 'bg-rose-500', x: 0 },
+    { id: 'p0_1', label: '(0,1)', color: 'bg-rose-500', x: 2 },
+    { id: 'p1_0', label: '(1,0)', color: 'bg-sky-500', x: 1 },
+    { id: 'p1_1', label: '(1,1)', color: 'bg-sky-500', x: 3 },
+  ]
+  const consensusInputEdges = [
+    ['p0_0', 'p1_0'], ['p0_0', 'p1_1'], ['p0_1', 'p1_0'], ['p0_1', 'p1_1'],
+  ]
+  const consensusOutput = [
+    { id: 'o0_0', label: '(0,0)', color: 'bg-rose-500', x: 0 },
+    { id: 'o1_0', label: '(1,0)', color: 'bg-sky-500', x: 1 },
+    { id: 'o0_1', label: '(0,1)', color: 'bg-rose-500', x: 3 },
+    { id: 'o1_1', label: '(1,1)', color: 'bg-sky-500', x: 4 },
+  ]
+  const consensusOutputEdges = [
+    ['o0_0', 'o1_0'], ['o0_1', 'o1_1'],
+  ]
+
+  const approxInput = [
+    { id: 'a0_0', label: '(0,0.0)', color: 'bg-rose-500', x: 0 },
+    { id: 'a0_1', label: '(0,1.0)', color: 'bg-rose-500', x: 2 },
+    { id: 'a1_0', label: '(1,0.0)', color: 'bg-sky-500', x: 1 },
+    { id: 'a1_1', label: '(1,1.0)', color: 'bg-sky-500', x: 3 },
+  ]
+  const approxInputEdges = [
+    ['a0_0', 'a1_0'], ['a0_0', 'a1_1'], ['a0_1', 'a1_0'], ['a0_1', 'a1_1'],
+  ]
+  const approxOutput = [
+    { id: 'b0_0', label: '(0,0.0)', color: 'bg-rose-500', x: 0 },
+    { id: 'b1_0', label: '(1,0.0)', color: 'bg-sky-500', x: 1 },
+    { id: 'b0_m', label: '(0,0.5)', color: 'bg-rose-500', x: 2 },
+    { id: 'b1_m', label: '(1,0.5)', color: 'bg-sky-500', x: 3 },
+    { id: 'b0_1', label: '(0,1.0)', color: 'bg-rose-500', x: 4 },
+    { id: 'b1_1', label: '(1,1.0)', color: 'bg-sky-500', x: 5 },
+  ]
+  const approxOutputEdges = [
+    ['b0_0', 'b1_0'], ['b0_0', 'b1_m'], ['b0_m', 'b1_0'], ['b0_m', 'b1_m'], ['b0_m', 'b1_1'], ['b0_1', 'b1_m'], ['b0_1', 'b1_1'],
+  ]
+
+  const inputNodes = task === 'consensus' ? consensusInput : approxInput
+  const inputEdges = task === 'consensus' ? consensusInputEdges : approxInputEdges
+  const outputNodes = task === 'consensus' ? consensusOutput : approxOutput
+  const outputEdges = task === 'consensus' ? consensusOutputEdges : approxOutputEdges
+
+  function renderGraph(nodes, edges, label) {
+    const maxX = Math.max(...nodes.map(n => n.x))
+    const width = maxX + 1
+    return (
+      <div>
+        <h5 className="text-xs font-bold text-slate-600 dark:text-slate-400 mb-2 text-center">{label}</h5>
+        <div className="relative" style={{ height: '80px' }}>
+          {/* edges */}
+          <svg className="absolute inset-0 w-full h-full" viewBox={`-0.5 -0.5 ${width + 1} 2`} preserveAspectRatio="xMidYMid meet">
+            {edges.map(([a, b], i) => {
+              const na = nodes.find(n => n.id === a)
+              const nb = nodes.find(n => n.id === b)
+              return (
+                <line
+                  key={i}
+                  x1={na.x + 0.5}
+                  y1={0.8}
+                  x2={nb.x + 0.5}
+                  y2={0.8}
+                  stroke="currentColor"
+                  className="text-slate-400 dark:text-slate-500"
+                  strokeWidth="0.05"
+                />
+              )
+            })}
+          </svg>
+          {/* nodes */}
+          <div className="relative flex justify-around items-center h-full" style={{ maxWidth: `${width * 70}px`, margin: '0 auto' }}>
+            {nodes.map(n => (
+              <div key={n.id} className="flex flex-col items-center z-10">
+                <div className={`w-6 h-6 rounded-full ${n.color} border-2 border-white dark:border-slate-900`} />
+                <span className="text-xs mt-1 text-slate-700 dark:text-slate-300 font-mono whitespace-nowrap">{n.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  const isConsensus = task === 'consensus'
+
+  return (
+    <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-4 my-6">
+      <h4 className="font-bold text-emerald-700 dark:text-emerald-400 mb-3 text-sm">
+        Simulador Interactivo: Grafos de Entrada/Salida para 2 Procesos
+      </h4>
+
+      <div className="flex items-center gap-3 mb-4">
+        <label className="text-sm text-slate-700 dark:text-slate-300 font-medium">Tarea:</label>
+        <select
+          value={task}
+          onChange={e => setTask(e.target.value)}
+          className="px-3 py-1.5 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm text-slate-700 dark:text-slate-300"
+        >
+          <option value="consensus">Consenso binario</option>
+          <option value="approximate">Acuerdo aproximado</option>
+        </select>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <div className="bg-slate-50 dark:bg-slate-900/50 rounded p-3 border border-slate-200 dark:border-slate-700">
+          {renderGraph(inputNodes, inputEdges, 'Grafo de Entrada (I)')}
+          <p className="text-xs text-center text-slate-500 dark:text-slate-400 mt-2">
+            <span className="inline-block w-3 h-3 rounded-full bg-rose-500 align-middle mr-1" /> P0 &nbsp;
+            <span className="inline-block w-3 h-3 rounded-full bg-sky-500 align-middle mr-1" /> P1
+          </p>
+          <p className="text-xs text-center text-emerald-700 dark:text-emerald-400 mt-1 font-medium">Conexo</p>
+        </div>
+        <div className="bg-slate-50 dark:bg-slate-900/50 rounded p-3 border border-slate-200 dark:border-slate-700">
+          {renderGraph(outputNodes, outputEdges, 'Grafo de Salida (O)')}
+          <p className="text-xs text-center text-slate-500 dark:text-slate-400 mt-2">
+            {isConsensus ? 'Dos componentes: decision 0 y decision 1' : 'Una componente conexa: valores cercanos se conectan'}
+          </p>
+          <p className={`text-xs text-center mt-1 font-medium ${isConsensus ? 'text-red-600 dark:text-red-400' : 'text-emerald-700 dark:text-emerald-400'}`}>
+            {isConsensus ? 'Disconexo (2 componentes)' : 'Conexo'}
+          </p>
+        </div>
+      </div>
+
+      <div className={`p-3 rounded text-sm ${
+        isConsensus
+          ? 'bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-300'
+          : 'bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
+      }`}>
+        {isConsensus ? (
+          <>
+            <strong>Imposible:</strong> El grafo de entrada es conexo pero el de salida es disconexo.
+            Ningun mapa simplicial puede enviar un grafo conexo a un grafo disconexo respetando la
+            validez (entrada (0,0) debe ir a componente 0 y entrada (1,1) a componente 1).
+            Cualquier subdivision del grafo de entrada sigue siendo conexa.
+          </>
+        ) : (
+          <>
+            <strong>Resoluble:</strong> El grafo de salida es conexo. Despues de suficientes rondas de
+            subdivision, las vistas de los procesos estan suficientemente cerca para mapear al grafo
+            de salida respetando que las decisiones difieran en menos de epsilon.
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
 
 export default function Ch02TwoProcess() {
   return (
@@ -331,6 +489,11 @@ export default function Ch02TwoProcess() {
             <TeX>{'S^{n-1}'}</TeX> que fije la frontera (teorema de no retracción de Borsuk).
           </p>
         </Remark>
+      </Section>
+
+      <Section>
+        <h3 className="text-xl font-bold text-emerald-700 mb-3">Simulador: Grafos de Consenso para 2 Procesos</h3>
+        <ConsensusGraphSim />
       </Section>
 
       <StudyQuestions title="Preguntas de Estudio — Capítulo 2" questions={[

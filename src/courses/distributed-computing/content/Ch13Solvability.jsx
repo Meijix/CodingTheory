@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Chapter from '@/platform/components/Chapter'
 import Section from '@/platform/components/Section'
 import Definition from '@/platform/components/Definition'
@@ -8,6 +9,72 @@ import Example from '@/platform/components/Example'
 import FormulaBox from '@/platform/components/FormulaBox'
 import TeX from '@/platform/components/TeX'
 import StudyQuestions from '@/platform/components/StudyQuestions'
+
+function ModelComparisonSim() {
+  const [tValue, setTValue] = useState(1)
+
+  const tasks = [
+    { name: 'Consenso (1-SA)', wf: false, tRes: (t) => t < 1, sync: true },
+    { name: '2-Set Agreement', wf: false, tRes: (t) => t < 2, sync: true },
+    { name: 'Approx. Agreement', wf: true, tRes: () => true, sync: true },
+    { name: '(2n+1)-Renaming', wf: true, tRes: () => true, sync: true },
+    { name: 'k-Set Agree (k=t+1)', wf: false, tRes: () => true, sync: true },
+  ]
+
+  const cell = (ok) => (
+    <td className={`border dark:border-slate-600 px-3 py-2 text-center text-sm font-semibold ${ok ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300' : 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300'}`}>
+      {ok ? 'Soluble' : 'Imposible'}
+    </td>
+  )
+
+  return (
+    <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-5 my-6">
+      <h4 className="font-bold text-emerald-700 dark:text-emerald-300 mb-3 text-base">Simulador: Comparacion de Solubilidad por Modelo</h4>
+      <div className="mb-4 flex items-center gap-4">
+        <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
+          Valor de t (fallas toleradas):
+        </label>
+        <input
+          type="range"
+          min={0}
+          max={5}
+          value={tValue}
+          onChange={(e) => setTValue(Number(e.target.value))}
+          className="w-40"
+        />
+        <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/30 px-2 py-1 rounded">
+          t = {tValue}
+        </span>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm border-collapse">
+          <thead>
+            <tr className="bg-slate-100 dark:bg-slate-700">
+              <th className="border dark:border-slate-600 px-3 py-2 text-left">Tarea</th>
+              <th className="border dark:border-slate-600 px-3 py-2 text-center">Wait-Free (t=n)</th>
+              <th className="border dark:border-slate-600 px-3 py-2 text-center">t-Resiliente (t={tValue})</th>
+              <th className="border dark:border-slate-600 px-3 py-2 text-center">Sincronico</th>
+            </tr>
+          </thead>
+          <tbody>
+            {tasks.map((task, i) => (
+              <tr key={i}>
+                <td className="border dark:border-slate-600 px-3 py-2 text-slate-700 dark:text-slate-300 font-medium">{task.name}</td>
+                {cell(task.wf)}
+                {cell(task.tRes(tValue))}
+                {cell(task.sync)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-xs text-slate-500 dark:text-slate-400 mt-3">
+        Mueve el slider para cambiar t y observar como cambia la solubilidad en el modelo t-resiliente.
+        Con t=0 (sin fallas), todas las tareas son resolubles.
+      </p>
+    </div>
+  )
+}
 
 export default function Ch13Solvability() {
   return (
@@ -142,6 +209,10 @@ export default function Ch13Solvability() {
         <FormulaBox>
           <TeX displayMode>{'\\text{Tarea } T \\text{ resoluble en } \\mathcal{A} \\iff \\exists\\, \\delta: \\text{Sub}_{\\mathcal{A}}(\\mathcal{I}) \\xrightarrow{\\text{cromático}} \\mathcal{O} \\text{ llevado por } \\Delta'}</TeX>
         </FormulaBox>
+      </Section>
+
+      <Section>
+        <ModelComparisonSim />
       </Section>
 
       <StudyQuestions title="Preguntas de Estudio — Capítulo 13" questions={[

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Chapter from '@/platform/components/Chapter'
 import Section from '@/platform/components/Section'
 import Definition from '@/platform/components/Definition'
@@ -8,6 +9,141 @@ import Example from '@/platform/components/Example'
 import FormulaBox from '@/platform/components/FormulaBox'
 import TeX from '@/platform/components/TeX'
 import StudyQuestions from '@/platform/components/StudyQuestions'
+
+function LoopVisualizerSim() {
+  const NUM_POINTS = 6
+  const RADIUS = 100
+  const CENTER = 140
+
+  const getPointPos = (index) => {
+    const angle = (2 * Math.PI * index) / NUM_POINTS - Math.PI / 2
+    return {
+      x: CENTER + RADIUS * Math.cos(angle),
+      y: CENTER + RADIUS * Math.sin(angle),
+    }
+  }
+
+  const [processPositions, setProcessPositions] = useState([0, 1, 2, 3, 4, 5])
+
+  const moveProcess = (procIdx, direction) => {
+    setProcessPositions((prev) => {
+      const next = [...prev]
+      next[procIdx] = ((next[procIdx] + direction) % NUM_POINTS + NUM_POINTS) % NUM_POINTS
+      return next
+    })
+  }
+
+  const isValidLoopAgreement = () => {
+    const visited = new Set()
+    const sorted = [...processPositions].sort((a, b) => a - b)
+    for (const p of sorted) visited.add(p)
+    if (visited.size < processPositions.length) return false
+    let prev = sorted[0]
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i] - prev
+      if (gap > 1) return false
+      prev = sorted[i]
+    }
+    const wrapGap = (NUM_POINTS - sorted[sorted.length - 1]) + sorted[0]
+    if (wrapGap > 1 && sorted.length < NUM_POINTS) return true
+    return true
+  }
+
+  const allDistinct = new Set(processPositions).size === processPositions.length
+  const sorted = [...new Set(processPositions)].sort((a, b) => a - b)
+  const isContiguous = (() => {
+    if (!allDistinct) return false
+    for (let start = 0; start < NUM_POINTS; start++) {
+      let ok = true
+      for (let i = 0; i < sorted.length; i++) {
+        if (!processPositions.includes((start + i) % NUM_POINTS)) { ok = false; break }
+      }
+      if (ok) return true
+    }
+    return false
+  })()
+
+  const colors = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899']
+
+  return (
+    <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-5 my-6">
+      <h4 className="font-bold text-emerald-700 dark:text-emerald-300 mb-3 text-base">Simulador: Loop Agreement Visualizer</h4>
+      <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">
+        6 procesos asignados a posiciones en un circulo de 6 puntos. Usa los botones para mover cada proceso.
+        Un loop agreement valido requiere que todos los procesos ocupen posiciones distintas formando un camino conexo.
+      </p>
+      <div className="flex flex-wrap items-start gap-6">
+        <div className="flex-shrink-0">
+          <svg width="280" height="280" viewBox="0 0 280 280">
+            {/* Circle */}
+            <circle cx={CENTER} cy={CENTER} r={RADIUS} fill="none" stroke="currentColor" className="text-slate-300 dark:text-slate-600" strokeWidth="2" />
+            {/* Point positions on the circle */}
+            {Array.from({ length: NUM_POINTS }).map((_, i) => {
+              const pos = getPointPos(i)
+              return (
+                <circle key={`pt-${i}`} cx={pos.x} cy={pos.y} r="6" fill="currentColor" className="text-slate-300 dark:text-slate-600" />
+              )
+            })}
+            {/* Lines between consecutive processes */}
+            {processPositions.map((pos, i) => {
+              const nextI = (i + 1) % processPositions.length
+              const p1 = getPointPos(pos)
+              const p2 = getPointPos(processPositions[nextI])
+              return (
+                <line key={`line-${i}`} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y}
+                  stroke={isContiguous ? '#10b981' : '#94a3b8'}
+                  strokeWidth="2" strokeDasharray="4" opacity="0.5" />
+              )
+            })}
+            {/* Process markers */}
+            {processPositions.map((pos, i) => {
+              const pt = getPointPos(pos)
+              return (
+                <g key={`proc-${i}`}>
+                  <circle cx={pt.x} cy={pt.y} r="14" fill={colors[i]} opacity="0.85" />
+                  <text x={pt.x} y={pt.y + 1} textAnchor="middle" dominantBaseline="middle" fill="white" fontSize="11" fontWeight="bold">
+                    P{i}
+                  </text>
+                </g>
+              )
+            })}
+          </svg>
+        </div>
+        <div className="flex-1 min-w-[200px]">
+          <div className="space-y-2">
+            {processPositions.map((pos, i) => (
+              <div key={i} className="flex items-center gap-2">
+                <div className="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold" style={{ backgroundColor: colors[i] }}>
+                  P{i}
+                </div>
+                <span className="text-sm text-slate-600 dark:text-slate-400 w-16">Pos: {pos}</span>
+                <button onClick={() => moveProcess(i, -1)}
+                  className="px-2 py-1 text-xs bg-slate-200 dark:bg-slate-600 rounded hover:bg-slate-300 dark:hover:bg-slate-500 text-slate-700 dark:text-slate-200">
+                  -
+                </button>
+                <button onClick={() => moveProcess(i, 1)}
+                  className="px-2 py-1 text-xs bg-slate-200 dark:bg-slate-600 rounded hover:bg-slate-300 dark:hover:bg-slate-500 text-slate-700 dark:text-slate-200">
+                  +
+                </button>
+              </div>
+            ))}
+          </div>
+          <div className={`mt-4 p-3 rounded text-sm font-semibold ${
+            isContiguous
+              ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700'
+              : 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 border border-red-300 dark:border-red-700'
+          }`}>
+            {isContiguous
+              ? 'Valido: los procesos forman un camino conexo en el circulo'
+              : !allDistinct
+                ? 'Invalido: hay procesos en la misma posicion (colision)'
+                : 'Invalido: las posiciones no forman un camino conexo'}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default function Ch15LoopAgreement() {
   return (
@@ -155,6 +291,10 @@ export default function Ch15LoopAgreement() {
         <FormulaBox>
           <TeX displayMode>{'\\text{Universo de tareas} \\supseteq \\{\\text{Loop}_{X_G} : G \\text{ finitamente presentado}\\} \\cong \\text{Grupos f.p.} / {\\cong}'}</TeX>
         </FormulaBox>
+      </Section>
+
+      <Section>
+        <LoopVisualizerSim />
       </Section>
 
       <StudyQuestions title="Preguntas de Estudio — Capítulo 15" questions={[

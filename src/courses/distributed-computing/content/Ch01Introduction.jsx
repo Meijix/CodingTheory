@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Chapter from '@/platform/components/Chapter'
 import Section from '@/platform/components/Section'
 import Definition from '@/platform/components/Definition'
@@ -7,6 +8,187 @@ import Example from '@/platform/components/Example'
 import FormulaBox from '@/platform/components/FormulaBox'
 import TeX from '@/platform/components/TeX'
 import StudyQuestions from '@/platform/components/StudyQuestions'
+
+function MuddyChildrenSim() {
+  const [numChildren, setNumChildren] = useState(2)
+  const [muddy, setMuddy] = useState([true, true])
+  const [round, setRound] = useState(0)
+  const [history, setHistory] = useState([])
+
+  const names = ['Alice', 'Bob', 'Carol', 'Dave']
+  const colors = [
+    'bg-rose-500 dark:bg-rose-600',
+    'bg-sky-500 dark:bg-sky-600',
+    'bg-amber-500 dark:bg-amber-600',
+    'bg-emerald-500 dark:bg-emerald-600',
+  ]
+  const cleanColors = [
+    'bg-rose-200 dark:bg-rose-900',
+    'bg-sky-200 dark:bg-sky-900',
+    'bg-amber-200 dark:bg-amber-900',
+    'bg-emerald-200 dark:bg-emerald-900',
+  ]
+
+  const muddyCount = muddy.filter(Boolean).length
+
+  function reset(newCount) {
+    const c = newCount || numChildren
+    setNumChildren(c)
+    setMuddy(Array.from({ length: c }, () => true))
+    setRound(0)
+    setHistory([])
+  }
+
+  function toggleMud(idx) {
+    if (round > 0) return
+    const next = [...muddy]
+    next[idx] = !next[idx]
+    if (next.filter(Boolean).length === 0) return
+    setMuddy(next)
+  }
+
+  function advanceRound() {
+    const r = round + 1
+    const raised = []
+    for (let i = 0; i < numChildren; i++) {
+      if (!muddy[i]) continue
+      const othersIMuddy = muddy.filter((m, j) => j !== i && m).length
+      if (othersIMuddy < r) {
+        raised.push(i)
+      }
+    }
+    setHistory([...history, { round: r, raised }])
+    setRound(r)
+  }
+
+  const allResolved = muddyCount > 0 && round >= muddyCount
+
+  return (
+    <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-4 my-6">
+      <h4 className="font-bold text-emerald-700 dark:text-emerald-400 mb-3 text-sm">
+        Simulador Interactivo: Muddy Children
+      </h4>
+
+      <div className="flex flex-wrap items-center gap-3 mb-4">
+        <label className="text-sm text-slate-700 dark:text-slate-300 font-medium">Numero de ninos:</label>
+        {[2, 3, 4].map(n => (
+          <button
+            key={n}
+            onClick={() => reset(n)}
+            className={`px-3 py-1 rounded text-sm font-medium transition ${
+              numChildren === n
+                ? 'bg-emerald-600 text-white'
+                : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
+            }`}
+          >
+            {n}
+          </button>
+        ))}
+      </div>
+
+      <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">
+        {round === 0 ? 'Haz clic en un nino para alternar si tiene lodo. Luego avanza las rondas.' : 'Observa quien levanta la mano en cada ronda.'}
+      </p>
+
+      <div className="flex flex-wrap gap-4 justify-center mb-4">
+        {muddy.map((hasMud, i) => (
+          <button
+            key={i}
+            onClick={() => toggleMud(i)}
+            disabled={round > 0}
+            className={`flex flex-col items-center p-3 rounded-lg border-2 transition w-24 ${
+              round > 0 ? 'cursor-default' : 'cursor-pointer hover:scale-105'
+            } ${hasMud
+              ? 'border-amber-500 dark:border-amber-400'
+              : 'border-slate-300 dark:border-slate-600'
+            }`}
+          >
+            <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-lg ${hasMud ? colors[i] : cleanColors[i]}`}>
+              <span className={hasMud ? 'text-white' : 'text-slate-600 dark:text-slate-300'}>{names[i][0]}</span>
+            </div>
+            <span className="text-xs mt-1 font-medium text-slate-700 dark:text-slate-300">{names[i]}</span>
+            <span className={`text-xs mt-0.5 font-bold ${hasMud ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400 dark:text-slate-500'}`}>
+              {hasMud ? 'Con lodo' : 'Limpio'}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <div className="text-center text-sm text-slate-600 dark:text-slate-400 mb-3">
+        El padre anuncia: <em>"Al menos uno de ustedes tiene lodo."</em>
+        <span className="ml-2 font-medium">({muddyCount} con lodo)</span>
+      </div>
+
+      <div className="flex gap-2 justify-center mb-4">
+        <button
+          onClick={advanceRound}
+          disabled={allResolved}
+          className={`px-4 py-2 rounded font-medium text-sm transition ${
+            allResolved
+              ? 'bg-slate-200 dark:bg-slate-700 text-slate-400 dark:text-slate-500 cursor-not-allowed'
+              : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+          }`}
+        >
+          {allResolved ? 'Resuelto' : `Avanzar a Ronda ${round + 1}`}
+        </button>
+        <button
+          onClick={() => reset()}
+          className="px-4 py-2 rounded font-medium text-sm bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-600 transition"
+        >
+          Reiniciar
+        </button>
+      </div>
+
+      {history.length > 0 && (
+        <div className="border border-slate-200 dark:border-slate-700 rounded overflow-hidden">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="bg-slate-100 dark:bg-slate-700">
+                <th className="px-3 py-2 text-left text-slate-700 dark:text-slate-300">Ronda</th>
+                {muddy.map((_, i) => (
+                  <th key={i} className="px-3 py-2 text-center text-slate-700 dark:text-slate-300">{names[i]}</th>
+                ))}
+                <th className="px-3 py-2 text-left text-slate-700 dark:text-slate-300">Resultado</th>
+              </tr>
+            </thead>
+            <tbody>
+              {history.map((h) => (
+                <tr key={h.round} className="border-t border-slate-200 dark:border-slate-700">
+                  <td className="px-3 py-2 font-mono font-bold text-slate-700 dark:text-slate-300">{h.round}</td>
+                  {muddy.map((hasMud, i) => {
+                    const raised = h.raised.includes(i)
+                    return (
+                      <td key={i} className="px-3 py-2 text-center">
+                        {!hasMud ? (
+                          <span className="text-slate-400">-</span>
+                        ) : raised ? (
+                          <span className="text-emerald-600 dark:text-emerald-400 font-bold">Levanta mano</span>
+                        ) : (
+                          <span className="text-slate-500 dark:text-slate-400">Espera...</span>
+                        )}
+                      </td>
+                    )
+                  })}
+                  <td className="px-3 py-2 text-slate-600 dark:text-slate-400 text-xs">
+                    {h.raised.length > 0
+                      ? `${h.raised.map(i => names[i]).join(', ')} saben que tienen lodo`
+                      : 'Nadie levanta la mano'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {allResolved && (
+        <div className="mt-3 p-3 bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 rounded text-sm text-emerald-800 dark:text-emerald-300">
+          Todos los ninos con lodo han identificado su estado en la ronda {muddyCount}. Con <strong>{muddyCount}</strong> ninos con lodo se necesitan exactamente <strong>{muddyCount}</strong> rondas.
+        </div>
+      )}
+    </div>
+  )
+}
 
 export default function Ch01Introduction() {
   return (
@@ -203,6 +385,11 @@ export default function Ch01Introduction() {
               no puede existir (por obstrucciones topológicas), la tarea es <strong>irresoluble</strong>.</li>
           </ol>
         </div>
+      </Section>
+
+      <Section>
+        <h3 className="text-xl font-bold text-emerald-700 mb-3">Simulador: Muddy Children</h3>
+        <MuddyChildrenSim />
       </Section>
 
       <StudyQuestions title="Preguntas de Estudio — Capítulo 1" questions={[

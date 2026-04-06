@@ -1,3 +1,4 @@
+import { useState, useCallback } from 'react'
 import Chapter from '@/platform/components/Chapter'
 import Section from '@/platform/components/Section'
 import Definition from '@/platform/components/Definition'
@@ -9,6 +10,200 @@ import Algorithm from '@/platform/components/Algorithm'
 import FormulaBox from '@/platform/components/FormulaBox'
 import TeX from '@/platform/components/TeX'
 import StudyQuestions from '@/platform/components/StudyQuestions'
+
+/*
+ * RenamingSimSim
+ * n processes (slider 2-5) must pick distinct names from namespace M (slider).
+ * Shows if M >= 2n-1 (the wait-free lower bound for n processes is 2(n-1)+1 = 2n-1).
+ * Processes randomly pick names, highlights collisions. Button to "run" the protocol.
+ */
+function RenamingSimSim() {
+  const [n, setN] = useState(3)
+  const [mSlider, setMSlider] = useState(7)
+  const [assignments, setAssignments] = useState(null)
+  const [round, setRound] = useState(0)
+
+  // Wait-free lower bound: M >= 2n-1 for n processes (i.e., 2(n-1)+1)
+  const lowerBound = 2 * n - 1
+  const meetsLowerBound = mSlider >= lowerBound
+
+  const runProtocol = useCallback(() => {
+    // Simulate: each process picks a random name from {0, ..., M-1}
+    // using the rank+view heuristic with randomized arrival order
+    const M = mSlider
+    const processIds = Array.from({ length: n }, (_, i) => i)
+
+    // Simulate random snapshot order
+    const shuffled = [...processIds].sort(() => Math.random() - 0.5)
+    const arrivalOrder = {}
+    shuffled.forEach((pid, idx) => { arrivalOrder[pid] = idx })
+
+    const names = []
+    for (let i = 0; i < n; i++) {
+      const pid = i
+      // Number of processes this one "sees" (simulate partial view)
+      const viewSize = Math.min(n, Math.floor(Math.random() * n) + 1)
+      // Rank among seen processes
+      const rank = Math.min(arrivalOrder[pid], viewSize - 1)
+      // Name = rank + viewSize - 1 (capped at M-1)
+      const name = Math.min(rank + viewSize - 1, M - 1)
+      names.push(name)
+    }
+
+    setAssignments(names)
+    setRound(prev => prev + 1)
+  }, [n, mSlider])
+
+  const reset = () => {
+    setAssignments(null)
+    setRound(0)
+  }
+
+  // Detect collisions
+  const collisions = new Set()
+  if (assignments) {
+    const seen = {}
+    assignments.forEach((name, i) => {
+      if (seen[name] !== undefined) {
+        collisions.add(i)
+        collisions.add(seen[name])
+      }
+      seen[name] = i
+    })
+  }
+
+  const hasCollision = collisions.size > 0
+
+  const processBg = [
+    'bg-red-400 dark:bg-red-600',
+    'bg-blue-400 dark:bg-blue-600',
+    'bg-emerald-400 dark:bg-emerald-600',
+    'bg-amber-400 dark:bg-amber-600',
+    'bg-purple-400 dark:bg-purple-600',
+  ]
+
+  return (
+    <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-4 my-6">
+      <h4 className="font-bold text-emerald-700 dark:text-emerald-300 mb-2 text-sm">
+        Simulador: Protocolo de Renaming
+      </h4>
+      <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">
+        Ajusta el numero de procesos y el tamano del namespace. Ejecuta el protocolo para ver si los procesos
+        logran nombres distintos. La cota inferior teorica es M &ge; 2n-1.
+      </p>
+
+      {/* Sliders */}
+      <div className="flex flex-wrap gap-6 mb-4">
+        <label className="text-sm text-slate-700 dark:text-slate-300">
+          Procesos (n): <strong>{n}</strong>
+          <input type="range" min={2} max={5} value={n} onChange={e => { setN(Number(e.target.value)); setAssignments(null) }}
+            className="block w-40 mt-1" />
+        </label>
+        <label className="text-sm text-slate-700 dark:text-slate-300">
+          Namespace (M): <strong>{mSlider}</strong>
+          <input type="range" min={2} max={15} value={mSlider} onChange={e => { setMSlider(Number(e.target.value)); setAssignments(null) }}
+            className="block w-40 mt-1" />
+        </label>
+      </div>
+
+      {/* Lower bound check */}
+      <div className={`p-2 rounded text-xs font-semibold mb-4 ${meetsLowerBound
+        ? 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200'
+        : 'bg-red-100 dark:bg-red-900/50 text-red-800 dark:text-red-200'
+      }`}>
+        Cota inferior: M &ge; 2n-1 = {lowerBound}.
+        {meetsLowerBound
+          ? ` M={mSlider} >= ${lowerBound}: renaming wait-free ES posible.`
+          : ` M=${mSlider} < ${lowerBound}: renaming wait-free NO es posible (namespace demasiado pequeno).`
+        }
+      </div>
+
+      {/* Namespace visualization */}
+      <div className="mb-4">
+        <p className="text-xs text-slate-600 dark:text-slate-400 mb-1 font-semibold">Namespace [0, {mSlider - 1}]:</p>
+        <div className="flex flex-wrap gap-1">
+          {Array.from({ length: mSlider }, (_, i) => {
+            const assignedProcesses = assignments
+              ? assignments.map((name, pi) => name === i ? pi : -1).filter(x => x >= 0)
+              : []
+            const isCollision = assignedProcesses.length > 1
+            return (
+              <div key={i} className={`w-10 h-10 rounded border-2 flex flex-col items-center justify-center text-xs transition-all
+                ${isCollision ? 'border-red-500 bg-red-100 dark:bg-red-900/50' :
+                  assignedProcesses.length === 1 ? `border-emerald-400 ${processBg[assignedProcesses[0]]} text-white` :
+                  'border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-500 dark:text-slate-400'}`}>
+                <span className="font-bold">{i}</span>
+                {assignedProcesses.length > 0 && (
+                  <span className="text-[8px] leading-none">
+                    {assignedProcesses.map(p => `P${p}`).join(',')}
+                  </span>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* Process list */}
+      {assignments && (
+        <div className="mb-4">
+          <table className="text-xs border-collapse w-full max-w-md">
+            <thead>
+              <tr className="bg-slate-100 dark:bg-slate-700">
+                <th className="border dark:border-slate-600 p-1.5">Proceso</th>
+                <th className="border dark:border-slate-600 p-1.5">Nombre asignado</th>
+                <th className="border dark:border-slate-600 p-1.5">Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              {assignments.map((name, i) => (
+                <tr key={i}>
+                  <td className="border dark:border-slate-600 p-1.5">
+                    <span className={`inline-block w-4 h-4 rounded mr-1 align-middle ${processBg[i]}`} />
+                    P{i}
+                  </td>
+                  <td className="border dark:border-slate-600 p-1.5 font-bold text-center">{name}</td>
+                  <td className={`border dark:border-slate-600 p-1.5 text-center font-semibold ${collisions.has(i) ? 'text-red-600 dark:text-red-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                    {collisions.has(i) ? 'COLISION' : 'OK'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {/* Result summary */}
+      {assignments && (
+        <div className={`p-2 rounded text-xs font-semibold mb-4 ${hasCollision
+          ? 'bg-red-100 dark:bg-red-900/50 text-red-800 dark:text-red-200'
+          : 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200'
+        }`}>
+          Ronda {round}: {hasCollision
+            ? `Colisiones detectadas. ${!meetsLowerBound ? 'El namespace es demasiado pequeno para garantizar exito.' : 'Intenta de nuevo (la aleatoriedad puede causar colisiones en una ronda).'}`
+            : 'Todos los nombres son distintos. Renaming exitoso.'
+          }
+        </div>
+      )}
+
+      {/* Buttons */}
+      <div className="flex gap-2">
+        <button
+          onClick={runProtocol}
+          className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-semibold transition"
+        >
+          Ejecutar protocolo
+        </button>
+        <button
+          onClick={reset}
+          className="px-3 py-1.5 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded text-xs hover:bg-slate-300 dark:hover:bg-slate-600 transition"
+        >
+          Reiniciar
+        </button>
+      </div>
+    </div>
+  )
+}
 
 export default function Ch12Renaming() {
   return (
@@ -162,6 +357,12 @@ export default function Ch12Renaming() {
           <p>5. Decide el nombre <TeX>{'\\text{name}_i = r_i + v_i - 1'}</TeX>.</p>
           <p className="text-yellow-300 mt-2">-- Corrección: los nombres caen en [0, 2n] y son distintos.</p>
         </Algorithm>
+      </Section>
+
+      {/* ===== SIMULADOR INTERACTIVO ===== */}
+      <Section>
+        <h3 className="text-xl font-bold text-emerald-700 mb-3">Simulador Interactivo: Protocolo de Renaming</h3>
+        <RenamingSimSim />
       </Section>
 
       <StudyQuestions title="Preguntas de Estudio — Capítulo 12" questions={[

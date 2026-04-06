@@ -1,3 +1,4 @@
+import { useState, useCallback } from 'react'
 import Chapter from '@/platform/components/Chapter'
 import Section from '@/platform/components/Section'
 import Definition from '@/platform/components/Definition'
@@ -9,6 +10,172 @@ import FormulaBox from '@/platform/components/FormulaBox'
 import TeX from '@/platform/components/TeX'
 import StudyQuestions from '@/platform/components/StudyQuestions'
 import Example from '@/platform/components/Example'
+
+function generateConnections(n, m, D) {
+  const conns = []
+  for (let i = 0; i < n; i++) {
+    const targets = new Set()
+    while (targets.size < D) {
+      targets.add(Math.floor(Math.random() * m))
+    }
+    conns.push([...targets])
+  }
+  return conns
+}
+
+function ExpanderCodeSim() {
+  const N = 8
+  const M = 4
+  const D = 3
+
+  const [connections, setConnections] = useState(() => generateConnections(N, M, D))
+  const [selectedBits, setSelectedBits] = useState(new Set([0, 1]))
+
+  const regenerate = useCallback(() => {
+    setConnections(generateConnections(N, M, D))
+  }, [])
+
+  const toggleBit = (i) => {
+    setSelectedBits((prev) => {
+      const next = new Set(prev)
+      if (next.has(i)) next.delete(i)
+      else next.add(i)
+      return next
+    })
+  }
+
+  // Compute neighborhood of selected subset
+  const neighborhood = new Set()
+  for (const i of selectedBits) {
+    for (const j of connections[i]) {
+      neighborhood.add(j)
+    }
+  }
+
+  const sSize = selectedBits.size
+  const gammaSize = neighborhood.size
+  const expansionRatio = sSize > 0 ? (gammaSize / (D * sSize)).toFixed(3) : '---'
+
+  const svgW = 400
+  const svgH = 280
+  const leftX = 60
+  const rightX = 340
+  const bitSpacing = svgH / (N + 1)
+  const checkSpacing = svgH / (M + 1)
+
+  return (
+    <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-5 my-6">
+      <h4 className="font-bold text-indigo-700 dark:text-indigo-300 mb-3 text-base">Simulador: Codigo Expansor Bipartito</h4>
+      <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">
+        n={N} nodos de bits (izquierda), m={M} nodos de check (derecha), grado D={D}.
+        Haz clic en los nodos de bit para seleccionar un subconjunto S y ver la expansion.
+      </p>
+      <div className="flex flex-wrap items-start gap-4">
+        <svg width={svgW} height={svgH} viewBox={`0 0 ${svgW} ${svgH}`} className="flex-shrink-0">
+          {/* Connection lines */}
+          {connections.map((targets, i) =>
+            targets.map((j, k) => {
+              const isActive = selectedBits.has(i)
+              const isNeighbor = neighborhood.has(j) && isActive
+              return (
+                <line
+                  key={`${i}-${k}`}
+                  x1={leftX + 14}
+                  y1={bitSpacing * (i + 1)}
+                  x2={rightX - 14}
+                  y2={checkSpacing * (j + 1)}
+                  stroke={isNeighbor ? '#6366f1' : '#cbd5e1'}
+                  strokeWidth={isNeighbor ? 2 : 1}
+                  opacity={isNeighbor ? 0.8 : 0.3}
+                />
+              )
+            })
+          )}
+          {/* Left nodes (bits) */}
+          {Array.from({ length: N }).map((_, i) => {
+            const isSel = selectedBits.has(i)
+            return (
+              <g key={`l-${i}`} onClick={() => toggleBit(i)} className="cursor-pointer">
+                <circle
+                  cx={leftX}
+                  cy={bitSpacing * (i + 1)}
+                  r="14"
+                  fill={isSel ? '#6366f1' : '#e2e8f0'}
+                  stroke={isSel ? '#4338ca' : '#94a3b8'}
+                  strokeWidth="2"
+                />
+                <text x={leftX} y={bitSpacing * (i + 1) + 1} textAnchor="middle" dominantBaseline="middle"
+                  fill={isSel ? 'white' : '#475569'} fontSize="10" fontWeight="bold">
+                  b{i}
+                </text>
+              </g>
+            )
+          })}
+          {/* Right nodes (checks) */}
+          {Array.from({ length: M }).map((_, j) => {
+            const isNbr = neighborhood.has(j)
+            return (
+              <g key={`r-${j}`}>
+                <rect
+                  x={rightX - 14}
+                  y={checkSpacing * (j + 1) - 14}
+                  width="28"
+                  height="28"
+                  rx="4"
+                  fill={isNbr ? '#a78bfa' : '#e2e8f0'}
+                  stroke={isNbr ? '#7c3aed' : '#94a3b8'}
+                  strokeWidth="2"
+                />
+                <text x={rightX} y={checkSpacing * (j + 1) + 1} textAnchor="middle" dominantBaseline="middle"
+                  fill={isNbr ? 'white' : '#475569'} fontSize="10" fontWeight="bold">
+                  c{j}
+                </text>
+              </g>
+            )
+          })}
+          {/* Labels */}
+          <text x={leftX} y={svgH - 5} textAnchor="middle" fill="#64748b" fontSize="11">Bits (n={N})</text>
+          <text x={rightX} y={svgH - 5} textAnchor="middle" fill="#64748b" fontSize="11">Checks (m={M})</text>
+        </svg>
+        <div className="flex-1 min-w-[180px]">
+          <button
+            onClick={regenerate}
+            className="px-4 py-2 bg-indigo-600 text-white rounded font-semibold text-sm hover:bg-indigo-700 mb-4"
+          >
+            Regenerar conexiones
+          </button>
+          <div className="space-y-2 text-sm">
+            <div className="flex items-center gap-2">
+              <span className="text-slate-600 dark:text-slate-400">|S| =</span>
+              <span className="font-bold text-indigo-600 dark:text-indigo-400">{sSize}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-slate-600 dark:text-slate-400">|Gamma(S)| =</span>
+              <span className="font-bold text-purple-600 dark:text-purple-400">{gammaSize}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-slate-600 dark:text-slate-400">D * |S| =</span>
+              <span className="font-bold text-slate-700 dark:text-slate-300">{D * sSize}</span>
+            </div>
+            <div className="mt-3 p-3 rounded border bg-indigo-50 dark:bg-indigo-900/20 border-indigo-200 dark:border-indigo-800">
+              <span className="text-slate-700 dark:text-slate-300 text-sm">Razon de expansion:</span>
+              <div className="text-xl font-bold text-indigo-700 dark:text-indigo-300 mt-1">
+                |Gamma(S)| / (D * |S|) = {expansionRatio}
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                {sSize > 0 && Number(expansionRatio) >= 0.75
+                  ? 'Buena expansion (beta >= 0.75)'
+                  : sSize > 0
+                    ? 'Expansion baja (beta < 0.75)'
+                    : 'Selecciona nodos de bit para medir expansion'}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default function AppendixF_Complexity() {
   return (
@@ -308,6 +475,10 @@ export default function AppendixF_Complexity() {
             </p>
           </div>
         </div>
+      </Section>
+
+      <Section>
+        <ExpanderCodeSim />
       </Section>
 
       <StudyQuestions title="Preguntas de Estudio — Capítulo 10" questions={[

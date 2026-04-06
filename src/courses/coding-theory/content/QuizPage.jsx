@@ -4,8 +4,10 @@ import Quiz from '@/platform/components/Quiz'
 import {
   quizCh1, quizCh2, quizCh3, quizCh4,
   quizAppA, quizAppB, quizAppC, quizAppD, quizAppE, quizAppF,
-  quizTarea3,
+  quizTarea3_ej1, quizTarea3_ej2, quizTarea3_ej3, quizTarea3_ej4, quizTarea3_ej5,
 } from '@/courses/coding-theory/lib/quizData'
+
+const quizTarea3 = [...quizTarea3_ej1, ...quizTarea3_ej2, ...quizTarea3_ej3, ...quizTarea3_ej4, ...quizTarea3_ej5]
 
 const quizzes = {
   'quiz-introduccion': { title: 'Quiz — Cap. 1: Introducción y Modelos de Error', data: quizCh1 },

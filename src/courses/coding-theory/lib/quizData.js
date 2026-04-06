@@ -578,83 +578,292 @@ export const quizAppF = [
   },
 ]
 
-export const quizTarea3 = [
+/* ═══════════════════════════════════════════════════════════════
+   Quiz — Tarea 3: organizado por ejercicio con retroalimentación
+   detallada para reforzar las ideas clave de cada sección.
+   ═══════════════════════════════════════════════════════════════ */
+
+// ── Ejercicio 1: Desigualdad Triangular ──
+export const quizTarea3_ej1 = [
   {
-    question: 'En la demostración de la desigualdad triangular coordenada a coordenada, si $x_i \\neq y_i$, ¿por qué $\\delta(x_i,z_i) + \\delta(z_i,y_i) \\geq 1$?',
+    question: '¿Cuál es la estrategia central de la demostración de la desigualdad triangular para Hamming?',
     options: [
-      'Porque $z_i$ es siempre diferente de ambos',
-      'Porque $z_i$ no puede ser igual a $x_i$ y a $y_i$ simultáneamente cuando $x_i \\neq y_i$',
+      'Demostrar la desigualdad para el vector completo usando normas',
+      'Probar $\\delta(x_i, y_i) \\leq \\delta(x_i, z_i) + \\delta(z_i, y_i)$ coordenada a coordenada y luego sumar',
+      'Usar inducción sobre la longitud $n$ del vector',
+      'Aplicar la desigualdad de Cauchy-Schwarz',
+    ],
+    answer: 1,
+    explanation: 'La prueba descompone la distancia en $n$ indicadoras $\\delta$ independientes. Si la desigualdad vale para cada coordenada, al sumar se hereda para la distancia total. Esto funciona porque $\\Delta(x,y) = \\sum_i \\delta(x_i, y_i)$.',
+  },
+  {
+    question: 'Si $x_i \\neq y_i$, ¿por qué necesariamente $\\delta(x_i, z_i) + \\delta(z_i, y_i) \\geq 1$?',
+    options: [
+      'Porque $z_i$ siempre es diferente de $x_i$ y de $y_i$',
       'Porque $\\delta$ siempre devuelve 1',
-      'Porque la distancia es simétrica',
-    ],
-    answer: 1,
-    explanation: 'Si $x_i \\neq y_i$, entonces $z_i$ no puede ser igual a ambos. Al menos uno de $\\delta(x_i,z_i)$ o $\\delta(z_i,y_i)$ vale 1.',
-  },
-  {
-    question: 'Al perforar un código $(n, k, d)_q$ en una posición, ¿por qué la dimensión se mantiene en $k$?',
-    options: [
-      'Porque se agregan palabras nuevas',
-      'Porque con $d \\geq 2$, ningún par de palabras distintas colapsa al eliminar una coordenada',
-      'Porque la perforación no modifica las palabras',
-      'Porque $k$ no depende de $n$',
-    ],
-    answer: 1,
-    explanation: 'Para que dos palabras colapsen, deberían diferir únicamente en la coordenada eliminada (distancia 1). Como $d \\geq 2$, esto no ocurre.',
-  },
-  {
-    question: 'En la extensión de un código binario, ¿por qué la distancia sube de $d-1$ (impar) a $d$ (par)?',
-    options: [
-      'Porque se duplican los bits',
-      'Porque el bit de paridad fuerza peso par en todas las palabras, y la distancia (también peso de $x \\oplus y$) debe ser par',
-      'Porque se agregan más palabras código',
-      'Porque la cota de Singleton lo requiere',
-    ],
-    answer: 1,
-    explanation: 'El bit de paridad hace que $\\text{wt}(c)$ sea par para toda $c \\in C$. Como $\\Delta(x,y) = \\text{wt}(x \\oplus y)$, la distancia también es par. Siendo al menos $d-1$ (impar), sube a al menos $d$.',
-  },
-  {
-    question: 'Para construir un código MDS $(4, 2, 3)$ sobre $\\mathbb{F}_3$, ¿qué condición deben cumplir las columnas de la submatriz P?',
-    options: [
-      'Deben ser iguales',
-      'Deben ser el vector cero',
-      'Deben ser linealmente independientes sobre $\\mathbb{F}_3$',
-      'Deben tener entradas solo de 0 y 1',
+      'Porque $z_i$ no puede ser igual a $x_i$ y a $y_i$ simultáneamente cuando $x_i \\neq y_i$',
+      'Porque la función $\\delta$ es convexa',
     ],
     answer: 2,
-    explanation: 'Si las columnas de P fueran linealmente dependientes, existiría una combinación lineal que produce ceros en las posiciones de redundancia, generando una palabra de peso < 3.',
+    explanation: 'Si $x_i \\neq y_i$, el símbolo $z_i$ coincide con a lo más uno de ellos. Al menos una de las dos $\\delta$ vale 1, haciendo la suma $\\geq 1$. Este es el argumento clave del Caso 2.',
   },
   {
-    question: 'Dada $G = [I_k \\mid P]$, ¿cuál es la fórmula para la matriz de comprobación $H$?',
+    question: '¿Cuándo ocurre igualdad estricta $\\Delta(x,y) = \\Delta(x,z) + \\Delta(z,y)$?',
     options: [
-      '$H = [P \\mid I_k]$',
-      '$H = [-P^T \\mid I_{n-k}]$',
-      '$H = [I_{n-k} \\mid P^T]$',
-      '$H = [G^T \\mid I_n]$',
-    ],
-    answer: 1,
-    explanation: 'De la condición $G \\cdot H^T = 0$ con $G = [I_k \\mid P]$, se deduce que $H = [-P^T \\mid I_{n-k}]$.',
-  },
-  {
-    question: 'La distancia mínima de un código se puede leer de $H$ como:',
-    options: [
-      'El rango de $H$',
-      'El número de filas de $H$',
-      'El mínimo número de columnas de $H$ que son linealmente dependientes',
-      'El determinante de $H$',
+      'Nunca, la desigualdad siempre es estricta',
+      'Solo cuando $z = x$ o $z = y$',
+      'Cuando $z$ está "entre" $x$ e $y$: en cada coordenada donde $x_i \\neq y_i$, $z_i$ coincide con exactamente uno de ellos',
+      'Solo en alfabetos binarios',
     ],
     answer: 2,
-    explanation: 'La distancia mínima $d$ es exactamente el menor número de columnas de $H$ cuya suma (en el campo) da el vector cero.',
+    explanation: 'La igualdad ocurre cuando $z$ es un "punto intermedio": para cada coordenada de diferencia entre $x$ y $y$, $z$ da un paso hacia uno de ellos sin retroceder. Es análogo a que un punto esté en el segmento entre otros dos.',
   },
   {
-    question: 'En la cota de Griesmer, ¿qué propiedad tiene el código residual $C\'$?',
+    question: '¿La demostración de la desigualdad triangular requiere que el alfabeto sea binario ($q = 2$)?',
     options: [
-      'Tiene dimensión $k$ y distancia $d$',
-      'Tiene dimensión $k-1$ y distancia $\\geq \\lceil d/2 \\rceil$',
-      'Tiene la misma longitud que $C$',
-      'Es siempre un código de repetición',
+      'Sí, usa que $\\delta$ solo toma valores 0 y 1',
+      'Sí, necesita la operación XOR',
+      'No, el argumento funciona para cualquier alfabeto $\\Sigma$ porque solo usa que $z_i$ no puede ser igual a dos símbolos distintos',
+      'No, pero requiere que $q$ sea primo',
+    ],
+    answer: 2,
+    explanation: 'El argumento clave ("$z_i$ no puede ser igual a $x_i$ y $y_i$ si son distintos") es puramente combinatorio. No se usa aritmética sobre $\\Sigma$, solo igualdad/desigualdad de símbolos.',
+  },
+  {
+    question: '¿Qué propiedades, además de la desigualdad triangular, necesita $\\Delta$ para ser una métrica?',
+    options: [
+      'Solo no-negatividad',
+      'No-negatividad, identidad de indiscernibles ($\\Delta(x,y)=0 \\iff x=y$), y simetría',
+      'Subaditividad y homogeneidad',
+      'Completitud y compacidad',
     ],
     answer: 1,
-    explanation: 'Al particionar G con la primera fila de peso $d$, el código residual tiene parámetros $(n-d, k-1, d\' \\geq \\lceil d/2 \\rceil)$.',
+    explanation: 'Una métrica requiere 4 axiomas: $\\Delta \\geq 0$, $\\Delta(x,y) = 0 \\iff x = y$, $\\Delta(x,y) = \\Delta(y,x)$, y la desigualdad triangular. Todas se verifican directamente para Hamming.',
+  },
+]
+
+// ── Ejercicio 2: Perforación y Extensión ──
+export const quizTarea3_ej2 = [
+  {
+    question: 'Al perforar un código $(n, k, d)_q$ eliminando una coordenada, ¿por qué no se pierde ninguna palabra código (el tamaño $q^k$ se mantiene)?',
+    options: [
+      'Porque las palabras son todas distintas en las coordenadas restantes',
+      'Porque con $d \\geq 2$, ningún par de palabras difiere solo en la coordenada eliminada, así que no hay colisiones',
+      'Porque la eliminación de una coordenada siempre preserva el tamaño',
+      'Porque se agregan palabras nuevas para compensar',
+    ],
+    answer: 1,
+    explanation: 'Dos palabras colapsarían solo si su única diferencia estuviera en la coordenada eliminada (distancia 1). Como $d \\geq 2$, toda pareja difiere en al menos 2 posiciones. Al quitar una, sigue habiendo diferencia.',
+  },
+  {
+    question: '¿Por qué se elige específicamente una coordenada $j$ donde el par de distancia mínima difiere?',
+    options: [
+      'Es la única coordenada que se puede eliminar',
+      'Para garantizar que la nueva distancia mínima sea exactamente $d-1$ (no más), ya que el par testigo baja de $d$ a $d-1$',
+      'Porque las demás coordenadas son irrelevantes',
+      'Para maximizar la tasa del código resultante',
+    ],
+    answer: 1,
+    explanation: 'Si eligiéramos una posición donde $c_1$ y $c_2$ coinciden, su distancia no cambiaría, pero necesitamos un testigo concreto de que $d-1$ se alcanza. La elección estratégica nos da $d\' \\leq d-1$, y como toda distancia baja a lo más en 1, también $d\' \\geq d-1$.',
+  },
+  {
+    question: 'En la extensión por bit de paridad, ¿por qué es necesario que $d$ sea par para que la equivalencia $(n,k,d) \\iff (n-1,k,d-1)$ funcione?',
+    options: [
+      'Porque solo los campos de característica 2 admiten paridad',
+      'Porque si $d$ fuera impar, $d-1$ sería par y agregar paridad no aumentaría la distancia',
+      'Porque los códigos binarios solo existen con distancia par',
+      'Porque la perforación solo funciona con $d$ par',
+    ],
+    answer: 1,
+    explanation: 'La extensión sube distancias impares a pares (el salto $d-1 \\to d$). Si $d$ fuera impar, el código pequeño tendría $d-1$ par, y agregar paridad no lo cambiaría porque ya es par. La técnica explota el salto impar$\\to$par.',
+  },
+  {
+    question: '¿Por qué el bit de paridad fuerza que todas las distancias sean pares?',
+    options: [
+      'Porque duplica cada bit',
+      'Porque fuerza peso par en toda palabra, y $\\Delta(x,y) = \\text{wt}(x \\oplus y)$ también tiene peso par (XOR de dos vectores de peso par)',
+      'Porque elimina las palabras de peso impar',
+      'Porque las distancias pares son siempre menores',
+    ],
+    answer: 1,
+    explanation: 'Cada palabra $c$ satisface $\\sum c_i \\equiv 0 \\pmod{2}$ (peso par). Para dos palabras $x, y$ de peso par, $x \\oplus y$ también tiene peso par (se verifica coordenada a coordenada con el bit de paridad). Como $\\Delta(x,y) = \\text{wt}(x \\oplus y)$, la distancia es par.',
+  },
+  {
+    question: 'Si perforamos Hamming $[7,4,3]$, ¿qué parámetros obtenemos y qué capacidad de corrección pierde?',
+    options: [
+      '$[6,4,2]$: detecta 1 error pero ya no corrige ninguno',
+      '$[6,3,3]$: mantiene corrección de 1 error',
+      '$[6,4,3]$: no cambia nada',
+      '$[7,3,4]$: corrige 1 error más',
+    ],
+    answer: 0,
+    explanation: 'Perforar da $[6,4,2]$. Con $d=2$ solo se detecta 1 error ($d \\geq s+1$ con $s=1$) pero no se corrige ninguno ($t = \\lfloor(2-1)/2\\rfloor = 0$). Se sacrifica corrección por un bit menos de longitud.',
+  },
+]
+
+// ── Ejercicio 3: Construcción sobre F₃ ──
+export const quizTarea3_ej3 = [
+  {
+    question: '¿Por qué el código $(4, 2, 3)$ sobre $\\mathbb{F}_3$ es especial?',
+    options: [
+      'Es el código más corto posible',
+      'Alcanza la cota de Singleton ($d = n - k + 1 = 3$), por lo que es MDS',
+      'Tiene la máxima tasa posible',
+      'Es el único código sobre $\\mathbb{F}_3$',
+    ],
+    answer: 1,
+    explanation: 'Un código MDS (Maximum Distance Separable) alcanza la igualdad en la cota de Singleton: $d = n - k + 1$. Esto significa que tiene la máxima distancia posible para su longitud y dimensión. No se puede pedir más protección sin aumentar $n$ o reducir $k$.',
+  },
+  {
+    question: 'Con $G = [I_2 \\mid P]$, ¿por qué es problemático elegir $P = \\begin{pmatrix} 1 & 1 \\\\ 1 & 1 \\end{pmatrix}$ (columnas iguales)?',
+    options: [
+      'Porque la matriz no es cuadrada',
+      'Porque $P$ debe ser la identidad',
+      'Porque el mensaje $(1,2)$ produce la palabra $(1,2,0,0)$ de peso 2, violando $d = 3$',
+      'Porque $G$ no tendría rango 2',
+    ],
+    answer: 2,
+    explanation: 'Si las columnas de $P$ son iguales (linealmente dependientes), existe un mensaje cuya imagen en las coordenadas de redundancia es $(0,0)$. Concretamente: $1 \\cdot (1,1) + 2 \\cdot (1,1) = (0,0)$ mod 3, dando una palabra de peso 2. La independencia lineal de las columnas de $P$ es esencial.',
+  },
+  {
+    question: '¿Cuántas palabras código tiene este código y cuántas son no nulas?',
+    options: [
+      '$3^4 = 81$ palabras, 80 no nulas',
+      '$2^2 = 4$ palabras, 3 no nulas',
+      '$3^2 = 9$ palabras, 8 no nulas',
+      '$3^4 - 1 = 80$ palabras, todas no nulas',
+    ],
+    answer: 2,
+    explanation: 'Con $k = 2$ y $q = 3$, hay $q^k = 3^2 = 9$ mensajes posibles y por tanto 9 palabras código. El mensaje $(0,0)$ produce la palabra nula, así que 8 son no nulas. Para verificar $d = 3$, basta comprobar que las 8 no nulas tienen peso $\\geq 3$.',
+  },
+  {
+    question: '¿Qué condición algebraica deben cumplir las columnas de $P$ para lograr $d = 3$?',
+    options: [
+      'Deben ser ortogonales',
+      'Deben sumar el vector cero',
+      'Cada columna debe ser no nula, y cualquier par de columnas (junto con las de $I_k$) debe ser linealmente independiente',
+      'Deben ser permutaciones una de la otra',
+    ],
+    answer: 2,
+    explanation: 'Para $d = 3$ en un código lineal, cualquier conjunto de $d-1 = 2$ columnas de $H$ (o equivalentemente de $[I \\mid P]$) debe ser linealmente independiente. Esto requiere que cada columna de $P$ sea no nula y que no haya dos columnas proporcionales.',
+  },
+  {
+    question: 'En el código construido con $P = \\begin{pmatrix} 1 & 1 \\\\ 1 & 2 \\end{pmatrix}$, ¿cuál es el peso de la palabra asociada al mensaje $(1,1)$?',
+    options: [
+      '$\\text{wt} = 4$',
+      '$\\text{wt} = 2$',
+      '$\\text{wt} = 3$: la palabra es $(1,1,2,0)$',
+      '$\\text{wt} = 1$',
+    ],
+    answer: 2,
+    explanation: '$(1,1) \\cdot G = (1, 1, 1\\cdot1 + 1\\cdot1, 1\\cdot1 + 1\\cdot2) = (1, 1, 2, 0) \\pmod{3}$. El peso es 3 (tres coordenadas no nulas). El 0 en la última posición no viola nada porque el peso global sigue siendo $\\geq d = 3$.',
+  },
+]
+
+// ── Ejercicio 4: Matrices de Comprobación ──
+export const quizTarea3_ej4 = [
+  {
+    question: 'Si $G$ genera las palabras código y $H$ las verifica, ¿cuál es la relación algebraica fundamental entre ambas?',
+    options: [
+      '$G \\cdot H = I$',
+      '$G + H = 0$',
+      '$G \\cdot H^T = \\mathbf{0}$: toda palabra de $C$ está en el espacio nulo de $H$',
+      '$\\det(G) = \\det(H)$',
+    ],
+    answer: 2,
+    explanation: '$G$ genera el subespacio $C$ (imagen de $G$) y $H$ define las restricciones (espacio nulo de $H$). La condición $G \\cdot H^T = 0$ asegura que ambas describen el mismo código: toda combinación de filas de $G$ satisface las ecuaciones de $H$.',
+  },
+  {
+    question: '¿Por qué $H$ tiene dimensión $(n-k) \\times n$ en lugar de $k \\times n$?',
+    options: [
+      'Porque es la transpuesta de $G$',
+      'Porque $G$ tiene $k$ filas (generadores) y $H$ necesita $n - k$ ecuaciones independientes para definir el mismo subespacio de dimensión $k$ dentro de $\\mathbb{F}_q^n$',
+      'Porque $H$ codifica el mensaje dual',
+      'Es una convención arbitraria',
+    ],
+    answer: 1,
+    explanation: 'Un subespacio de dimensión $k$ en $\\mathbb{F}_q^n$ se define por exactamente $n - k$ restricciones lineales independientes. $G$ da la perspectiva "constructiva" ($k$ generadores) y $H$ la perspectiva "restrictiva" ($n-k$ ecuaciones). Son complementarios: $k + (n-k) = n$.',
+  },
+  {
+    question: 'Dada $H = \\begin{pmatrix} 0&0&0&1&1&1&1 \\\\ 0&1&1&0&0&1&1 \\\\ 1&0&1&0&1&0&1 \\end{pmatrix}$, ¿cómo se determina que $d = 3$?',
+    options: [
+      'Calculando el determinante de $H$',
+      'Buscando el mínimo número de columnas linealmente dependientes: ninguna es cero ($d > 1$), no hay dos iguales ($d > 2$), pero las columnas 2, 4, 6 suman cero ($d = 3$)',
+      'Contando las filas de $H$',
+      'Sumando todas las columnas',
+    ],
+    answer: 1,
+    explanation: '$d$ es el mínimo número de columnas de $H$ que son linealmente dependientes. Las 7 columnas son los binarios del 1 al 7 (todos distintos y no nulos), así que $d > 2$. Las columnas 2 (010), 4 (100) y 6 (110) suman 000, dando $d = 3$. Este es el código de Hamming $[7,4,3]$.',
+  },
+  {
+    question: '¿Qué tiene de especial que las columnas de $H$ del Hamming $[7,4,3]$ sean exactamente los 7 binarios no nulos de longitud 3?',
+    options: [
+      'Hace que el código sea cíclico',
+      'Garantiza que el código sea perfecto: las esferas de radio 1 cubren todo $\\mathbb{F}_2^7$ sin solapamiento',
+      'Hace que $G = H$',
+      'Solo es una coincidencia numérica',
+    ],
+    answer: 1,
+    explanation: 'Al incluir todos los vectores no nulos de $\\mathbb{F}_2^3$ como columnas, se maximiza $n$ para el rango de $H$. Esto produce un código perfecto: $|C| \\cdot V(7,1) = 2^4 \\cdot 8 = 128 = 2^7$. Las esferas de radio 1 empaquetan exactamente todo el espacio.',
+  },
+  {
+    question: 'Para derivar $H = [-P^T \\mid I_{n-k}]$ desde $G = [I_k \\mid P]$, ¿qué paso algebraico es clave?',
+    options: [
+      'Calcular la inversa de $G$',
+      'Imponer $G \\cdot H^T = 0$, expandir el producto de bloques y despejar $A = -P^T$ eligiendo $B = I_{n-k}$',
+      'Transponer $G$ directamente',
+      'Aplicar Gram-Schmidt a las filas de $G$',
+    ],
+    answer: 1,
+    explanation: 'Con $H = [A \\mid B]$, la condición $[I_k \\mid P][A^T; B^T] = A^T + PB^T = 0$ se resuelve eligiendo $B = I_{n-k}$ (rango completo garantizado), lo que da $A^T = -P$ y por tanto $A = -P^T$. Es álgebra lineal directa.',
+  },
+]
+
+// ── Ejercicio 5: Cota de Griesmer ──
+export const quizTarea3_ej5 = [
+  {
+    question: '¿Qué ventaja tiene la cota de Griesmer sobre la cota de Singleton para códigos binarios?',
+    options: [
+      'Griesmer es más fácil de calcular',
+      'Griesmer es más fuerte: para $(n, 4, 5)_2$, Singleton dice $n \\geq 8$ pero Griesmer dice $n \\geq 11$',
+      'Singleton no aplica a códigos binarios',
+      'Griesmer funciona para cualquier $q$ y Singleton solo para $q = 2$',
+    ],
+    answer: 1,
+    explanation: 'Griesmer explota la estructura binaria (divisiones sucesivas por 2), produciendo cotas más ajustadas que Singleton. El ejemplo $(n,4,5)_2$ es dramático: Griesmer dice $n \\geq 5+3+2+1 = 11$ vs. Singleton $n \\geq 8$. Griesmer puede demostrar imposibilidades que Singleton no detecta.',
+  },
+  {
+    question: '¿Por qué se puede poner una palabra de peso mínimo $d$ como primera fila de $G$?',
+    options: [
+      'Porque $G$ siempre tiene una fila de peso $d$ en la forma estándar',
+      'Porque existe $c \\in C$ con $\\text{wt}(c) = d$ (por definición de $d$), y por el Teorema de Extensión de la Base se puede completar a una base de $C$',
+      'Porque se puede restar filas hasta obtener peso $d$',
+      'Porque la primera fila es siempre la de menor peso',
+    ],
+    answer: 1,
+    explanation: 'En códigos lineales, $d = \\min_{c \\neq 0} \\text{wt}(c)$, así que existe $c$ con peso exactamente $d$. Como $c \\neq 0$, es linealmente independiente. El Teorema de Extensión de la Base permite completar $\\{c\\}$ a una base de $C$, formando $G$ con $c$ como primera fila.',
+  },
+  {
+    question: '¿Cómo se obtiene la cota $d\' \\geq \\lceil d/2 \\rceil$ para el código residual?',
+    options: [
+      'Aplicando Singleton al código residual',
+      'Sumando las desigualdades $\\text{wt}(x) \\geq d$ y $\\text{wt}(x + c) \\geq d$ (donde $c$ invierte los primeros $d$ bits) para obtener $2\\,\\text{wt}(x\') \\geq d$',
+      'Dividiendo la distancia original por 2',
+      'Perforando $d$ veces consecutivas',
+    ],
+    answer: 1,
+    explanation: 'El truco clave: $x \\in C$ y $x + c \\in C$ dan dos cotas. Al sumar: $\\text{wt}(y) + \\text{wt}(x\') + (d - \\text{wt}(y)) + \\text{wt}(x\') \\geq 2d$. Los términos $\\text{wt}(y)$ se cancelan, dejando $2\\,\\text{wt}(x\') \\geq d$, es decir $\\text{wt}(x\') \\geq \\lceil d/2 \\rceil$.',
+  },
+  {
+    question: '¿Por qué sumar $x + c$ (donde $c = (1\\ldots1, 0\\ldots0)$) invierte exactamente los primeros $d$ bits de $x$?',
+    options: [
+      'Porque $c$ es la identidad en $\\mathbb{F}_2$',
+      'Porque en $\\mathbb{F}_2$: $\\text{XOR}$ con 1 invierte ($0 \\oplus 1 = 1$, $1 \\oplus 1 = 0$) y $\\text{XOR}$ con 0 preserva ($0 \\oplus 0 = 0$, $1 \\oplus 0 = 1$)',
+      'Porque la suma modular siempre invierte bits',
+      'Porque $c$ es ortogonal a $x$',
+    ],
+    answer: 1,
+    explanation: 'En $\\mathbb{F}_2$, sumar 1 a un bit lo invierte (complementa) y sumar 0 lo deja igual. Como $c$ tiene $d$ unos seguidos de ceros, $x + c$ invierte los primeros $d$ bits y preserva los últimos $n-d$. Así $\\text{wt}(y + 1\\ldots1) = d - \\text{wt}(y)$.',
   },
   {
     question: '¿Cuál es la cota de Griesmer para un código binario $(n, 4, 5)$?',
@@ -665,8 +874,17 @@ export const quizTarea3 = [
       '$n \\geq 5 + 5 + 5 + 5 = 20$',
     ],
     answer: 0,
-    explanation: '$\\lceil 5/1 \\rceil + \\lceil 5/2 \\rceil + \\lceil 5/4 \\rceil + \\lceil 5/8 \\rceil = 5 + 3 + 2 + 1 = 11$.',
+    explanation: '$\\sum_{i=0}^{3} \\lceil 5/2^i \\rceil = \\lceil 5/1 \\rceil + \\lceil 5/2 \\rceil + \\lceil 5/4 \\rceil + \\lceil 5/8 \\rceil = 5 + 3 + 2 + 1 = 11$. Como $10 < 11$, un código binario $(10, 4, 5)$ no puede existir. Singleton solo daría $n \\geq 8$, insuficiente para detectar esta imposibilidad.',
   },
+]
+
+// Combinado para retrocompatibilidad
+export const quizTarea3 = [
+  ...quizTarea3_ej1,
+  ...quizTarea3_ej2,
+  ...quizTarea3_ej3,
+  ...quizTarea3_ej4,
+  ...quizTarea3_ej5,
 ]
 
 // Registry for dynamic loading by QuizPage

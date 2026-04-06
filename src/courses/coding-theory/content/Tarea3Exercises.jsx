@@ -5,11 +5,16 @@ import Definition from '@/platform/components/Definition'
 import Proof from '@/platform/components/Proof'
 import TeX from '@/platform/components/TeX'
 import FormulaBox from '@/platform/components/FormulaBox'
+import Quiz from '@/platform/components/Quiz'
 import TriangleInequalitySim from '@/courses/coding-theory/simulators/TriangleInequalitySim'
 import PuncturingExtensionSim from '@/courses/coding-theory/simulators/PuncturingExtensionSim'
 import F3CodeBuilder from '@/courses/coding-theory/simulators/F3CodeBuilder'
 import ParityCheckCalculator from '@/courses/coding-theory/simulators/ParityCheckCalculator'
 import GriesmerBoundSim from '@/courses/coding-theory/simulators/GriesmerBoundSim'
+import {
+  quizTarea3_ej1, quizTarea3_ej2, quizTarea3_ej3,
+  quizTarea3_ej4, quizTarea3_ej5,
+} from '@/courses/coding-theory/lib/quizData'
 
 /* ── Inline expandable Q&A ── */
 function QA({ q, a }) {
@@ -555,6 +560,115 @@ export default function Tarea3Exercises() {
 
         <div className="mt-4">
           <GriesmerBoundSim />
+        </div>
+      </Section>
+
+      {/* ╔══════════════════════════════════════════════════════╗ */}
+      {/* ║  QUIZZES POR EJERCICIO                              ║ */}
+      {/* ╚══════════════════════════════════════════════════════╝ */}
+      <Section>
+        <h3 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-2">
+          Evaluación: Quiz por Ejercicio
+        </h3>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">
+          Responde cada sección para verificar tu comprensión. Cada pregunta incluye retroalimentación detallada al verificar.
+        </p>
+
+        <div className="space-y-8">
+          <div>
+            <h4 className="text-lg font-bold text-indigo-700 dark:text-indigo-400 mb-3">Ejercicio 1 — Desigualdad Triangular</h4>
+            <Quiz id="tarea3-ej1" title="Distancia de Hamming como métrica" questions={quizTarea3_ej1} />
+          </div>
+
+          <hr className="border-slate-200 dark:border-slate-700" />
+
+          <div>
+            <h4 className="text-lg font-bold text-indigo-700 dark:text-indigo-400 mb-3">Ejercicio 2 — Perforación y Extensión</h4>
+            <Quiz id="tarea3-ej2" title="Operaciones sobre parámetros de códigos" questions={quizTarea3_ej2} />
+          </div>
+
+          <hr className="border-slate-200 dark:border-slate-700" />
+
+          <div>
+            <h4 className="text-lg font-bold text-indigo-700 dark:text-indigo-400 mb-3">Ejercicio 3 — Construcción sobre <TeX>{'\\mathbb{F}_3'}</TeX></h4>
+            <Quiz id="tarea3-ej3" title="Diseño de códigos MDS" questions={quizTarea3_ej3} />
+          </div>
+
+          <hr className="border-slate-200 dark:border-slate-700" />
+
+          <div>
+            <h4 className="text-lg font-bold text-indigo-700 dark:text-indigo-400 mb-3">Ejercicio 4 — Matrices de Comprobación</h4>
+            <Quiz id="tarea3-ej4" title="Relación G-H y caracterización desde H" questions={quizTarea3_ej4} />
+          </div>
+
+          <hr className="border-slate-200 dark:border-slate-700" />
+
+          <div>
+            <h4 className="text-lg font-bold text-indigo-700 dark:text-indigo-400 mb-3">Ejercicio 5 — Cota de Griesmer</h4>
+            <Quiz id="tarea3-ej5" title="Cotas inferiores por inducción" questions={quizTarea3_ej5} />
+          </div>
+        </div>
+      </Section>
+
+      {/* ╔══════════════════════════════════════════════════════╗ */}
+      {/* ║  IDEAS CLAVE POR EJERCICIO                          ║ */}
+      {/* ╚══════════════════════════════════════════════════════╝ */}
+      <Section>
+        <h3 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-4">
+          Ideas Clave por Ejercicio
+        </h3>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">
+          Resumen de los conceptos fundamentales que aborda cada problema y por qué son importantes en teoría de códigos.
+        </p>
+
+        {/* Ej 1 */}
+        <div className="mb-6 p-4 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/50 dark:bg-indigo-900/10">
+          <h4 className="font-bold text-indigo-800 dark:text-indigo-300 mb-2">Ejercicio 1 — Desigualdad Triangular</h4>
+          <ul className="text-sm text-slate-700 dark:text-slate-300 space-y-1.5 ml-4 list-disc">
+            <li><strong>La distancia de Hamming es una métrica.</strong> Esto justifica usar herramientas geométricas (esferas, radios, empaquetamiento) sobre espacios discretos.</li>
+            <li><strong>Descomposición coordenada a coordenada.</strong> Muchas demostraciones en teoría de códigos se reducen a argumentos por posición individual y luego se suman. Esta técnica reaparece en cotas de distancia, decodificación por síndrome y análisis de peso.</li>
+            <li><strong>Generalidad del alfabeto.</strong> La prueba no usa aritmética binaria, solo la noción de igualdad. Esto muestra que los resultados métricos de Hamming aplican a códigos sobre cualquier <TeX>{'\\mathbb{F}_q'}</TeX>.</li>
+          </ul>
+        </div>
+
+        {/* Ej 2 */}
+        <div className="mb-6 p-4 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-900/10">
+          <h4 className="font-bold text-emerald-800 dark:text-emerald-300 mb-2">Ejercicio 2 — Perforación y Extensión</h4>
+          <ul className="text-sm text-slate-700 dark:text-slate-300 space-y-1.5 ml-4 list-disc">
+            <li><strong>Trade-off longitud vs. distancia.</strong> Perforar reduce <TeX>{'n'}</TeX> y <TeX>{'d'}</TeX> en 1; extender los aumenta en 1 (bajo ciertas condiciones). Son operaciones inversas que permiten navegar el espacio de parámetros.</li>
+            <li><strong>La paridad como herramienta estructural.</strong> Agregar un bit de paridad fuerza peso par en todas las palabras, lo que sube distancias impares al siguiente par. Es una de las técnicas constructivas más elementales en codificación.</li>
+            <li><strong>Demostraciones de existencia por construcción.</strong> En lugar de probar existencia de forma abstracta, se construye explícitamente un código con los parámetros deseados a partir de uno conocido.</li>
+          </ul>
+        </div>
+
+        {/* Ej 3 */}
+        <div className="mb-6 p-4 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50/50 dark:bg-amber-900/10">
+          <h4 className="font-bold text-amber-800 dark:text-amber-300 mb-2">Ejercicio 3 — Construcción sobre <TeX>{'\\mathbb{F}_3'}</TeX></h4>
+          <ul className="text-sm text-slate-700 dark:text-slate-300 space-y-1.5 ml-4 list-disc">
+            <li><strong>Códigos MDS y optimalidad.</strong> Un código <TeX>{'(4,2,3)_3'}</TeX> alcanza la cota de Singleton con igualdad. Entender cuándo y por qué se alcanza la igualdad es central para la teoría.</li>
+            <li><strong>Independencia lineal como condición de diseño.</strong> La elección de las columnas de <TeX>{'P'}</TeX> no es arbitraria: la dependencia lineal crea palabras de peso bajo. Este principio generaliza a Reed-Solomon y otros códigos algebraicos.</li>
+            <li><strong>Verificación exhaustiva.</strong> Con <TeX>{'q^k = 9'}</TeX> palabras, se puede comprobar a mano que todas cumplen el peso mínimo. Este enfoque "de fuerza bruta" es valioso para códigos pequeños y construye intuición.</li>
+          </ul>
+        </div>
+
+        {/* Ej 4 */}
+        <div className="mb-6 p-4 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50/50 dark:bg-rose-900/10">
+          <h4 className="font-bold text-rose-800 dark:text-rose-300 mb-2">Ejercicio 4 — Matrices de Comprobación de Paridad</h4>
+          <ul className="text-sm text-slate-700 dark:text-slate-300 space-y-1.5 ml-4 list-disc">
+            <li><strong>Dualidad G-H.</strong> <TeX>{'G'}</TeX> y <TeX>{'H'}</TeX> son dos caras de la misma moneda: una genera y la otra verifica. La fórmula <TeX>{'H = [-P^T \\mid I_{n-k}]'}</TeX> conecta ambas de forma directa.</li>
+            <li><strong>Lectura de parámetros desde H.</strong> La distancia mínima se lee como el mínimo número de columnas linealmente dependientes de <TeX>{'H'}</TeX>. Esto es crucial para analizar códigos sin enumerar todas las palabras.</li>
+            <li><strong>Reconocimiento de códigos clásicos.</strong> Identificar que las columnas de <TeX>{'H'}</TeX> son todos los binarios no nulos revela el código de Hamming, conectando la representación matricial con la construcción clásica y la perfección del código.</li>
+          </ul>
+        </div>
+
+        {/* Ej 5 */}
+        <div className="p-4 rounded-xl border border-sky-200 dark:border-sky-800 bg-sky-50/50 dark:bg-sky-900/10">
+          <h4 className="font-bold text-sky-800 dark:text-sky-300 mb-2">Ejercicio 5 — Cota de Griesmer</h4>
+          <ul className="text-sm text-slate-700 dark:text-slate-300 space-y-1.5 ml-4 list-disc">
+            <li><strong>Inducción sobre la dimensión.</strong> La prueba construye un código residual de dimensión <TeX>{'k-1'}</TeX> y aplica la hipótesis inductiva. Esta estrategia de "pelar una dimensión" es un patrón recurrente en álgebra lineal y combinatoria.</li>
+            <li><strong>El truco de sumar complementos.</strong> Sumar <TeX>{'x'}</TeX> y <TeX>{'x + c'}</TeX> para cancelar las coordenadas de soporte es una técnica elegante que explota la estructura de <TeX>{'\\mathbb{F}_2'}</TeX>. Reaparece en análisis de Fourier sobre grupos booleanos.</li>
+            <li><strong>Cotas más fuertes para campos pequeños.</strong> Griesmer es estrictamente más fuerte que Singleton para códigos binarios con distancia grande, demostrando que la estructura del campo base importa. Esto motiva por qué Reed-Solomon (sobre campos grandes) puede alcanzar Singleton pero los códigos binarios no.</li>
+          </ul>
         </div>
       </Section>
     </Chapter>

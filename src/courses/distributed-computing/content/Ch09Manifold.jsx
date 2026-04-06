@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Chapter from '@/platform/components/Chapter'
 import Section from '@/platform/components/Section'
 import Definition from '@/platform/components/Definition'
@@ -9,6 +10,134 @@ import Algorithm from '@/platform/components/Algorithm'
 import FormulaBox from '@/platform/components/FormulaBox'
 import TeX from '@/platform/components/TeX'
 import StudyQuestions from '@/platform/components/StudyQuestions'
+
+/*
+ * SpernerColoringSim
+ * A 3x3 grid representing a triangulation. Click cells to cycle colors (0,1,2).
+ * The grid is divided into triangles and the system highlights fully-colored
+ * (rainbow) triangles. The count of rainbow triangles is always odd per Sperner's lemma.
+ */
+function SpernerColoringSim() {
+  // 4x4 vertices forming a 3x3 grid of squares, each split into 2 triangles
+  const rows = 4
+  const cols = 4
+  const initColors = () => Array.from({ length: rows }, () => Array(cols).fill(null))
+  const [colors, setColors] = useState(initColors)
+
+  const colorNames = ['Red', 'Green', 'Blue']
+  const colorBg = [
+    'bg-red-500 dark:bg-red-600',
+    'bg-emerald-500 dark:bg-emerald-600',
+    'bg-blue-500 dark:bg-blue-600',
+  ]
+  const colorBorder = [
+    'ring-red-300',
+    'ring-emerald-300',
+    'ring-blue-300',
+  ]
+
+  const cycle = (r, c) => {
+    setColors(prev => {
+      const next = prev.map(row => [...row])
+      const cur = next[r][c]
+      next[r][c] = cur === null ? 0 : cur === 2 ? null : cur + 1
+      return next
+    })
+  }
+
+  const reset = () => setColors(initColors())
+
+  // Build triangles: each square (r,c)-(r,c+1)-(r+1,c)-(r+1,c+1) splits into
+  // upper-left triangle: (r,c),(r,c+1),(r+1,c) and lower-right: (r,c+1),(r+1,c),(r+1,c+1)
+  const triangles = []
+  for (let r = 0; r < rows - 1; r++) {
+    for (let c = 0; c < cols - 1; c++) {
+      triangles.push([[r, c], [r, c + 1], [r + 1, c]])
+      triangles.push([[r, c + 1], [r + 1, c], [r + 1, c + 1]])
+    }
+  }
+
+  const isRainbow = (tri) => {
+    const vals = tri.map(([r, c]) => colors[r][c])
+    if (vals.some(v => v === null)) return false
+    const s = new Set(vals)
+    return s.size === 3
+  }
+
+  const rainbowCount = triangles.filter(isRainbow).length
+
+  // Build set of vertices that belong to any rainbow triangle for highlighting
+  const rainbowVertices = new Set()
+  triangles.forEach(tri => {
+    if (isRainbow(tri)) {
+      tri.forEach(([r, c]) => rainbowVertices.add(`${r}-${c}`))
+    }
+  })
+
+  return (
+    <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-4 my-6">
+      <h4 className="font-bold text-indigo-700 dark:text-indigo-300 mb-2 text-sm">
+        Simulador: Coloracion de Sperner en una Triangulacion
+      </h4>
+      <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">
+        Haz clic en cada vertice para asignarle un color (0=Rojo, 1=Verde, 2=Azul). Los triangulos con los 3 colores
+        distintos (rainbow) se resaltan. Segun el Lema de Sperner, el numero de triangulos rainbow es siempre impar.
+      </p>
+
+      <div className="flex flex-wrap gap-6 items-start">
+        {/* Grid */}
+        <div className="inline-block">
+          {Array.from({ length: rows }, (_, r) => (
+            <div key={r} className="flex">
+              {Array.from({ length: cols }, (_, c) => {
+                const v = colors[r][c]
+                const highlighted = rainbowVertices.has(`${r}-${c}`)
+                return (
+                  <button
+                    key={c}
+                    onClick={() => cycle(r, c)}
+                    className={`w-12 h-12 m-0.5 rounded text-xs font-bold text-white border-2 transition-all
+                      ${v !== null ? colorBg[v] : 'bg-slate-300 dark:bg-slate-600'}
+                      ${highlighted ? 'ring-2 ring-yellow-400 scale-110' : 'border-transparent'}
+                      hover:opacity-80`}
+                  >
+                    {v !== null ? v : '-'}
+                  </button>
+                )
+              })}
+            </div>
+          ))}
+        </div>
+
+        {/* Info panel */}
+        <div className="text-sm space-y-2">
+          <div className="flex gap-2">
+            {colorNames.map((name, i) => (
+              <span key={i} className={`px-2 py-0.5 rounded text-white text-xs ${colorBg[i]}`}>{i} = {name}</span>
+            ))}
+          </div>
+          <p className="text-slate-700 dark:text-slate-300">
+            Triangulos rainbow: <strong className={rainbowCount % 2 === 1 ? 'text-emerald-600' : 'text-amber-600'}>{rainbowCount}</strong>
+            {rainbowCount > 0 && (
+              <span className="ml-2 text-xs">
+                ({rainbowCount % 2 === 1 ? 'impar - consistente con Sperner' : 'par - asigna mas colores'})
+              </span>
+            )}
+          </p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Total de triangulos en la malla: {triangles.length}
+          </p>
+          <button
+            onClick={reset}
+            className="px-3 py-1 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded text-xs hover:bg-slate-300 dark:hover:bg-slate-600 transition"
+          >
+            Reiniciar
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default function Ch09Manifold() {
   return (
@@ -246,6 +375,12 @@ export default function Ch09Manifold() {
               complejos.</p>
           </Remark>
         </div>
+      </Section>
+
+      {/* ===== SIMULADOR INTERACTIVO ===== */}
+      <Section>
+        <h3 className="text-xl font-bold text-indigo-700 mb-3">Simulador Interactivo: Coloracion de Sperner</h3>
+        <SpernerColoringSim />
       </Section>
 
       {/* ===== PREGUNTAS DE ESTUDIO ===== */}

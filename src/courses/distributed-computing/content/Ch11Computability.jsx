@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Chapter from '@/platform/components/Chapter'
 import Section from '@/platform/components/Section'
 import Definition from '@/platform/components/Definition'
@@ -8,6 +9,162 @@ import Example from '@/platform/components/Example'
 import FormulaBox from '@/platform/components/FormulaBox'
 import TeX from '@/platform/components/TeX'
 import StudyQuestions from '@/platform/components/StudyQuestions'
+
+/*
+ * ACTVisualizerSim
+ * Shows input complex (triangle for 3 processes) on left, output complex on right.
+ * Dropdown to select task: consensus (disconnected output), approx agreement (connected output).
+ * Shows whether a valid simplicial map can exist. Uses colored boxes, not SVG.
+ */
+function ACTVisualizerSim() {
+  const [task, setTask] = useState('consensus')
+
+  const tasks = {
+    consensus: {
+      label: 'Consenso binario',
+      inputDesc: 'Triangulo (simplex dim 2) - CONEXO',
+      outputDesc: 'Dos vertices aislados (decide 0 o decide 1) - DISCONEXO',
+      solvable: false,
+      reason: 'Un mapa continuo de un espacio conexo no puede tener imagen disconexa. La validez exige tocar ambas componentes.',
+      inputNodes: [
+        { label: 'P0(0)', color: 'bg-red-400 dark:bg-red-600' },
+        { label: 'P1(0)', color: 'bg-blue-400 dark:bg-blue-600' },
+        { label: 'P2(0)', color: 'bg-emerald-400 dark:bg-emerald-600' },
+        { label: 'P0(1)', color: 'bg-red-300 dark:bg-red-700' },
+        { label: 'P1(1)', color: 'bg-blue-300 dark:bg-blue-700' },
+        { label: 'P2(1)', color: 'bg-emerald-300 dark:bg-emerald-700' },
+      ],
+      inputEdges: '6 vertices con aristas formando un complejo conexo (triangulos unidos)',
+      outputNodes: [
+        { label: 'Todos=0', color: 'bg-amber-400 dark:bg-amber-600', group: 0 },
+        { label: 'Todos=1', color: 'bg-purple-400 dark:bg-purple-600', group: 1 },
+      ],
+    },
+    approx: {
+      label: 'Acuerdo aproximado',
+      inputDesc: 'Triangulo (simplex dim 2) - CONEXO',
+      outputDesc: 'Intervalo [0,1] subdividido - CONEXO',
+      solvable: true,
+      reason: 'Ambos complejos son conexos. Existe un mapa simplicial cromatico valido para r suficientemente grande.',
+      inputNodes: [
+        { label: 'P0(0)', color: 'bg-red-400 dark:bg-red-600' },
+        { label: 'P1(0.5)', color: 'bg-blue-400 dark:bg-blue-600' },
+        { label: 'P2(1)', color: 'bg-emerald-400 dark:bg-emerald-600' },
+      ],
+      inputEdges: '3 vertices formando un triangulo (simplex dim 2)',
+      outputNodes: [
+        { label: '0.0', color: 'bg-sky-300 dark:bg-sky-700', group: 0 },
+        { label: '0.25', color: 'bg-sky-400 dark:bg-sky-600', group: 0 },
+        { label: '0.5', color: 'bg-sky-500 dark:bg-sky-500', group: 0 },
+        { label: '0.75', color: 'bg-sky-600 dark:bg-sky-400', group: 0 },
+        { label: '1.0', color: 'bg-sky-700 dark:bg-sky-300', group: 0 },
+      ],
+    },
+    setAgreement: {
+      label: '2-Set Agreement (3 procesos)',
+      inputDesc: 'Triangulo (simplex dim 2) - CONEXO, 1-CONEXO',
+      outputDesc: '1-esqueleto del triangulo (aristas sin interior) - tiene hoyo dim 1',
+      solvable: false,
+      reason: 'El complejo de entrada (tras subdivision) es simplemente conexo (sin hoyos dim 1), pero el de salida tiene un hoyo de dimension 1. No puede existir el mapa.',
+      inputNodes: [
+        { label: 'P0', color: 'bg-red-400 dark:bg-red-600' },
+        { label: 'P1', color: 'bg-blue-400 dark:bg-blue-600' },
+        { label: 'P2', color: 'bg-emerald-400 dark:bg-emerald-600' },
+      ],
+      inputEdges: 'Triangulo solido (simplex lleno, dim 2)',
+      outputNodes: [
+        { label: '{0,1}', color: 'bg-amber-300 dark:bg-amber-700', group: 0 },
+        { label: '{0,2}', color: 'bg-amber-400 dark:bg-amber-600', group: 0 },
+        { label: '{1,2}', color: 'bg-amber-500 dark:bg-amber-500', group: 0 },
+      ],
+    },
+  }
+
+  const t = tasks[task]
+
+  return (
+    <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-4 my-6">
+      <h4 className="font-bold text-emerald-700 dark:text-emerald-300 mb-2 text-sm">
+        Visualizador: Asynchronous Computability Theorem (ACT)
+      </h4>
+      <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">
+        Selecciona una tarea para ver su complejo de entrada y salida, y si un mapa simplicial valido puede existir.
+      </p>
+
+      <div className="mb-4">
+        <label className="text-sm text-slate-700 dark:text-slate-300 font-semibold mr-2">Tarea:</label>
+        <select
+          value={task}
+          onChange={e => setTask(e.target.value)}
+          className="px-2 py-1 rounded bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm border border-slate-300 dark:border-slate-600"
+        >
+          <option value="consensus">Consenso binario</option>
+          <option value="approx">Acuerdo aproximado</option>
+          <option value="setAgreement">2-Set Agreement</option>
+        </select>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        {/* Input complex */}
+        <div className="border border-slate-200 dark:border-slate-700 rounded p-3">
+          <h5 className="font-bold text-sm text-slate-700 dark:text-slate-200 mb-2">Complejo de Entrada (I)</h5>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">{t.inputDesc}</p>
+          <div className="flex flex-wrap gap-1.5">
+            {t.inputNodes.map((n, i) => (
+              <div key={i} className={`px-2 py-1 rounded text-xs font-semibold text-white ${n.color}`}>
+                {n.label}
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-slate-400 dark:text-slate-500 mt-2 italic">{t.inputEdges}</p>
+          <div className="mt-2 px-2 py-1 bg-blue-50 dark:bg-blue-900/30 rounded text-xs text-blue-700 dark:text-blue-300">
+            Ch^r(I) preserva la conectividad del input
+          </div>
+        </div>
+
+        {/* Output complex */}
+        <div className="border border-slate-200 dark:border-slate-700 rounded p-3">
+          <h5 className="font-bold text-sm text-slate-700 dark:text-slate-200 mb-2">Complejo de Salida (O)</h5>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">{t.outputDesc}</p>
+          <div className="flex flex-wrap gap-1.5">
+            {t.outputNodes.map((n, i) => (
+              <div key={i} className={`px-2 py-1 rounded text-xs font-semibold text-white ${n.color}
+                ${task === 'consensus' && i === 1 ? 'ml-6' : ''}`}>
+                {n.label}
+              </div>
+            ))}
+          </div>
+          {task === 'consensus' && (
+            <p className="text-xs text-red-500 dark:text-red-400 mt-2 font-semibold">Sin aristas entre componentes</p>
+          )}
+          {task === 'setAgreement' && (
+            <p className="text-xs text-amber-600 dark:text-amber-400 mt-2 font-semibold">Aristas conectan los vertices, pero falta el triangulo interior (hoyo)</p>
+          )}
+          {task === 'approx' && (
+            <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-2 font-semibold">Vertices conectados en cadena (intervalo)</p>
+          )}
+        </div>
+      </div>
+
+      {/* Arrow and result */}
+      <div className="text-center mb-3">
+        <span className="text-2xl text-slate-400 dark:text-slate-500">
+          I &nbsp; ---&delta;---&gt; &nbsp; O
+        </span>
+      </div>
+
+      <div className={`p-3 rounded text-sm font-semibold text-center ${t.solvable
+        ? 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700'
+        : 'bg-red-100 dark:bg-red-900/50 text-red-800 dark:text-red-200 border border-red-300 dark:border-red-700'
+      }`}>
+        {t.solvable ? 'RESOLUBLE wait-free' : 'IRRESOLUBLE wait-free'}
+      </div>
+      <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 text-center italic">
+        {t.reason}
+      </p>
+    </div>
+  )
+}
 
 export default function Ch11Computability() {
   return (
@@ -178,6 +335,12 @@ export default function Ch11Computability() {
             </div>
           ))}
         </div>
+      </Section>
+
+      {/* ===== SIMULADOR INTERACTIVO ===== */}
+      <Section>
+        <h3 className="text-xl font-bold text-emerald-700 mb-3">Simulador Interactivo: Visualizador del ACT</h3>
+        <ACTVisualizerSim />
       </Section>
 
       <StudyQuestions title="Preguntas de Estudio — Capítulo 11" questions={[

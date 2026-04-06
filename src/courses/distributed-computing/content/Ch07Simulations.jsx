@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Chapter from '@/platform/components/Chapter'
 import Section from '@/platform/components/Section'
 import Definition from '@/platform/components/Definition'
@@ -9,6 +10,137 @@ import Algorithm from '@/platform/components/Algorithm'
 import FormulaBox from '@/platform/components/FormulaBox'
 import TeX from '@/platform/components/TeX'
 import StudyQuestions from '@/platform/components/StudyQuestions'
+
+function BGSimulationSim() {
+  const [n, setN] = useState(5)
+  const [t, setT] = useState(2)
+
+  const simulators = t + 1
+  const simColors = [
+    'bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-300',
+    'bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-300',
+    'bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300',
+    'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300',
+    'bg-violet-100 dark:bg-violet-900/40 text-violet-800 dark:text-violet-300',
+    'bg-pink-100 dark:bg-pink-900/40 text-pink-800 dark:text-pink-300',
+    'bg-teal-100 dark:bg-teal-900/40 text-teal-800 dark:text-teal-300',
+    'bg-orange-100 dark:bg-orange-900/40 text-orange-800 dark:text-orange-300',
+  ]
+  const simBorders = [
+    'border-rose-300 dark:border-rose-700',
+    'border-sky-300 dark:border-sky-700',
+    'border-amber-300 dark:border-amber-700',
+    'border-emerald-300 dark:border-emerald-700',
+    'border-violet-300 dark:border-violet-700',
+    'border-pink-300 dark:border-pink-700',
+    'border-teal-300 dark:border-teal-700',
+    'border-orange-300 dark:border-orange-700',
+  ]
+
+  function handleT(val) {
+    const newT = parseInt(val)
+    setT(newT)
+    if (newT >= n) setN(newT + 1)
+  }
+
+  function handleN(val) {
+    const newN = parseInt(val)
+    setN(newN)
+    if (t >= newN) setT(newN - 1)
+  }
+
+  return (
+    <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-4 my-6">
+      <h4 className="font-bold text-emerald-700 dark:text-emerald-400 mb-3 text-sm">
+        Simulador Interactivo: Simulacion BG
+      </h4>
+
+      <div className="flex flex-wrap items-center gap-4 mb-4">
+        <div className="flex items-center gap-2">
+          <label className="text-sm text-slate-700 dark:text-slate-300 font-medium">n (procesos virtuales):</label>
+          <input
+            type="range" min={2} max={8} value={n}
+            onChange={e => handleN(e.target.value)}
+            className="w-24"
+          />
+          <span className="text-sm font-mono font-bold text-slate-700 dark:text-slate-300 w-4">{n}</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <label className="text-sm text-slate-700 dark:text-slate-300 font-medium">t (fallas toleradas):</label>
+          <input
+            type="range" min={1} max={7} value={t}
+            onChange={e => handleT(e.target.value)}
+            className="w-24"
+          />
+          <span className="text-sm font-mono font-bold text-slate-700 dark:text-slate-300 w-4">{t}</span>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4 text-center">
+        <div className="bg-slate-50 dark:bg-slate-900/50 rounded p-3 border border-slate-200 dark:border-slate-700">
+          <div className="text-2xl font-bold text-indigo-700 dark:text-indigo-400">{n}</div>
+          <div className="text-xs text-slate-600 dark:text-slate-400">Procesos virtuales</div>
+        </div>
+        <div className="bg-slate-50 dark:bg-slate-900/50 rounded p-3 border border-slate-200 dark:border-slate-700">
+          <div className="text-2xl font-bold text-amber-600 dark:text-amber-400">{t}</div>
+          <div className="text-xs text-slate-600 dark:text-slate-400">Fallas toleradas (t)</div>
+        </div>
+        <div className="bg-slate-50 dark:bg-slate-900/50 rounded p-3 border border-slate-200 dark:border-slate-700">
+          <div className="text-2xl font-bold text-emerald-700 dark:text-emerald-400">{simulators}</div>
+          <div className="text-xs text-slate-600 dark:text-slate-400">Simuladores (t+1) wait-free</div>
+        </div>
+      </div>
+
+      <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">
+        Cada simulador ejecuta los pasos de <strong>todos</strong> los {n} procesos virtuales. La tabla muestra la asignacion:
+      </p>
+
+      <div className="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="bg-slate-100 dark:bg-slate-700">
+              <th className="px-3 py-2 text-left text-slate-700 dark:text-slate-300">Proceso virtual</th>
+              <th className="px-3 py-2 text-center text-slate-700 dark:text-slate-300">Simulado por</th>
+              <th className="px-3 py-2 text-center text-slate-700 dark:text-slate-300">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            {Array.from({ length: n }, (_, j) => (
+              <tr key={j} className="border-t border-slate-200 dark:border-slate-700">
+                <td className="px-3 py-2 font-mono font-bold text-slate-700 dark:text-slate-300">
+                  p<sub>{j}</sub>
+                </td>
+                <td className="px-3 py-2">
+                  <div className="flex flex-wrap gap-1 justify-center">
+                    {Array.from({ length: simulators }, (_, s) => (
+                      <span
+                        key={s}
+                        className={`px-2 py-0.5 rounded text-xs font-medium border ${simColors[s % simColors.length]} ${simBorders[s % simBorders.length]}`}
+                      >
+                        s<sub>{s}</sub>
+                      </span>
+                    ))}
+                  </div>
+                </td>
+                <td className="px-3 py-2 text-center">
+                  <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">
+                    Todos coordinan via safe-agreement
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="mt-4 p-3 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 rounded text-sm text-indigo-800 dark:text-indigo-300">
+        <strong>Clave:</strong> Con {simulators} simuladores wait-free, a lo mas {t} pueden fallar,
+        dejando al menos 1 activo para completar la simulacion de los {n} procesos virtuales.
+        Esto demuestra que t-resiliencia con n={n} es equivalente a wait-freedom con t+1={simulators}.
+      </div>
+    </div>
+  )
+}
 
 export default function Ch07Simulations() {
   return (
@@ -276,6 +408,11 @@ export default function Ch07Simulations() {
             </div>
           </div>
         </div>
+      </Section>
+
+      <Section>
+        <h3 className="text-xl font-bold text-emerald-700 mb-3">Simulador: Simulacion BG</h3>
+        <BGSimulationSim />
       </Section>
 
       <StudyQuestions title="Preguntas de Estudio — Capitulo 7" questions={[

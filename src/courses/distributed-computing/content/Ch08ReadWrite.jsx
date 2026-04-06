@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Chapter from '@/platform/components/Chapter'
 import Section from '@/platform/components/Section'
 import Definition from '@/platform/components/Definition'
@@ -9,6 +10,216 @@ import Algorithm from '@/platform/components/Algorithm'
 import FormulaBox from '@/platform/components/FormulaBox'
 import TeX from '@/platform/components/TeX'
 import StudyQuestions from '@/platform/components/StudyQuestions'
+
+function ChromaticComplexSim() {
+  const [subdivided, setSubdivided] = useState(false)
+
+  const processColors = {
+    0: { fill: '#e11d48', light: '#ffe4e6', name: 'P0' },
+    1: { fill: '#2563eb', light: '#dbeafe', name: 'P1' },
+    2: { fill: '#16a34a', light: '#dcfce7', name: 'P2' },
+  }
+
+  // Original triangle vertices
+  const origVerts = [
+    { id: 'v0', pid: 0, x: 200, y: 40 },
+    { id: 'v1', pid: 1, x: 60, y: 300 },
+    { id: 'v2', pid: 2, x: 340, y: 300 },
+  ]
+
+  // Subdivided chromatic complex: 6 small triangles inside
+  // Center point and edge midpoints with process colors based on views
+  const cx = 200, cy = 213
+
+  // Vertices of the subdivided complex:
+  // Original corners keep their color
+  // Edge midpoints: the process that "went second" (sees both) has the other's color...
+  // Actually in chromatic subdivision, each vertex is (process_id, view)
+  // For a triangle with P0, P1, P2:
+  // After one round of immediate snapshot, we get vertices for each process seeing various subsets
+  // Simplified: we show the 6 inner triangles
+  const subVerts = [
+    // Original corners (process sees only itself - went first, alone)
+    { id: 's0', pid: 0, x: 200, y: 40, label: 'P0:{0}' },
+    { id: 's1', pid: 1, x: 60, y: 300, label: 'P1:{1}' },
+    { id: 's2', pid: 2, x: 340, y: 300, label: 'P2:{2}' },
+    // Edge midpoints: process that sees itself and one other (2 processes concurrent, before 3rd)
+    { id: 's01', pid: 0, x: 130, y: 170, label: 'P0:{0,1}' },
+    { id: 's10', pid: 1, x: 130, y: 170 - 30, label: 'P1:{0,1}' },
+    { id: 's02', pid: 0, x: 270, y: 170, label: 'P0:{0,2}' },
+    { id: 's20', pid: 2, x: 270, y: 170 - 30, label: 'P2:{0,2}' },
+    { id: 's12', pid: 1, x: 150, y: 300, label: 'P1:{1,2}' },
+    { id: 's21', pid: 2, x: 250, y: 300, label: 'P2:{1,2}' },
+    // Center: each process sees all three
+    { id: 'c0', pid: 0, x: 200, y: 200, label: 'P0:{0,1,2}' },
+    { id: 'c1', pid: 1, x: 175, y: 240, label: 'P1:{0,1,2}' },
+    { id: 'c2', pid: 2, x: 225, y: 240, label: 'P2:{0,1,2}' },
+  ]
+
+  // Triangles (faces) of the subdivision
+  const subTriangles = [
+    ['s0', 's10', 's01'],
+    ['s0', 's20', 's02'],
+    ['s01', 's10', 'c0'],
+    ['s10', 'c0', 'c1'],
+    ['s02', 's20', 'c0'],
+    ['s20', 'c0', 'c2'],
+    ['s1', 's01', 's12'],
+    ['s01', 's12', 'c1'],
+    ['s01', 'c1', 'c0'],
+    ['s2', 's02', 's21'],
+    ['s02', 's21', 'c2'],
+    ['s02', 'c2', 'c0'],
+    ['s12', 's21', 'c1'],
+    ['s21', 'c1', 'c2'],
+  ]
+
+  function getVert(id) {
+    return subVerts.find(v => v.id === id)
+  }
+
+  return (
+    <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-4 my-6">
+      <h4 className="font-bold text-indigo-700 dark:text-indigo-400 mb-3 text-sm">
+        Simulador Interactivo: Complejo Cromatico y su Subdivision
+      </h4>
+
+      <div className="flex items-center gap-3 mb-4">
+        <button
+          onClick={() => setSubdivided(!subdivided)}
+          className={`px-4 py-2 rounded font-medium text-sm transition ${
+            subdivided
+              ? 'bg-indigo-600 text-white hover:bg-indigo-700'
+              : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-600'
+          }`}
+        >
+          {subdivided ? 'Mostrando: Ch(I) - Subdivision' : 'Mostrando: I - Complejo original'}
+        </button>
+        <span className="text-xs text-slate-500 dark:text-slate-400">
+          Haz clic para alternar entre el complejo original y su subdivision cromatica
+        </span>
+      </div>
+
+      <div className="flex justify-center mb-4">
+        <svg viewBox="0 0 400 360" className="w-full max-w-md" style={{ height: '320px' }}>
+          {!subdivided ? (
+            <>
+              {/* Original triangle face */}
+              <polygon
+                points={origVerts.map(v => `${v.x},${v.y}`).join(' ')}
+                fill="currentColor"
+                className="text-slate-100 dark:text-slate-700"
+                stroke="currentColor"
+                strokeWidth="2"
+              />
+              <polygon
+                points={origVerts.map(v => `${v.x},${v.y}`).join(' ')}
+                fill="none"
+                stroke="currentColor"
+                className="text-slate-400 dark:text-slate-500"
+                strokeWidth="2"
+              />
+              {/* Vertices */}
+              {origVerts.map(v => (
+                <g key={v.id}>
+                  <circle cx={v.x} cy={v.y} r="14" fill={processColors[v.pid].fill} stroke="white" strokeWidth="2" />
+                  <text x={v.x} y={v.y + 4} textAnchor="middle" fill="white" fontSize="11" fontWeight="bold">
+                    {processColors[v.pid].name}
+                  </text>
+                </g>
+              ))}
+              <text x="200" y="195" textAnchor="middle" fill="currentColor" className="text-slate-500 dark:text-slate-400" fontSize="14" fontWeight="bold">
+                Simplejo de entrada
+              </text>
+              <text x="200" y="215" textAnchor="middle" fill="currentColor" className="text-slate-400 dark:text-slate-500" fontSize="11">
+                (3 procesos, 1 triangulo)
+              </text>
+            </>
+          ) : (
+            <>
+              {/* Subdivision triangles - fill */}
+              {subTriangles.map((tri, i) => {
+                const [a, b, c] = tri.map(getVert)
+                if (!a || !b || !c) return null
+                return (
+                  <polygon
+                    key={i}
+                    points={`${a.x},${a.y} ${b.x},${b.y} ${c.x},${c.y}`}
+                    fill="currentColor"
+                    className={i % 2 === 0 ? 'text-slate-50 dark:text-slate-750' : 'text-slate-100 dark:text-slate-700'}
+                    stroke="currentColor"
+                    strokeWidth="1"
+                  />
+                )
+              })}
+              {/* Subdivision edges */}
+              {subTriangles.map((tri, i) => {
+                const [a, b, c] = tri.map(getVert)
+                if (!a || !b || !c) return null
+                return (
+                  <g key={`e${i}`}>
+                    <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="currentColor" className="text-slate-300 dark:text-slate-600" strokeWidth="1" />
+                    <line x1={b.x} y1={b.y} x2={c.x} y2={c.y} stroke="currentColor" className="text-slate-300 dark:text-slate-600" strokeWidth="1" />
+                    <line x1={c.x} y1={c.y} x2={a.x} y2={a.y} stroke="currentColor" className="text-slate-300 dark:text-slate-600" strokeWidth="1" />
+                  </g>
+                )
+              })}
+              {/* Outer triangle */}
+              <polygon
+                points={origVerts.map(v => `${v.x},${v.y}`).join(' ')}
+                fill="none"
+                stroke="currentColor"
+                className="text-slate-400 dark:text-slate-500"
+                strokeWidth="2"
+              />
+              {/* Vertices */}
+              {subVerts.map(v => (
+                <g key={v.id}>
+                  <circle cx={v.x} cy={v.y} r="8" fill={processColors[v.pid].fill} stroke="white" strokeWidth="1.5" />
+                  <text x={v.x} y={v.y + 3} textAnchor="middle" fill="white" fontSize="7" fontWeight="bold">
+                    {v.pid}
+                  </text>
+                </g>
+              ))}
+            </>
+          )}
+        </svg>
+      </div>
+
+      <div className="flex justify-center gap-4 mb-3">
+        {[0, 1, 2].map(pid => (
+          <div key={pid} className="flex items-center gap-1.5 text-xs">
+            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: processColors[pid].fill }} />
+            <span className="text-slate-700 dark:text-slate-300 font-medium">{processColors[pid].name}</span>
+          </div>
+        ))}
+      </div>
+
+      <div className={`p-3 rounded text-sm ${
+        subdivided
+          ? 'bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 text-indigo-800 dark:text-indigo-300'
+          : 'bg-slate-50 dark:bg-slate-900/30 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+      }`}>
+        {subdivided ? (
+          <>
+            <strong>Subdivision cromatica Ch(I):</strong> Cada vertice representa la vista
+            (proceso, conjunto de procesos vistos) en una ejecucion de immediate snapshot.
+            Los vertices del mismo color pertenecen al mismo proceso. Los 12 vertices
+            generan los simplejos internos del complejo de protocolo despues de 1 ronda.
+            Notar que el complejo sigue siendo conexo, lo que preserva las propiedades topologicas del original.
+          </>
+        ) : (
+          <>
+            <strong>Complejo de entrada I:</strong> Un triangulo (2-simplejo) con 3 vertices coloreados,
+            uno por cada proceso. Este es el complejo simplicial cromatico mas simple para 3 procesos
+            con una sola configuracion de entrada. Haz clic en el boton para ver como se transforma
+            despues de 1 ronda de protocolo read-write.
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
 
 export default function Ch08ReadWrite() {
   return (
@@ -243,6 +454,11 @@ export default function Ch08ReadWrite() {
       </Section>
 
       {/* ===== PREGUNTAS DE ESTUDIO ===== */}
+      <Section>
+        <h3 className="text-xl font-bold text-indigo-700 mb-3">Simulador: Complejo Cromatico</h3>
+        <ChromaticComplexSim />
+      </Section>
+
       <StudyQuestions title="Preguntas de Estudio --- Capitulo 8" questions={[
         {
           type: 'conceptual',

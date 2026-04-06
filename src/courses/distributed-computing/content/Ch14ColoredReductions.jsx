@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Chapter from '@/platform/components/Chapter'
 import Section from '@/platform/components/Section'
 import Definition from '@/platform/components/Definition'
@@ -9,6 +10,86 @@ import Algorithm from '@/platform/components/Algorithm'
 import FormulaBox from '@/platform/components/FormulaBox'
 import TeX from '@/platform/components/TeX'
 import StudyQuestions from '@/platform/components/StudyQuestions'
+
+function ModelEquivalenceSim() {
+  const [selected, setSelected] = useState(null)
+
+  const models = [
+    { id: 'rw', label: 'Read-Write', x: 60 },
+    { id: 'as', label: 'Atomic Snapshot', x: 250 },
+    { id: 'is', label: 'Immediate Snapshot', x: 440 },
+  ]
+
+  const arrows = [
+    { from: 'rw', to: 'as' },
+    { from: 'as', to: 'is' },
+  ]
+
+  const canSimulate = {
+    rw: ['rw', 'as', 'is'],
+    as: ['rw', 'as', 'is'],
+    is: ['rw', 'as', 'is'],
+  }
+
+  const highlighted = selected ? canSimulate[selected] : []
+
+  return (
+    <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-5 my-6">
+      <h4 className="font-bold text-emerald-700 dark:text-emerald-300 mb-3 text-base">Simulador: Equivalencia de Modelos de Memoria Compartida</h4>
+      <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">
+        Haz clic en un modelo para ver cuales puede simular. Los tres son equivalentes para tareas cromaticas wait-free.
+      </p>
+      <div className="flex flex-wrap items-center justify-center gap-4 my-4">
+        {models.map((m) => {
+          const isSelected = selected === m.id
+          const isHighlighted = highlighted.includes(m.id)
+          return (
+            <button
+              key={m.id}
+              onClick={() => setSelected(selected === m.id ? null : m.id)}
+              className={`px-5 py-3 rounded-lg border-2 font-bold text-sm transition-all cursor-pointer
+                ${isSelected
+                  ? 'border-emerald-500 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 ring-2 ring-emerald-400'
+                  : isHighlighted
+                    ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300'
+                    : 'border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
+                }`}
+            >
+              {m.label}
+            </button>
+          )
+        })}
+      </div>
+      <div className="flex items-center justify-center gap-2 my-3">
+        {models.map((m, i) => (
+          <div key={m.id} className="flex items-center">
+            <div className={`w-3 h-3 rounded-full ${highlighted.includes(m.id) ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-600'}`} />
+            {i < models.length - 1 && (
+              <div className="flex items-center mx-1">
+                <span className="text-slate-400 dark:text-slate-500 text-lg">{'<-->'}</span>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+      <div className="flex flex-wrap justify-center gap-2 mt-3">
+        {arrows.map((a, i) => (
+          <div key={i} className={`px-3 py-1 rounded text-xs font-medium ${selected ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400'}`}>
+            {models.find(m => m.id === a.from)?.label} {'<--> simulates -->'} {models.find(m => m.id === a.to)?.label}
+          </div>
+        ))}
+      </div>
+      {selected && (
+        <div className="mt-4 p-3 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded text-sm text-emerald-800 dark:text-emerald-200">
+          <strong>{models.find(m => m.id === selected)?.label}</strong> puede simular:{' '}
+          {canSimulate[selected].map(id => models.find(m => m.id === id)?.label).join(', ')}.
+          <br />
+          <span className="text-xs text-emerald-600 dark:text-emerald-400">Los tres modelos resuelven exactamente las mismas tareas cromaticas en modo wait-free.</span>
+        </div>
+      )}
+    </div>
+  )
+}
 
 export default function Ch14ColoredReductions() {
   return (
@@ -156,6 +237,10 @@ export default function Ch14ColoredReductions() {
             Todos estos modelos resuelven exactamente el mismo conjunto de tareas cromáticas en modo wait-free.
           </p>
         </div>
+      </Section>
+
+      <Section>
+        <ModelEquivalenceSim />
       </Section>
 
       <StudyQuestions title="Preguntas de Estudio — Capítulo 14" questions={[

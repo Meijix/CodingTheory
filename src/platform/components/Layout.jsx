@@ -81,10 +81,11 @@ export default function Layout({ title = 'Laboratorio', subtitle = '', color = '
                       isActive ? 'bg-slate-700 dark:bg-indigo-500' : 'bg-slate-100 dark:bg-slate-700'
                     }`}>
                       {ch.icon && <ch.icon size={16} className={isActive ? 'text-white' : 'text-slate-500 dark:text-slate-400'} />}
-                      {cp.visited && !isActive && (
-                        <span className={`absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-white dark:border-slate-800 ${
-                          cp.quizDone ? 'bg-emerald-500' : 'bg-indigo-400'
-                        }`} />
+                      {cp.isComplete && !isActive && (
+                        <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-white dark:border-slate-800 bg-emerald-500" />
+                      )}
+                      {cp.visited && !cp.isComplete && !isActive && (
+                        <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-white dark:border-slate-800 bg-indigo-400" />
                       )}
                     </div>
                     <div className="min-w-0">

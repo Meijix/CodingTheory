@@ -2,6 +2,8 @@ import { lazy, Suspense, useRef, useMemo } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Layout from './Layout'
 import SearchDialog from './SearchDialog'
+import { CourseProvider } from '@/platform/hooks/CourseContext'
+import useProgress from '@/platform/hooks/useProgress'
 
 const QuizPage = lazy(() => import('./QuizPage'))
 
@@ -37,6 +39,7 @@ function useBasePath(chapters) {
 export default function CourseShell({ config }) {
   const { title, subtitle, color, chapters } = config
   const basePath = useBasePath(chapters)
+  const progress = useProgress(chapters)
 
   const lazyRef = useRef(null)
   if (!lazyRef.current) {
@@ -70,8 +73,12 @@ export default function CourseShell({ config }) {
     <Route key={ch.quiz} path={ch.quiz} element={<Suspense fallback={<Spinner />}><QuizPage quizId={ch.quiz} courseId={config.id} /></Suspense>} />
   ))
 
+  const courseCtx = useMemo(() => ({
+    config, chapters, basePath, ...progress,
+  }), [config, chapters, basePath, progress])
+
   return (
-    <>
+    <CourseProvider value={courseCtx}>
       <Layout title={title} subtitle={subtitle} color={color} chapters={chapters} basePath={basePath}>
         <Routes>
           <Route index element={
@@ -84,6 +91,6 @@ export default function CourseShell({ config }) {
         </Routes>
       </Layout>
       <SearchDialog index={searchIndex} basePath={basePath} />
-    </>
+    </CourseProvider>
   )
 }

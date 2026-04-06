@@ -80,9 +80,18 @@ export default function Quiz({ id, title, questions }) {
     setAnswers(prev => ({ ...prev, [qi]: ai }))
   }, [setAnswers])
 
+  // Save score when revealed
+  const handleReveal = () => {
+    setRevealed(true)
+    try {
+      localStorage.setItem(`${storageKey}-score`, JSON.stringify({ correct: score, total: questions.length }))
+    } catch { /* ignore */ }
+  }
+
   const reset = () => {
     setAnswers({})
     setRevealed(false)
+    try { localStorage.removeItem(`${storageKey}-score`) } catch { /* ignore */ }
   }
 
   const pct = Math.round((score / questions.length) * 100)
@@ -111,7 +120,7 @@ export default function Quiz({ id, title, questions }) {
         {!revealed ? (
           <button
             type="button"
-            onClick={() => setRevealed(true)}
+            onClick={handleReveal}
             disabled={!allAnswered}
             aria-disabled={!allAnswered}
             title={!allAnswered ? 'Responde todas las preguntas primero' : 'Verificar respuestas'}

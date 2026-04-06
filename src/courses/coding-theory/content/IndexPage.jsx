@@ -5,8 +5,8 @@ import {
   GraduationCap, Target, Route, ClipboardCheck, CheckCircle,
 } from 'lucide-react'
 import TeX from '@/platform/components/TeX'
-import ProgressBar from '@/platform/components/ProgressBar'
-import useProgress from '@/platform/hooks/useProgress'
+import ProgressPanel from '@/platform/components/ProgressPanel'
+import { useCourse } from '@/platform/hooks/CourseContext'
 
 const allChapters = [
   { path: 'introduccion', quiz: 'quiz-introduccion' },
@@ -135,7 +135,9 @@ const colorMap = {
 }
 
 export default function IndexPage() {
-  const { totalProgress, visitedCount, quizCount, chapterProgress } = useProgress(allChapters)
+  const course = useCourse()
+  const { chapterProgress, resetProgress, basePath } = course || {}
+  const stats = course || { totalProgress: 0, visitedCount: 0, quizDoneCount: 0, quizTotal: 0, totalChapters: 0 }
 
   return (
     <div className="space-y-10">
@@ -162,15 +164,14 @@ export default function IndexPage() {
       </div>
 
       {/* Progress overview */}
-      {totalProgress > 0 && (
-        <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm p-6">
-          <h2 className="text-sm font-bold text-slate-800 dark:text-white mb-3">Tu progreso</h2>
-          <ProgressBar value={totalProgress} className="mb-4" />
-          <div className="flex gap-6 text-xs text-slate-500 dark:text-slate-400">
-            <span>{visitedCount}/10 lecciones leídas</span>
-            <span>{quizCount}/10 evaluaciones completadas</span>
-          </div>
-        </div>
+      {chapterProgress && (
+        <ProgressPanel
+          chapters={allChapters}
+          stats={stats}
+          chapterProgress={chapterProgress}
+          resetProgress={resetProgress}
+          basePath={basePath}
+        />
       )}
 
       {/* Learning Outcomes */}

@@ -6,7 +6,7 @@ import {
 } from 'lucide-react'
 import TeX from '@/platform/components/TeX'
 import ProgressBar from '@/platform/components/ProgressBar'
-import useProgress from '@/courses/coding-theory/lib/useProgress'
+import useProgress from '@/platform/hooks/useProgress'
 
 const allChapters = [
   { path: 'introduccion', quiz: 'quiz-introduccion' },

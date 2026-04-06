@@ -10,6 +10,7 @@ const course = {
   title: 'Cómputo Distribuido',
   subtitle: 'TOPOLOGÍA COMBINATORIA',
   slug: 'dc',
+  indexPage: () => import('./content/IndexPage'),
   color: 'emerald',
 
   chapters: [

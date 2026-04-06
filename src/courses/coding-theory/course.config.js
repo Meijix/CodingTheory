@@ -9,6 +9,7 @@ const course = {
   subtitle: 'NIVEL MAESTRÍA',
   slug: 'ct',
   color: 'indigo',
+  indexPage: () => import('./content/IndexPage'),
 
   chapters: [
     { path: 'introduccion', tag: 'Capítulo 01', label: 'Introducción y Modelos de Error', icon: BookOpen, component: () => import('./content/Ch1Introduction'), quiz: 'quiz-introduccion', keywords: 'código distancia Hamming tasa rate Shannon BSC canal ruidoso paridad repetición detección corrección borrados erasure MLD peso weight bola esfera perfecto familia asintótico entropía capacidad' },

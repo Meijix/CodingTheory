@@ -1,5 +1,5 @@
 import { lazy, Suspense, useRef, useMemo } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route } from 'react-router-dom'
 import Layout from './Layout'
 import SearchDialog from './SearchDialog'
 
@@ -13,26 +13,22 @@ function Spinner() {
   )
 }
 
-function CourseIndex() {
-  return (
-    <div className="text-center py-16 text-slate-500 dark:text-slate-400">
-      <p className="text-lg">Selecciona un capítulo del menú lateral para comenzar.</p>
-    </div>
-  )
-}
-
 export default function CourseShell({ config }) {
   const { title, subtitle, color, chapters } = config
 
-  // Stable lazy map — created once via ref
   const lazyRef = useRef(null)
   if (!lazyRef.current) {
     const m = {}
     for (const ch of chapters) {
       m[ch.path] = lazy(ch.component)
     }
+    if (config.indexPage) {
+      m.__index__ = lazy(config.indexPage)
+    }
     lazyRef.current = m
   }
+
+  const IndexComp = lazyRef.current.__index__
 
   const searchIndex = useMemo(() =>
     chapters.map((ch) => ({
@@ -43,7 +39,6 @@ export default function CourseShell({ config }) {
     [chapters]
   )
 
-  // Build route elements array outside JSX for clarity
   const chapterRoutes = chapters.map((ch) => {
     const Comp = lazyRef.current[ch.path]
     return <Route key={ch.path} path={ch.path} element={<Suspense fallback={<Spinner />}><Comp /></Suspense>} />
@@ -57,7 +52,11 @@ export default function CourseShell({ config }) {
     <>
       <Layout title={title} subtitle={subtitle} color={color} chapters={chapters}>
         <Routes>
-          <Route index element={<CourseIndex />} />
+          <Route index element={
+            IndexComp
+              ? <Suspense fallback={<Spinner />}><IndexComp /></Suspense>
+              : <div className="text-center py-16 text-slate-500"><p>Selecciona un capítulo del menú lateral.</p></div>
+          } />
           {chapterRoutes}
           {quizRoutes}
         </Routes>

@@ -1,139 +1,121 @@
-# Coding Theory — Interactive Educational App
+# Laboratorio Interactivo — Ciencias de la Computación
 
 [![Deploy to GitHub Pages](https://github.com/Meijix/CodingTheory/actions/workflows/deploy.yml/badge.svg)](https://github.com/Meijix/CodingTheory/actions/workflows/deploy.yml)
 
-**[Ver la aplicación en vivo](https://meijix.github.io/CodingTheory/)**
+**[Ver la plataforma en vivo](https://meijix.github.io/CodingTheory/)**
 
-Aplicación web educativa e interactiva para un curso de posgrado en **Teoría de Códigos**. Cubre desde los fundamentos de códigos lineales hasta temas avanzados como códigos Reed-Solomon, Hadamard, decodificación local y códigos expansores, todo acompañado de simuladores interactivos y evaluaciones por módulo.
+Plataforma educativa interactiva para posgrado en ciencias de la computación (PCIC, UNAM). Combina contenido formal con simuladores, visualizaciones y evaluaciones. Actualmente aloja dos cursos completos.
 
-## Contenido
+---
 
-El curso se organiza en 4 módulos progresivos con 10 lecciones, cada una con su evaluación integrada.
+## Cursos
 
-### Módulo I — Fundamentos
+### 1. Teoría de Códigos
 
-| # | Tema | Descripción |
-|---|------|-------------|
-| 1 | Introducción y Modelos de Error | Parámetros (n, k, d), tasa R = k/n, distancia mínima, paradigmas de Shannon y Hamming |
-| 2 | Códigos Lineales y Matrices | Subespacios vectoriales sobre F_q, matrices G y H, decodificación por síndrome |
+Basado en *Essential Coding Theory* (Guruswami, Rudra, Sudan). 11 capítulos, 25 simuladores, evaluaciones por módulo.
 
-### Módulo II — Límites y Optimalidad
+| Módulo | Capítulos | Temas |
+|--------|-----------|-------|
+| **I. Fundamentos** | 1–2 | Parámetros (n,k,d), tasa, distancia, Shannon vs Hamming, códigos lineales, matrices G y H, decodificación por síndrome |
+| **II. Límites y Optimalidad** | 3–4 | Cotas de Singleton, Hamming, Plotkin, Elias-Bassalygo, Gilbert-Varshamov. Reed-Solomon, MDS, Berlekamp-Welch |
+| **III. Técnicas Avanzadas** | 5–8 | Distancias y códigos básicos, fundamentos algebraicos, Hadamard y Fourier, decodificación local y list decoding |
+| **IV. Frontera Computacional** | 9–10 | RA, LDPC, turbo codes, belief propagation, códigos expansores, Sipser-Spielman |
+| **Evaluaciones** | Tarea 3 | Ejercicios a profundidad con demostraciones |
 
-| # | Tema | Descripción |
-|---|------|-------------|
-| 3 | Límites de Códigos | Cotas de Singleton, Hamming, Plotkin, Elias-Bassalygo y Gilbert-Varshamov |
-| 4 | Códigos Algebraicos (MDS) | Reed-Solomon, evaluación polinomial, optimalidad MDS y Berlekamp-Welch |
+**Simuladores destacados:** Hamming [7,4] encoder, Reed-Solomon evaluador/decodificador, canal BSC, capacidad de Shannon, distribución de pesos, standard array, calculadora de campos de Galois, algoritmo greedy GV, gráfico de cotas R vs δ.
 
-### Módulo III — Técnicas Avanzadas
+### 2. Cómputo Distribuido
 
-| # | Tema | Descripción |
-|---|------|-------------|
-| 5 | Distancias y Códigos Básicos | Código de paridad, código de repetición, esferas de Hamming |
-| 6 | Fundamentos Formales | Definición rigurosa de códigos lineales y distancia relativa |
-| 7 | Análisis de Hadamard | Transformada de Hadamard, productos internos sobre F_2^k |
-| 8 | Decodificación Local O(1) | Recuperación de bits con 2 lecturas tolerando ruido δ |
+Basado en *Distributed Computing Through Combinatorial Topology* (Herlihy, Kozlov, Rajsbaum). 16 capítulos + 2 tareas, 11 simuladores + 13 visualizaciones inline.
 
-### Módulo IV — Frontera Computacional
+| Parte | Capítulos | Temas |
+|-------|-----------|-------|
+| **I. Fundamentos** | 1–3 | Procesos, tareas, fallas, muddy children, ataque coordinado, grafos cromáticos, complejos simpliciales, subdivisiones |
+| **II. Tareas Sin Color** | 4–7 | Immediate snapshot, wait-free, k-set agreement, resiliencia bizantina (n≥3f+1), simulación BG |
+| **III. Tareas Generales** | 8–11 | Tareas coloreadas, variedades, Sperner, conectividad, **Asynchronous Computability Theorem** |
+| **IV. Temas Avanzados** | 12–16 | Renaming, shellability, reducciones coloreadas, loop agreement, subdivisiones de Schlegel |
+| **Tareas** | T1–T2 | Grafos de entrada, protocolo con pérdida de mensajes, algoritmo de flores, cumpleaños de Carla, consenso por omisión, ataque coordinado probabilista, k-acuerdo aproximado, La Carta Robada de Poe |
 
-| # | Tema | Descripción |
-|---|------|-------------|
-| 9 | Repeat-Accumulate | Enfoque pragmático lineal: repetición, permutación y acumulación |
-| 10 | Frontera de Complejidad | Códigos expansores (Sipser-Spielman), codificación y decodificación O(n) |
+**Simuladores destacados:** Constructor de complejos simpliciales, protocolo de immediate snapshot, imposibilidad del consenso, generales bizantinos, k-set agreement, subdivisión del grafo de protocolo, algoritmo de flores, simulador de Muddy Children, coloración de Sperner, protocolo de renaming.
 
-## Simuladores interactivos
+---
 
-| Simulador | Descripción |
-|-----------|-------------|
-| **Hamming [7,4]** | Codifica mensajes de 4 bits con la matriz generadora de Hamming en GF(2) |
-| **Reed-Solomon** | Evalúa polinomios en múltiples puntos sobre F_7 para generar palabras código |
-| **Hadamard** | Visualiza la transformada de Hadamard computando productos internos con todos los vectores de 2^k |
-| **Decodificador Local** | Inyecta errores en un código Hadamard y recupera bits individuales con operaciones XOR |
-| **Repeat-Accumulate** | Procesa mensajes a través del pipeline repetir → permutar → acumular |
-| **Código de Paridad** | Agrega bit de paridad par y detecta errores simples interactivamente |
-| **Código de Repetición** | Transmite bits r veces y decodifica por votación mayoritaria |
-| **Cota de Singleton** | Sliders interactivos para visualizar k = n − d + 1 |
-| **Esfera de Hamming** | Visualiza la cota de empaquetamiento de esferas: 2^k · Σ C(n,i) ≤ 2^n |
+## Características de la plataforma
 
-## Evaluaciones
+- **Arquitectura multi-curso** — Cada curso es autocontenido con su propio contenido, simuladores y quizzes
+- **Dark mode** — Toggle persistente en localStorage
+- **Responsive** — Sidebar colapsable en móvil con hamburger menu
+- **Progreso** — Tracking automático de capítulos visitados y quizzes completados
+- **Navegación** — Anterior/siguiente entre páginas, índice general por curso, búsqueda Ctrl+K
+- **Evaluaciones** — Quizzes de opción múltiple con respuestas persistentes y preguntas de estudio con respuestas colapsables
+- **Matemáticas** — Renderizado LaTeX con KaTeX
+- **30+ ejemplos animados** — Step-through con navegación por pasos
+- **Deploy automático** — GitHub Pages via GitHub Actions (test → build → deploy)
 
-Cada lección incluye un quiz interactivo con preguntas de opción múltiple que cubren los conceptos clave, fórmulas y teoremas del módulo. Las respuestas persisten en localStorage.
+---
 
 ## Tech Stack
 
-- **React 19** + **Vite** — Dev server con hot reload y lazy loading por capítulo
-- **Tailwind CSS v4** — Estilos utilitarios con soporte dark mode (class-based)
-- **KaTeX** — Renderizado de fórmulas matemáticas
-- **React Router** — Navegación SPA con rutas en español
-- **Vitest** + **Testing Library** — Tests unitarios y de componentes
-- **lucide-react** — Iconografía
-- **GitHub Pages** — Deploy automático via GitHub Actions
+| Capa | Herramienta |
+|------|-------------|
+| Build | Vite 8 |
+| UI | React 19 |
+| Estilos | Tailwind CSS v4 (dark mode class-based) |
+| Matemáticas | KaTeX |
+| Routing | React Router 7 (lazy loading por capítulo) |
+| Iconos | lucide-react |
+| Tests | Vitest + Testing Library (64 tests) |
+| Deploy | GitHub Pages + GitHub Actions |
 
-## Requisitos previos
-
-- [Node.js](https://nodejs.org/) v18 o superior
-- npm (incluido con Node.js)
-
-## Cómo correr el proyecto
+## Setup
 
 ```bash
-# 1. Clonar el repositorio
 git clone https://github.com/Meijix/CodingTheory.git
 cd CodingTheory
-
-# 2. Instalar dependencias
 npm install
-
-# 3. Iniciar el servidor de desarrollo
 npm run dev
 ```
 
-La aplicación estará disponible en `http://localhost:5173`. Los cambios en el código se reflejan automáticamente gracias al hot reload de Vite.
-
-### Comandos disponibles
-
 | Comando | Descripción |
 |---------|-------------|
-| `npm run dev` | Inicia el servidor de desarrollo con hot reload |
-| `npm run build` | Genera el build de producción en `dist/` |
-| `npm run preview` | Previsualiza el build de producción localmente |
-| `npm test` | Ejecuta todos los tests una vez |
-| `npm run test:watch` | Ejecuta los tests en modo watch |
-| `npm run lint` | Ejecuta ESLint sobre el código |
+| `npm run dev` | Servidor de desarrollo con hot reload |
+| `npm run build` | Build de producción en `dist/` |
+| `npm test` | Ejecuta todos los tests |
+| `npm run lint` | ESLint |
 
 ## Estructura del proyecto
 
 ```
 src/
-├── main.jsx              # Entry point (BrowserRouter con basename)
-├── App.jsx               # Routing con lazy loading y quizzes
-├── components/           # Componentes UI reutilizables
-│   ├── Layout.jsx        #   Sidebar responsivo + dark mode toggle
-│   ├── Quiz.jsx          #   Motor de evaluaciones interactivas
-│   ├── TeX.jsx           #   Renderizador KaTeX
-│   ├── Chapter.jsx       #   Wrapper de página con título
-│   ├── Section.jsx       #   Contenedor tipo tarjeta
-│   ├── Proof.jsx         #   Bloque de teorema/lema/proposición
-│   ├── Definition.jsx    #   Callout de definición (4 variantes)
-│   ├── SimulatorCard.jsx #   Tarjeta para simuladores
-│   ├── FormulaBox.jsx    #   Display centrado de fórmulas
-│   ├── BitGrid.jsx       #   Array de bits clicable
-│   ├── BitInput.jsx      #   Input binario por bit
-│   └── ParamSlider.jsx   #   Slider con etiqueta y valor
-├── simulators/           # Componentes interactivos autocontenidos
-├── lib/                  # Funciones puras (sin React)
-│   ├── gf2.js            #   Operaciones GF(2), Hamming [7,4]
-│   ├── combinatorics.js  #   nCr, volumen de esfera, cotas
-│   ├── galoisField.js    #   Aritmética F_q, Reed-Solomon
-│   └── quizData.js       #   Banco de preguntas por módulo
-├── content/              # Páginas de capítulos, apéndices y quizzes
-├── styles/               # CSS global, Tailwind y dark mode
-└── public/
-    └── 404.html          # SPA redirect para GitHub Pages
+├── App.jsx                         # Router: / → Landing, /ct/* → CT, /dc/* → DC
+├── main.jsx                        # Entry point
+├── landing/
+│   └── LandingPage.jsx             # Selector de curso
+├── platform/                       # Componentes compartidos (24 archivos)
+│   ├── components/                 #   Layout, Quiz, TeX, Theorem, Proof,
+│   │                               #   Definition, Example, Algorithm, SearchDialog,
+│   │                               #   PageNavigation, ProgressBar, ErrorBoundary...
+│   ├── hooks/                      #   useProgress, useLocalStorage
+│   └── styles/                     #   Tailwind + dark mode overrides
+└── courses/
+    ├── coding-theory/
+    │   ├── course.config.js        # Capítulos, módulos, keywords
+    │   ├── content/     (14 files) # Capítulos + IndexPage + QuizPage + Tarea3
+    │   ├── simulators/  (25 files) # Simuladores interactivos
+    │   └── lib/          (5 files) # gf2, galoisField, combinatorics, information
+    └── distributed-computing/
+        ├── course.config.js        # 16 capítulos + 2 tareas
+        ├── content/     (19 files) # Capítulos + IndexPage + Tarea1 + Tarea2
+        ├── simulators/  (11 files) # Simuladores interactivos
+        └── lib/          (1 file)  # quizData (43 preguntas, 16 quizzes)
 ```
 
-## Deploy
+### Agregar un nuevo curso
 
-El deploy a GitHub Pages es automático via CI/CD en cada push a `main`. El workflow (`.github/workflows/deploy.yml`) ejecuta tests, build y deploy.
+1. Crear `src/courses/<slug>/` con `CourseApp.jsx` y `course.config.js`
+2. Agregar contenido, simuladores y lib
+3. Agregar lazy import y ruta en `src/App.jsx`
+4. Agregar card en `src/landing/LandingPage.jsx`
 
 ## Licencia
 

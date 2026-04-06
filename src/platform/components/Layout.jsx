@@ -37,7 +37,7 @@ export default function Layout({ title = 'Laboratorio', subtitle = '', color = '
         {/* Back to landing */}
         <Link
           to="/"
-          className="flex items-center gap-2 px-4 py-2 mx-2 rounded-lg text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          className="flex items-center gap-2 px-4 py-2.5 mx-2 mb-1 rounded-lg text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 border border-transparent hover:border-indigo-200 dark:hover:border-indigo-800 transition-colors"
         >
           <ArrowLeft size={14} />
           Todos los cursos
@@ -144,6 +144,9 @@ export default function Layout({ title = 'Laboratorio', subtitle = '', color = '
       <main id="main-content" className="flex-1 overflow-y-auto bg-slate-50 dark:bg-slate-900 relative">
         {/* Mobile header */}
         <div className="sticky top-0 z-10 lg:hidden bg-white/90 dark:bg-slate-800/90 backdrop-blur border-b border-slate-200 dark:border-slate-700 px-4 py-3 flex items-center gap-3">
+          <Link to="/" className="p-1.5 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/20" aria-label="Todos los cursos">
+            <ArrowLeft size={18} className="text-slate-500 dark:text-slate-400" />
+          </Link>
           <button type="button" onClick={() => setSidebarOpen(true)} className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700" aria-label="Abrir menú">
             <Menu size={22} className="text-slate-700 dark:text-slate-300" />
           </button>

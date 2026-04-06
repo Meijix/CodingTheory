@@ -37,6 +37,10 @@ const course = {
     { path: 'reducciones-color', tag: 'Capítulo 14', label: 'Reducciones para Tareas con Color', icon: CircleDot, component: () => import('./content/Ch14ColoredReductions'), quiz: 'quiz-14', keywords: 'colored task simulation reduction shared memory equivalence' },
     { path: 'loop-agreement', tag: 'Capítulo 15', label: 'Loop Agreement', icon: Boxes, component: () => import('./content/Ch15LoopAgreement'), quiz: 'quiz-15', keywords: 'loop agreement word problem fundamental group finitely presented' },
     { path: 'subdivisions', tag: 'Capítulo 16', label: 'Subdivisiones de Snapshot', icon: Camera, component: () => import('./content/Ch16Subdivisions'), quiz: 'quiz-16', keywords: 'immediate snapshot subdivision Schlegel diagram topological properties' },
+
+    // Tareas
+    { path: 'tarea1', tag: 'Tarea 1', label: 'Grafos, Protocolos y Conocimiento', icon: BookOpen, component: () => import('./content/Tarea1'), keywords: 'grafo entrada intensidad amor flores acuerdo aproximado cumpleaños Carla conocimiento común eliminación' },
+    { path: 'tarea2', tag: 'Tarea 2', label: 'Consenso, Ataque Coordinado y k-Acuerdo', icon: BookOpen, component: () => import('./content/Tarea2'), keywords: 'consenso omisión dominio fuerte ataque coordinado probabilista k-acuerdo aproximado carta robada Poe' },
   ],
 
   modules: [
@@ -44,6 +48,7 @@ const course = {
     { tag: 'Parte II — Tareas Sin Color', color: 'emerald', chapterPaths: ['wait-free', 'modelos', 'bizantino', 'simulaciones'] },
     { tag: 'Parte III — Tareas Generales', color: 'amber', chapterPaths: ['read-write', 'manifold', 'conectividad', 'computabilidad'] },
     { tag: 'Parte IV — Temas Avanzados', color: 'rose', chapterPaths: ['renaming', 'solubilidad-modelos', 'reducciones-color', 'loop-agreement', 'subdivisions'] },
+    { tag: 'Tareas', color: 'slate', chapterPaths: ['tarea1', 'tarea2'] },
   ],
 }
 

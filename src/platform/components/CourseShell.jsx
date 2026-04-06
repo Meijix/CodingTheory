@@ -1,11 +1,11 @@
-import { lazy, Suspense, useMemo } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { lazy, Suspense, useRef, useMemo } from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import Layout from './Layout'
 import SearchDialog from './SearchDialog'
 
 const QuizPage = lazy(() => import('./QuizPage'))
 
-function LoadingSpinner() {
+function Spinner() {
   return (
     <div className="flex items-center justify-center h-64">
       <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-700" />
@@ -13,17 +13,26 @@ function LoadingSpinner() {
   )
 }
 
-function LazyChapter({ loader }) {
-  const Component = useMemo(() => lazy(loader), [loader])
+function CourseIndex() {
   return (
-    <Suspense fallback={<LoadingSpinner />}>
-      <Component />
-    </Suspense>
+    <div className="text-center py-16 text-slate-500 dark:text-slate-400">
+      <p className="text-lg">Selecciona un capítulo del menú lateral para comenzar.</p>
+    </div>
   )
 }
 
 export default function CourseShell({ config }) {
   const { title, subtitle, color, chapters } = config
+
+  // Stable lazy map — created once via ref
+  const lazyRef = useRef(null)
+  if (!lazyRef.current) {
+    const m = {}
+    for (const ch of chapters) {
+      m[ch.path] = lazy(ch.component)
+    }
+    lazyRef.current = m
+  }
 
   const searchIndex = useMemo(() =>
     chapters.map((ch) => ({
@@ -34,24 +43,24 @@ export default function CourseShell({ config }) {
     [chapters]
   )
 
+  // Build route elements array outside JSX for clarity
+  const chapterRoutes = chapters.map((ch) => {
+    const Comp = lazyRef.current[ch.path]
+    return <Route key={ch.path} path={ch.path} element={<Suspense fallback={<Spinner />}><Comp /></Suspense>} />
+  })
+
+  const quizRoutes = chapters.filter((ch) => ch.quiz).map((ch) => (
+    <Route key={ch.quiz} path={ch.quiz} element={<Suspense fallback={<Spinner />}><QuizPage quizId={ch.quiz} courseId={config.id} /></Suspense>} />
+  ))
+
   return (
     <>
       <Layout title={title} subtitle={subtitle} color={color} chapters={chapters}>
-        <Suspense fallback={<LoadingSpinner />}>
-          <Routes>
-            <Route index element={<LazyChapter loader={() => import('./CourseIndex')} />} />
-            {chapters.map((ch) => (
-              <Route key={ch.path} path={ch.path} element={<LazyChapter loader={ch.component} />} />
-            ))}
-            {chapters.filter((ch) => ch.quiz).map((ch) => (
-              <Route key={ch.quiz} path={ch.quiz} element={
-                <Suspense fallback={<LoadingSpinner />}>
-                  <QuizPage quizId={ch.quiz} courseId={config.id} />
-                </Suspense>
-              } />
-            ))}
-          </Routes>
-        </Suspense>
+        <Routes>
+          <Route index element={<CourseIndex />} />
+          {chapterRoutes}
+          {quizRoutes}
+        </Routes>
       </Layout>
       <SearchDialog index={searchIndex} />
     </>

@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+/* Use class-based dark mode (.dark on <html>) instead of @media prefers-color-scheme */
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Scrollbar — Webkit + Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Dark mode scrollbar */
+.dark * {
+  scrollbar-color: #475569 transparent;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+/* Dark mode: base prose colors for chapter content */
+.dark {
+  color-scheme: dark;
+}
+
+/* Ensure text is readable in dark mode throughout content areas */
+.dark .text-slate-500 { color: #94a3b8; }
+.dark .text-slate-600 { color: #94a3b8; }
+.dark .text-slate-700 { color: #cbd5e1; }
+.dark .text-slate-800 { color: #e2e8f0; }
+.dark .text-slate-900 { color: #f1f5f9; }
+.dark .text-indigo-700 { color: #a5b4fc; }
+.dark .text-indigo-800 { color: #a5b4fc; }
+.dark .text-indigo-900 { color: #c7d2fe; }
+.dark .text-emerald-800 { color: #6ee7b7; }
+.dark .text-emerald-900 { color: #a7f3d0; }
+.dark .text-amber-800 { color: #fcd34d; }
+.dark .text-sky-900 { color: #7dd3fc; }
+.dark .text-rose-800 { color: #fda4af; }
+
+/* Dark mode background overrides for inline content blocks */
+.dark .bg-white { background-color: #1e293b; }
+.dark .bg-slate-50 { background-color: #1e293b80; }
+.dark .bg-slate-100 { background-color: #334155; }
+.dark .bg-indigo-50 { background-color: rgb(67 56 202 / 0.15); }
+.dark .bg-emerald-50 { background-color: rgb(16 185 129 / 0.15); }
+.dark .bg-amber-50 { background-color: rgb(245 158 11 / 0.15); }
+.dark .bg-rose-50 { background-color: rgb(244 63 94 / 0.15); }
+.dark .bg-sky-50 { background-color: rgb(14 165 233 / 0.15); }
+
+/* Dark mode border overrides for content blocks */
+.dark .border-slate-200 { border-color: #334155; }
+.dark .border-indigo-200 { border-color: #3730a3; }
+.dark .border-emerald-200 { border-color: #065f46; }
+.dark .border-amber-200 { border-color: #92400e; }
+.dark .border-rose-200 { border-color: #9f1239; }
+.dark .border-sky-200 { border-color: #075985; }
+
+/* KaTeX dark mode */
+.dark .katex { color: #e2e8f0; }
+
+/* KaTeX spacing fix */
+.katex-display {
+  margin: 0.5em 0;
+}
+
+/* Skip to content (used in index.html) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
